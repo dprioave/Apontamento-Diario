@@ -536,6 +536,44 @@
   .usu-semaprov{ display:flex; gap:9px; align-items:flex-start; margin:10px 0 0; font-size:12.5px; color:var(--text-dim); cursor:pointer; text-transform:none; letter-spacing:0; }
   .usu-semaprov input{ width:auto; flex:none; margin:3px 0 0; }
   .abn-etapa.abn-auto{ color:var(--accent); }
+  .kpis.kpis7{ grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); }
+  input.ref-num{ width:72px; padding:4px 6px; text-align:center; font-size:13px; }
+  .abn-rank{ margin:0 0 16px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px 14px; }
+  .abn-rank summary{ cursor:pointer; font-weight:600; font-size:14px; }
+  .abn-rank-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; margin-top:10px; }
+  .abn-rank-card h4{ margin:0 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-faint); font-weight:600; }
+  .rk-row{ display:grid; grid-template-columns:minmax(130px,1.3fr) 2fr 34px; gap:8px; align-items:center; padding:3px 0; font-size:13px; }
+  .rk-name{ background:none; border:0; color:var(--text); text-align:left; cursor:pointer; padding:0; font:inherit; text-decoration:underline dotted; text-underline-offset:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .rk-name:hover{ color:var(--accent); }
+  .rk-bar{ height:8px; background:var(--surface-2); border-radius:4px; overflow:hidden; }
+  .rk-bar i{ display:block; height:100%; background:var(--accent); border-radius:4px; }
+  .rk-n{ text-align:right; font-weight:700; }
+  .rk-sub{ grid-column:1 / -1; color:var(--text-faint); font-size:11.5px; margin:-2px 0 4px; }
+  .ref-trava{ background:none; border:0; cursor:pointer; font-size:13px; padding:0 6px 0 0; opacity:.5; line-height:1; }
+  .ref-trava:hover, .ref-trava.on{ opacity:1; }
+  tr.ref-travado td{ background:rgba(111,179,255,.07); }
+  tr.ref-linha{ cursor:pointer; }
+  tr.ref-linha:hover td{ background:rgba(255,255,255,.04); }
+  tr.ref-linha.ref-hoje td{ box-shadow:inset 0 1px 0 rgba(111,179,255,.5), inset 0 -1px 0 rgba(111,179,255,.5); }
+  tr.ref-linha.ref-fds td{ color:var(--text-dim); }
+  tr.ref-total td{ background:var(--surface-2); font-weight:700; }
+  .ref-semdado{ color:var(--text-faint); }
+  .ref-lista{ display:flex; flex-direction:column; gap:6px; }
+  .ref-item{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 10px; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; font-size:13px; }
+  .ref-item .ref-nome{ flex:1; min-width:160px; }
+  .ref-item .ref-nome small{ display:block; color:var(--text-faint); font-size:11.5px; }
+  .ref-item label.ref-sem{ display:flex; align-items:center; gap:6px; margin:0; text-transform:none; letter-spacing:0; font-size:12.5px; color:var(--text-dim); cursor:pointer; }
+  .ref-item label.ref-sem input{ width:auto; margin:0; }
+  .ref-item input.ref-motivo{ flex:1 1 160px; min-width:140px; padding:5px 8px; font-size:12.5px; }
+  .ref-item.sem{ border-color:var(--accent); }
+  .ref-vazio{ color:var(--text-faint); font-size:12.5px; padding:6px 2px; }
+  .ref-grupo{ font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-faint); margin:10px 0 2px; }
+  .ref-radios{ display:flex; gap:12px; }
+  .ref-radios label{ display:flex; align-items:center; gap:5px; margin:0; text-transform:none; letter-spacing:0; font-size:12.5px; color:var(--text-dim); cursor:pointer; }
+  .ref-radios input{ width:auto; margin:0; }
+  tr.ref-quin{ cursor:pointer; }
+  tr.ref-quin:hover td{ background:rgba(255,255,255,.04); }
+  tr.ref-quin.sel td{ box-shadow:inset 0 1px 0 rgba(111,179,255,.5), inset 0 -1px 0 rgba(111,179,255,.5); }
   .multi-dd{ position:relative; }
   .multi-dd summary{ list-style:none; cursor:pointer; background:var(--surface-2); border:1px solid var(--border-strong); border-radius:7px; color:var(--text); font-size:13px; padding:8px 32px 8px 10px; position:relative; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .multi-dd summary::-webkit-details-marker{ display:none; }
@@ -672,6 +710,7 @@
         <button class="tab-btn" data-tab="mensal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Resumo Mensal</button>
         <button class="tab-btn" data-tab="cadastro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Cadastro</button>
         <button class="tab-btn" data-tab="abonos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></svg>Solicitações de abonos<span class="nav-badge" id="navAbonosBadge" style="display:none;"></span></button>
+        <button class="tab-btn" data-tab="refeicoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2M5 3v7a2 2 0 0 0 2 2h0M7 3v18M7 12v9"/><path d="M17 3c-2.2 1.6-3 4-3 7 0 1.4.6 2 2 2h1v9"/></svg>Refeições</button>
         <button class="tab-btn" data-tab="usuarios" id="navUsuarios" style="display:none;"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>Usuários e acessos</button>
       </nav>
       <div class="side-foot">
@@ -901,6 +940,46 @@
 
     <!-- ---- TAB: USUÁRIOS E ACESSOS (só administração) ---- -->
     <!-- ---- TAB: SOLICITAÇÕES DE ABONOS ---- -->
+    <div class="tabpane" id="tab-refeicoes">
+      <div class="abn-topo">
+        <div>
+          <h2>Refeições</h2>
+          <p>Controle de refeições na obra: almoço (funcionários pelo Diário, terceirizados pela catraca e pedidos avulsos) e pedidos manuais de café da manhã e janta.</p>
+          <p class="abn-nivel" id="refObraSub"></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-ghost" id="btnRefFuncoes" type="button" title="Define quais funções contam como operacional ou administrativo">Classificar funções</button>
+          <button class="btn-ghost" id="btnRefImport" type="button" title="Lê o relatório de acessos da catraca (xlsx) e conta os terceirizados que passaram pela catraca em cada dia">⬆ Importar catraca (xlsx)</button>
+          <input type="file" id="refFileCatraca" accept=".xlsx,.xls" style="display:none;">
+          <button class="btn-ghost" id="btnRefRelat" type="button" title="Abastecimento de Refeição (fornecedor) e Controle para Entrega das Refeições, no modelo das planilhas usadas hoje">📄 Relatórios do fornecedor</button>
+          <button class="btn-ghost" id="btnRefExport" type="button">⬇ Exportar Excel</button>
+          <button class="btn" id="btnRefAvulso" type="button">+ Pedido avulso</button>
+        </div>
+      </div>
+      <div class="kpis kpis7" id="refKpis"></div>
+      <div class="abn-filtros">
+        <div class="field"><label for="mesRefeicoes">Mês</label><input type="month" id="mesRefeicoes"></div>
+        <div class="field"><label for="quinRefeicoes">Quinzena</label>
+          <select id="quinRefeicoes"><option value="1">1ª quinzena (01 a 15)</option><option value="2">2ª quinzena (16 ao fim do mês)</option><option value="m">Mês inteiro</option></select></div>
+      </div>
+      <p class="panel-title" style="margin:6px 0 6px;font-size:14px;">Resumo do mês por quinzena <span class="abn-sub">(clique para abrir)</span></p>
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table>
+          <thead><tr><th>Quinzena</th><th class="num">Operacional</th><th class="num">Administrativo</th><th class="num">Terceirizados</th><th class="num">Avulsos</th><th class="num">Café</th><th class="num">Almoço</th><th class="num">Janta</th></tr></thead>
+          <tbody id="refResumo"></tbody>
+        </table>
+      </div>
+      <p class="panel-hint" id="refHint"></p>
+      <p class="panel-hint" id="refCatraca" style="margin-top:-4px;"></p>
+      <div class="status-msg" id="refMsg"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>Dia</th><th class="num">Operacional</th><th class="num">Administrativo</th><th class="num" title="Pessoas que passaram pela catraca no dia, entrada ou saída (DANT)">Terceirizados</th><th class="num">Avulsos</th><th class="num" title="Pedido manual">Café</th><th class="num" title="Operacional + administrativo + terceirizados + avulsos">Almoço</th><th class="num" title="Pedido manual">Janta</th><th></th></tr></thead>
+          <tbody id="refTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="tabpane" id="tab-abonos">
       <div class="abn-topo">
         <div>
@@ -908,10 +987,21 @@
           <p>Solicite, aprove e acompanhe abonos de falta, atraso e saída antecipada desta obra. Fluxo: solicitação → aprovação em 1 ou 2 etapas (definidas no cadastro de quem solicita).</p>
           <p class="abn-nivel" id="abnNivelInfo"></p>
         </div>
-        <button class="btn" id="btnNovoAbono" type="button">+ Nova solicitação</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-ghost" id="btnAbnExport" type="button" title="Baixa em Excel os abonos do período e os rankings">⬇ Exportar Excel</button>
+          <button class="btn" id="btnNovoAbono" type="button">+ Nova solicitação</button>
+        </div>
       </div>
       <div class="abn-periodo" id="abnPeriodoInfo"></div>
       <div class="kpis" id="abnKpis"></div>
+      <details class="abn-rank" id="abnRank" open>
+        <summary>Indicadores do período <span class="abn-sub" id="abnRankResumo"></span></summary>
+        <div class="abn-rank-grid">
+          <div class="abn-rank-card"><h4>Quem mais teve abonos</h4><div id="abnRankColab"></div></div>
+          <div class="abn-rank-card"><h4>Quem mais solicita</h4><div id="abnRankSolic"></div></div>
+        </div>
+        <p class="panel-hint" style="margin:8px 0 0;">Conta as solicitações do período e dos filtros de situação e tipo (as canceladas ficam de fora). Clique em um nome para filtrar a lista; limpe a busca para voltar.</p>
+      </details>
       <p class="panel-hint" id="abnForaPeriodo" style="display:none;"></p>
       <div class="abn-filtros">
         <div class="field"><label for="mesAbonos" title="Fechamento de 16 do mês anterior a 15 do mês escolhido">Mês (fechamento 16 a 15)</label><input type="month" id="mesAbonos"></div>
@@ -1126,6 +1216,137 @@
   </div>
 </div>
 
+<!-- ================= MODAL: REFEIÇÕES DO DIA ================= -->
+<div class="modal-backdrop" id="modalRefDia">
+  <div class="modal-box wide" style="max-width:640px;max-height:92vh;overflow:auto;">
+    <h3 id="refDiaTitulo">Almoços do dia</h3>
+    <p class="modal-sub" id="refDiaResumo"></p>
+    <p class="panel-hint" id="refDiaTrava" style="margin:0 0 10px;display:none;"></p>
+    <p class="panel-title" style="margin:0 0 4px;font-size:14px;">Pedido do dia · café e janta <span class="abn-sub">(preenchimento manual)</span></p>
+    <div class="field-row" style="margin:0 0 6px;align-items:flex-start;">
+      <div class="field" style="flex:1;min-width:110px;"><label for="refDiaCafe">Café da manhã</label><input type="number" id="refDiaCafe" min="0" step="1"></div>
+      <div class="field" style="flex:1;min-width:110px;"><label for="refDiaJanta">Janta</label><input type="number" id="refDiaJanta" min="0" step="1"></div>
+      <div class="field" style="flex:2;min-width:200px;"><label for="refDiaObs">Observação do pedido</label><input type="text" id="refDiaObs" maxlength="120" placeholder="Ex.: kit evento, 370 unidades"></div>
+    </div>
+    <p class="panel-title" style="margin:0 0 4px;font-size:14px;">Funcionários <span class="abn-sub" id="refDiaFuncCont"></span></p>
+    <p class="panel-hint" style="margin:0 0 8px;">Contam os funcionários que não têm falta, folga, férias, atestado etc. no Diário, inclusive quem não bate ponto (em dia útil). Recepcionistas e jovens aprendizes não entram. Marque <b>Não almoçou</b> para tirar alguém da contagem.</p>
+    <div id="refDiaFuncs" class="ref-lista"></div>
+    <p class="panel-title" style="margin:16px 0 4px;font-size:14px;">Pedidos avulsos <span class="abn-sub" id="refDiaAvCont"></span></p>
+    <div id="refDiaAvulsos" class="ref-lista"></div>
+    <p class="panel-title" style="margin:16px 0 4px;font-size:14px;">Terceirizados</p>
+    <div id="refDiaTerc" class="ref-lista"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="refDiaTravaBtn" type="button">🔓 Travar o dia</button>
+      <button class="btn-ghost" id="refDiaAvulsoBtn" type="button">+ Pedido avulso neste dia</button>
+      <button class="btn" id="refDiaFechar" type="button">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL: IMPORTAR RELATÓRIO DE ACESSOS DA CATRACA ================= -->
+<div class="modal-backdrop" id="modalRefImport">
+  <div class="modal-box wide" style="max-width:720px;max-height:92vh;overflow:auto;">
+    <h3>Importar acessos da catraca</h3>
+    <p class="modal-sub" id="refImpSub"></p>
+    <p class="panel-title" style="margin:0 0 4px;font-size:14px;">Empresas encontradas</p>
+    <p class="panel-hint" style="margin:0 0 8px;">Marque as empresas que entram na contagem de terceirizados. Os funcionários da própria empresa vêm do Diário; empresa de refeições e vigilância ficam desmarcadas. A escolha fica guardada para as próximas importações desta obra.</p>
+    <div id="refImpEmpresas" class="ref-lista"></div>
+    <p class="panel-title" style="margin:16px 0 4px;font-size:14px;">Dias do arquivo <span class="abn-sub" id="refImpDiasCont"></span></p>
+    <div id="refImpDias" class="ref-lista"></div>
+    <div class="login-error" id="refImpErro"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="refImpCancelar" type="button">Cancelar</button>
+      <button class="btn" id="refImpSalvar" type="button">Importar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL: RELATÓRIOS DO FORNECEDOR ================= -->
+<div class="modal-backdrop" id="modalRefRelat">
+  <div class="modal-box wide" style="max-width:600px;max-height:92vh;overflow:auto;">
+    <h3>Relatórios do fornecedor</h3>
+    <p class="modal-sub" id="refRelPeriodo"></p>
+    <p class="panel-title" style="margin:0 0 4px;font-size:14px;">Abastecimento de Refeição <span class="abn-sub">(cobrança, no modelo da Chef Food)</span></p>
+    <div class="field-row" style="margin:0 0 4px;align-items:flex-start;">
+      <div class="field" style="flex:1;min-width:200px;"><label for="refRelObra">Obra (como sai no relatório)</label><input type="text" id="refRelObra" maxlength="80"></div>
+      <div class="field" style="flex:1;min-width:200px;"><label for="refRelFornecedor">Fornecedor</label><input type="text" id="refRelFornecedor" maxlength="80" placeholder="Ex.: CHEF FOOD"></div>
+    </div>
+    <div class="field-row" style="margin:0 0 4px;align-items:flex-start;">
+      <div class="field" style="flex:1;min-width:200px;"><label for="refRelOrdem">Ordem de compras</label><input type="text" id="refRelOrdem" maxlength="40"></div>
+      <div class="field" style="flex:1;min-width:200px;"><label for="refRelNF">Número da NF</label><input type="text" id="refRelNF" maxlength="40"></div>
+    </div>
+    <div class="field-row" style="margin:0 0 6px;align-items:flex-start;">
+      <div class="field" style="flex:1;min-width:110px;"><label for="refRelVCafe">V. unitário café (R$)</label><input type="text" id="refRelVCafe" inputmode="decimal" placeholder="0,00"></div>
+      <div class="field" style="flex:1;min-width:110px;"><label for="refRelVAlmoco">V. unitário almoço (R$)</label><input type="text" id="refRelVAlmoco" inputmode="decimal" placeholder="0,00"></div>
+      <div class="field" style="flex:1;min-width:110px;"><label for="refRelVJanta">V. unitário janta (R$)</label><input type="text" id="refRelVJanta" inputmode="decimal" placeholder="0,00"></div>
+    </div>
+    <p class="panel-hint" style="margin:0 0 6px;">Obra, fornecedor e valores unitários ficam guardados para as próximas vezes. Ordem de compras e NF mudam a cada período.</p>
+    <button class="btn" id="refRelGerarAbast" type="button">⬇ Gerar Abastecimento de Refeição</button>
+    <p class="panel-title" style="margin:18px 0 4px;font-size:14px;">Controle para Entrega das Refeições <span class="abn-sub">(com colunas de assinatura)</span></p>
+    <div class="field"><label for="refRelCanteiro">Canteiro de obra (como sai no relatório)</label><input type="text" id="refRelCanteiro" maxlength="80"></div>
+    <button class="btn" id="refRelGerarCtrl" type="button">⬇ Gerar Controle para Entrega</button>
+    <div class="login-error" id="refRelErro"></div>
+    <div class="modal-actions"><button class="btn-ghost" id="refRelFechar" type="button">Fechar</button></div>
+  </div>
+</div>
+
+<!-- ================= MODAL: TRAVAR / DESTRAVAR UM DIA DE REFEIÇÕES ================= -->
+<div class="modal-backdrop" id="modalRefTrava">
+  <div class="modal-box" style="max-width:480px;">
+    <h3 id="refTravaTitulo">Travar o dia</h3>
+    <p class="modal-sub" id="refTravaTexto"></p>
+    <div class="login-error" id="refTravaErro"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="refTravaCancelar" type="button">Cancelar</button>
+      <button class="btn" id="refTravaOk" type="button">Travar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL: LISTA DE UM CAMPO (quem compõe cada número) ================= -->
+<div class="modal-backdrop" id="modalRefLista">
+  <div class="modal-box wide" style="max-width:600px;max-height:92vh;overflow:auto;">
+    <h3 id="refListaTitulo">Lista</h3>
+    <p class="modal-sub" id="refListaSub"></p>
+    <div id="refListaCorpo" class="ref-lista"></div>
+    <div class="modal-actions"><button class="btn" id="refListaFechar" type="button">Fechar</button></div>
+  </div>
+</div>
+
+<!-- ================= MODAL: CLASSIFICAR FUNÇÕES (operacional x administrativo) ================= -->
+<div class="modal-backdrop" id="modalRefFuncoes">
+  <div class="modal-box wide" style="max-width:600px;max-height:92vh;overflow:auto;">
+    <h3>Classificar funções</h3>
+    <p class="modal-sub">Cada função conta como <b>operacional</b> ou <b>administrativa</b> nas refeições. A marcação vale para todas as obras. O que não for alterado segue o padrão sugerido.</p>
+    <div id="refFuncoesLista" class="ref-lista"></div>
+    <div class="login-error" id="refFuncoesErro"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="refFuncoesCancelar" type="button">Cancelar</button>
+      <button class="btn" id="refFuncoesSalvar" type="button">Salvar classificação</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL: PEDIDO AVULSO DE REFEIÇÃO ================= -->
+<div class="modal-backdrop" id="modalRefAvulso">
+  <div class="modal-box" style="max-width:460px;">
+    <h3>Pedido avulso de refeição</h3>
+    <p class="modal-sub">Visitas, reuniões, eventos e outras refeições fora da contagem dos funcionários.</p>
+    <div class="field-row" style="margin:0 0 4px;align-items:flex-start;">
+      <div class="field" style="flex:1;min-width:150px;"><label for="refAvData">Data</label><input type="date" id="refAvData"></div>
+      <div class="field" style="flex:1;min-width:110px;"><label for="refAvQtd">Quantidade</label><input type="number" id="refAvQtd" min="1" max="999" step="1" placeholder="Ex.: 12"></div>
+      <div class="field" style="flex:1;min-width:130px;"><label for="refAvTipo">Tipo</label><select id="refAvTipo"></select></div>
+    </div>
+    <div class="field"><label for="refAvPor">Quem pediu</label><input type="text" id="refAvPor" maxlength="80" placeholder="Nome de quem fez o pedido" autocomplete="off"></div>
+    <div class="field"><label for="refAvObs">Observação <span class="abn-sub">(opcional)</span></label><textarea id="refAvObs" maxlength="300" placeholder="Ex.: visita do cliente, reunião de obra"></textarea></div>
+    <div class="login-error" id="refAvErro"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="refAvCancelar" type="button">Cancelar</button>
+      <button class="btn" id="refAvSalvar" type="button">Registrar pedido</button>
+    </div>
+  </div>
+</div>
+
 <!-- ================= MODAL: DECISÃO (aprovar, reprovar, cancelar) ================= -->
 <div class="modal-backdrop" id="modalAbonoDecisao">
   <div class="modal-box" style="max-width:460px;">
@@ -1269,7 +1490,12 @@
     return true;
   }
   // Nível de acesso ao painel = abas liberadas (campo abas do usuário). Sem o campo: acesso "abonos" = só abonos; senão todas.
+  // Aba Refeições DESLIGADA por enquanto (pedido do usuário em 26/11/2026): o código continua aqui, sem aparecer no menu, no cadastro de usuários,
+  // nos avisos de novidade nem ler/gravar dados. Para religar: REFEICOES_ATIVO = true.
+  var REFEICOES_ATIVO = false;
   var ABAS_TODAS = [["diario","Diário"], ["grade","Grade do Mês"], ["mensal","Resumo Mensal"], ["cadastro","Cadastro"], ["abonos","Solicitações de abonos"]];
+  if(REFEICOES_ATIVO) ABAS_TODAS.push(["refeicoes","Refeições"]);
+  (function(){ var nb = document.querySelector('.tab-btn[data-tab="refeicoes"]'); if(nb && !REFEICOES_ATIVO) nb.style.display = "none"; })();
   function abasDe(u){
     if(u && Array.isArray(u.abas)) return u.abas.filter(function(k){ return ABAS_TODAS.some(function(a){ return a[0] === k; }); });
     return u && u.acesso === "abonos" ? ["abonos"] : ABAS_TODAS.map(function(a){ return a[0]; });
@@ -2371,6 +2597,18 @@
     {id:"2026-11-13-cadastro-excel", abas:["cadastro"], titulo:"Cadastro: extrair os funcionários em Excel",
      html:"<p>Na aba <b>Cadastro</b> há um novo botão <b>⬇ Exportar Excel</b>, ao lado da busca. Ele baixa uma planilha com todos os funcionários da obra, ativos e desligados: matrícula, nome, função, departamento, admissão, demissão, tempo de empresa, situação e liderança.</p>" +
           "<p>Todos os usuários podem extrair. A planilha traz só os funcionários que você tem permissão de ver, e vem com filtros nos títulos.</p>"}
+    ,{id:"2026-11-19-abonos-indicadores", abas:["abonos"], titulo:"Abonos: indicadores e relatório em Excel",
+     html:"<p>Na aba <b>Solicitações de abonos</b> há agora os <b>Indicadores do período</b>: quem mais teve abonos (com faltas, atrasos e saídas) e quem mais solicita (com aprovados, reprovados e pendentes). Clique em um nome para filtrar a lista.</p>" +
+          "<p>O botão <b>⬇ Exportar Excel</b> baixa o relatório completo dos abonos do período, com quem solicitou, quem aprovou, datas e lançamento no ponto, mais os rankings por colaborador e por solicitante.</p>"}
+    ,{id:"2026-11-19-refeicoes-cafe-janta", abas:["refeicoes"], titulo:"Refeições: café, janta e relatórios do fornecedor",
+     html:"<p>Na aba <b>Refeições</b> agora dá para registrar o pedido de <b>café da manhã</b> e de <b>janta</b>: digite direto nas colunas Café e Janta de cada dia (e use a observação no painel do dia).</p>" +
+          "<p>O botão <b>Relatórios do fornecedor</b> gera, no modelo das planilhas de hoje, o <b>Abastecimento de Refeição</b> (com valores) e o <b>Controle para Entrega</b> (com colunas de assinatura). Terceirizados do Essenza não entram na contagem.</p>"}
+    ,{id:"2026-11-19-refeicoes-trava", abas:["refeicoes"], titulo:"Refeições: trava do dia",
+     html:"<p>Na aba <b>Refeições</b> há um <b>cadeado</b> ao lado de cada dia. Depois que o pedido é enviado, clique nele para <b>travar o dia</b>: a contagem (funcionários, terceirizados e avulsos) fica congelada e não muda mais com as sincronizações nem com novas importações.</p>" +
+          "<p>Para corrigir algo, o DP, a administração ou quem travou pode <b>destravar</b> o dia.</p>"}
+    ,{id:"2026-11-19-refeicoes", abas:["refeicoes"], titulo:"Nova aba: controle de Refeições",
+     html:"<p>A nova aba <b>Refeições</b> controla os almoços da obra por dia e por <b>quinzena</b> (01 a 15 e 16 ao fim do mês). Os <b>funcionários</b> são contados sozinhos pelo Diário (quem não tem falta, folga, férias ou atestado no dia), separados em <b>operacional</b> e <b>administrativo</b> pela função. Quem não bate ponto também entra, nos dias úteis (menos recepcionistas e jovens aprendizes). Clique em qualquer número para ver quem o compõe. Para tirar alguém da contagem, abra o dia e marque <b>Não almoçou</b>.</p>" +
+          "<p>Para visitas, reuniões e outras refeições, use <b>+ Pedido avulso</b> (data, quantidade, tipo e quem pediu). Os <b>terceirizados</b> vêm do relatório de acessos da catraca: o DP importa o xlsx em <b>Importar catraca</b> e o sistema conta quem passou pela catraca (entrada ou saída) em cada dia, por empresa. Dá para exportar tudo em Excel.</p>"}
   ];
   function novidadesChave(){ return "apontamento-diario:novidades:" + state.email; }
   function novidadesVistas(){
@@ -2386,6 +2624,7 @@
     if(!state.email || $("modalTrocarSenha").classList.contains("show")) return;
     var vistas = novidadesVistas();
     novidadesAtuais = NOVIDADES.filter(function(n){
+      if(!REFEICOES_ATIVO && n.abas && n.abas.length === 1 && n.abas[0] === "refeicoes") return false;
       return vistas.indexOf(n.id) < 0 && (!n.abas || n.abas.some(function(a){ return abaPermitida(a); }));    // só para quem tem acesso ao que foi atualizado
     });
     if(!novidadesAtuais.length) return;
@@ -2685,11 +2924,18 @@
     state.funcionarios = {};
     state.dias = {}; pontoCache = {};
     state.abonos = {};
+    state.refAjustes = {}; state.refAvulsos = {}; state.refClasses = {}; state.refTerc = {}; state.refTercStatus = null; state.refTercCfg = {}; state.refTravas = {}; state.refPedidos = {}; state.refPedCfg = {}; refDiaAberto = "";
     state.cadSel = {}; cadXl.filtros = {}; cadXl.ordem = null; sabXl.filtros = {}; sabXl.ordem = null;
     state.deptFiltro = "";
     if(state.unsubFuncionarios) state.unsubFuncionarios();
     if(state.unsubDias) state.unsubDias();
     if(state.unsubAbonos) state.unsubAbonos();
+    if(state.unsubRefAj) state.unsubRefAj();
+    if(state.unsubRefAv) state.unsubRefAv();
+    if(state.unsubRefCfg) state.unsubRefCfg();
+    if(state.unsubRefTerc) state.unsubRefTerc();
+    if(state.unsubRefTrava) state.unsubRefTrava();
+    if(state.unsubRefPed) state.unsubRefPed();
 
     // Trocar de obra no menu lateral: descarta qualquer prévia de importação da obra anterior
     // (senão o "Salvar importação" gravaria o arquivo na obra errada).
@@ -2708,6 +2954,7 @@
     $("mesGrade").value = mesDoFechamento(todayIso());
     $("mesResumo").value = mesDoFechamento(todayIso());
     $("mesAbonos").value = mesDoFechamento(todayIso());
+    $("mesRefeicoes").value = todayIso().slice(0, 7); $("quinRefeicoes").value = +todayIso().slice(8) <= 15 ? "1" : "2";
     aplicarMes("Grade"); aplicarMes("Resumo"); aplicarMes("Abonos");
     renderLegend();
     ajustarLarguraPagina();
@@ -2737,6 +2984,32 @@
         state.abonos = out;
         renderAbonos();
       }, function(){ /* sem acesso à coleção de abonos: a aba mostra vazio */ });
+      if(REFEICOES_ATIVO){
+      state.unsubRefAj = state.db.collection("obras/" + obraId + "/refeicoes_ajustes").onSnapshot(function(snap){
+        var out = {}; snap.docs.forEach(function(d){ out[d.id] = d.data(); });
+        state.refAjustes = out; renderRefeicoes();
+      }, function(){ /* sem acesso: a aba conta só pelo Diário */ });
+      state.unsubRefAv = state.db.collection("obras/" + obraId + "/refeicoes_avulsas").onSnapshot(function(snap){
+        var out = {}; snap.docs.forEach(function(d){ out[d.id] = d.data(); });
+        state.refAvulsos = out; renderRefeicoes();
+      }, function(){ /* sem acesso: a aba mostra sem avulsos */ });
+      state.unsubRefTerc = state.db.collection("obras/" + obraId + "/refeicoes_terceiros").onSnapshot(function(snap){
+        var out = {}, st = null, cfg = {}; snap.docs.forEach(function(d){ if(d.id === "_status") st = d.data(); else if(d.id === "_config") cfg = d.data() || {}; else out[d.id] = d.data(); });
+        state.refTerc = out; state.refTercStatus = st; state.refTercCfg = cfg; renderRefeicoes();
+      }, function(){ /* sem acesso: a coluna fica sem dados */ });
+      state.unsubRefTrava = state.db.collection("obras/" + obraId + "/refeicoes_travas").onSnapshot(function(snap){
+        var out = {}; snap.docs.forEach(function(d){ out[d.id] = d.data(); });
+        state.refTravas = out; renderRefeicoes();
+      }, function(){ /* sem acesso: nenhum dia travado */ });
+      state.unsubRefPed = state.db.collection("obras/" + obraId + "/refeicoes_pedidos").onSnapshot(function(snap){
+        var out = {}, cfg = {}; snap.docs.forEach(function(d){ if(d.id === "_config") cfg = d.data() || {}; else out[d.id] = d.data(); });
+        state.refPedidos = out; state.refPedCfg = cfg; renderRefeicoes();
+      }, function(){ /* sem acesso: sem pedidos de café e janta */ });
+      state.unsubRefCfg = state.db.collection("refeicoes_config").onSnapshot(function(snap){
+        var out = {}; snap.docs.forEach(function(d){ if(d.id === "funcoes") out = (d.data() || {}).map || {}; });
+        state.refClasses = out; renderRefeicoes();
+      }, function(){ /* sem acesso: vale o padrão sugerido */ });
+      }
     }
     renderAll();
     if(!isReadOnly()) assinarUsuariosCad();
@@ -3101,6 +3374,91 @@
       return true;
     }).sort(function(a, b){ return String(b.solicitadoEm || "").localeCompare(String(a.solicitadoEm || "")); });
   }
+  // Lista do período com os filtros de situação e tipo (sem a busca): base dos indicadores e dos resumos do Excel.
+  function abnListaBase(){
+    var st = $("abnFiltroStatus").value, tp = $("abnFiltroTipo").value;
+    return abnNoPeriodo(abnVisiveis()).filter(function(a){ return (!st || abnStatusDe(a) === st) && (!tp || a.tipo === tp); });
+  }
+  // Agrupa por colaborador e por solicitante (as canceladas ficam de fora, salvo se o filtro for "Canceladas").
+  function abnAgrupar(lista){
+    var st = $("abnFiltroStatus").value, col = {}, sol = {}, tp = {falta:0, atraso:0, saida:0}, total = 0;
+    lista.forEach(function(a){
+      var s = abnStatusDe(a); if(s === "cancelado" && st !== "cancelado") return;
+      total++; tp[a.tipo] = (tp[a.tipo] || 0) + 1;
+      var c = col[a.funcId] = col[a.funcId] || {nome:a.funcNome || funcName(a.funcId), funcao:fmtFuncao(a.funcFuncao) || "", n:0, falta:0, atraso:0, saida:0, min:0, apr:0, rep:0, pend:0, canc:0};
+      c.n++; c[a.tipo] = (c[a.tipo] || 0) + 1; c.min += parseInt(a.minutos, 10) || 0;
+      var k = normEmail(a.solicitadoPor), p = sol[k] = sol[k] || {nome:a.solicitadoPorNome || nomeBonito(a.solicitadoPor), n:0, apr:0, rep:0, pend:0, canc:0};
+      p.n++;
+      [c, p].forEach(function(x){ if(s === "aprovado") x.apr++; else if(s === "reprovado") x.rep++; else if(s === "cancelado") x.canc++; else x.pend++; });
+    });
+    var ord = function(o){ return Object.keys(o).map(function(k){ return o[k]; }).sort(function(a, b){ return b.n - a.n || a.nome.localeCompare(b.nome); }); };
+    return {colab:ord(col), solic:ord(sol), tipos:tp, total:total};
+  }
+  function abnRenderRank(){
+    if(!$("abnRank")) return;
+    var g = abnAgrupar(abnListaBase()), max = function(l){ return l.length ? l[0].n : 1; };
+    var linhas = function(lista, sub){
+      return lista.length ? lista.slice(0, 10).map(function(x){
+        return '<div class="rk-row"><button type="button" class="rk-name" data-abn-rank="' + escapeHtml(x.nome) + '" title="Filtrar a lista por ' + escapeHtml(x.nome) + '">' + escapeHtml(x.nome) + '</button>' +
+          '<div class="rk-bar"><i style="width:' + Math.max(4, Math.round(100 * x.n / max(lista))) + '%"></i></div><div class="rk-n">' + x.n + "</div>" + '<div class="rk-sub">' + sub(x) + "</div></div>";
+      }).join("") + (lista.length > 10 ? '<div class="abn-sub">e mais ' + (lista.length - 10) + " (todos no Excel)</div>" : "") : '<div class="ref-vazio">Sem solicitações no período.</div>';
+    };
+    $("abnRankColab").innerHTML = linhas(g.colab, function(x){
+      return [x.falta ? x.falta + " falta(s)" : "", x.atraso ? x.atraso + " atraso(s)" : "", x.saida ? x.saida + " saída(s)" : ""].filter(Boolean).join(" · ") + (x.min ? " · " + x.min + " min" : "") + " · " + x.apr + " aprovado(s)" + (x.funcao ? " · " + escapeHtml(x.funcao) : "");
+    });
+    $("abnRankSolic").innerHTML = linhas(g.solic, function(x){
+      return x.apr + " aprovado(s) · " + x.rep + " reprovado(s) · " + x.pend + " pendente(s)";
+    });
+    $("abnRankResumo").textContent = "· " + g.total + " solicitação(ões): " + g.tipos.falta + " falta(s), " + g.tipos.atraso + " atraso(s), " + g.tipos.saida + " saída(s) antecipada(s)";
+  }
+  async function abnExportarExcel(){
+    var lista = abnListaFiltrada(), g = abnAgrupar(abnListaBase()), obraNome = (state.obras[state.obraId] || {}).nome || "obra", p = abnLimites();
+    var dt = function(iso){ return iso ? new Date(String(iso).length === 10 ? iso + "T12:00:00" : iso) : null; };
+    var hm = function(min){ var m = parseInt(min, 10); return m > 0 ? m / 1440 : null; };          // minutos -> tempo do Excel (formato h:mm)
+    var TEMPO = "[h]:mm", wb = new ExcelJS.Workbook();
+    var periodo = (p.ini ? fmtDateBR(p.ini) : "início") + " a " + (p.fim ? fmtDateBR(p.fim) : "hoje"), sub = "Período: " + periodo + " · Gerado em " + periodoLabel();
+    var selTxt = function(id){ var el = $(id); return el && el.selectedIndex >= 0 ? el.options[el.selectedIndex].text : "Todos"; };
+    var filtros = "Situação: " + selTxt("abnFiltroStatus") + " · Tipo: " + selTxt("abnFiltroTipo") + ($("abnBusca").value.trim() ? " · Busca: " + $("abnBusca").value.trim() : "");
+    var C = {al:"center"};
+    // decisões de cada abono (1ª e 2ª aprovação, cancelamento ou autorização no cadastro), em linhas, para filtrar no Excel
+    var decs = function(a){
+      var out = [];
+      if(a.semAprovacao) out.push({etapa:"Sem aprovação", res:"Autorizado no cadastro", por:a.solicitadoPorNome || nomeBonito(a.solicitadoPor || ""), em:a.solicitadoEm, obs:""});
+      if(a.engPor) out.push({etapa:"1ª aprovação", res:a.engResultado === "reprovado" ? "Reprovou" : "Aprovou", por:a.engPorNome || nomeBonito(a.engPor), em:a.engEm, obs:a.engObs || ""});
+      if(a.gerPor) out.push({etapa:"2ª aprovação", res:a.gerResultado === "reprovado" ? "Reprovou" : "Aprovou", por:a.gerPorNome || nomeBonito(a.gerPor), em:a.gerEm, obs:a.gerObs || ""});
+      if(abnStatusDe(a) === "cancelado" && a.decididoPor) out.push({etapa:"Cancelamento", res:"Cancelou", por:a.decididoPorNome || nomeBonito(a.decididoPor), em:a.decididoEm, obs:a.obsDecisao || ""});
+      return out;
+    };
+    var ordenada = lista.slice().sort(function(a, b){ return String(a.data).localeCompare(String(b.data)) || String(a.funcNome).localeCompare(String(b.funcNome)); });
+    var cAb = [{h:"Código", w:17, al:"center"}, {h:"Data da ocorrência", w:13, fmt:"dd/mm/yyyy", al:"center"}, {h:"Colaborador", w:31}, {h:"Função", w:23}, {h:"Tipo", w:15, al:"center"}, {h:"Tempo (h:mm)", w:10, fmt:TEMPO, al:"center"},
+      {h:"Motivo", w:38, wrap:true}, {h:"Situação", w:20, al:"center", wrap:true}, {h:"Solicitante", w:22}, {h:"Solicitado em", w:16, fmt:"dd/mm/yyyy hh:mm", al:"center"},
+      {h:"Aprovação", w:46, wrap:true}, {h:"Lançamento no ponto", w:28, wrap:true}];
+    var rAb = ordenada.map(function(a){
+      var d = decs(a), st = abnStatusDe(a);
+      var aprov = d.length ? d.map(function(x){ return x.etapa + ": " + x.res + " · " + x.por + " · " + fmtDataHora(x.em); }).join("\n") : ((st === "pendente_eng" || st === "pendente_ger") ? "Aguardando: " + abnAprovadoresTxt(a) : "");
+      var lanc = st === "aprovado" ? (a.lancadoPonto ? "Lançado em " + fmtDataHora(a.lancadoEm) + " por " + (a.lancadoPorNome || nomeBonito(a.lancadoPor || "")) : "A lançar no ponto") : "";
+      return [a.id, dt(a.data), a.funcNome || "", fmtFuncao(a.funcFuncao) || "", ABN_TIPOS[a.tipo] || a.tipo, hm(a.minutos), a.motivo || "", ABN_STATUS[st] || st,
+        a.solicitadoPorNome || nomeBonito(a.solicitadoPor || ""), dt(a.solicitadoEm), aprov, lanc];
+    });
+    exportSheet(wb, "Abonos", "ABONOS — " + obraNome, sub, filtros + ". Tempo de atraso e saída em horas:minutos.", cAb, rAb, {totais:{rotulo:"Total", cols:[5]}, congelar:3});
+    var rDec = [];
+    ordenada.forEach(function(a){ decs(a).forEach(function(x){ rDec.push([a.id, dt(a.data), a.funcNome || "", x.etapa, x.res, x.por, dt(x.em), x.obs]); }); });
+    exportSheet(wb, "Decisões", "DECISÕES DOS ABONOS — " + obraNome, sub, "Uma linha por decisão: 1ª e 2ª aprovação, cancelamento ou autorização no cadastro de quem solicitou.",
+      [{h:"Código", w:17, al:"center"}, {h:"Data da ocorrência", w:13, fmt:"dd/mm/yyyy", al:"center"}, {h:"Colaborador", w:31}, {h:"Etapa", w:16, al:"center"}, {h:"Resultado", w:20, al:"center"}, {h:"Decidido por", w:26}, {h:"Em", w:16, fmt:"dd/mm/yyyy hh:mm", al:"center"}, {h:"Observação", w:40, wrap:true}], rDec, {congelar:1});
+    exportSheet(wb, "Por colaborador", "ABONOS POR COLABORADOR — " + obraNome, sub, "Ranking de quem mais teve abonos (canceladas ficam de fora). " + filtros + ".",
+      [{h:"Colaborador", w:36}, {h:"Função", w:28}, {h:"Total", w:9, al:"center"}, {h:"Faltas", w:9, al:"center"}, {h:"Atrasos", w:9, al:"center"}, {h:"Saídas", w:9, al:"center"}, {h:"Tempo (h:mm)", w:13, fmt:TEMPO, al:"center"},
+       {h:"Aprovados", w:11, al:"center"}, {h:"Reprovados", w:11, al:"center"}, {h:"Pendentes", w:11, al:"center"}],
+      g.colab.map(function(x){ return [x.nome, x.funcao, x.n, x.falta, x.atraso, x.saida, hm(x.min), x.apr, x.rep, x.pend]; }), {totais:{rotulo:"Total", cols:[2, 3, 4, 5, 6, 7, 8, 9]}, congelar:1});
+    exportSheet(wb, "Por solicitante", "ABONOS POR SOLICITANTE — " + obraNome, sub, "Ranking de quem mais solicita (canceladas ficam de fora). " + filtros + ".",
+      [{h:"Solicitante", w:32}, {h:"Total", w:9, al:"center"}, {h:"Aprovados", w:11, al:"center"}, {h:"Reprovados", w:11, al:"center"}, {h:"Pendentes", w:11, al:"center"}],
+      g.solic.map(function(x){ return [x.nome, x.n, x.apr, x.rep, x.pend]; }), {totais:{rotulo:"Total", cols:[1, 2, 3, 4]}, congelar:1});
+    var m = $("abnMsg");
+    try{
+      var buf = await wb.xlsx.writeBuffer();
+      await saveFile("Abonos - " + obraNome + " - " + (p.ini || "inicio") + " a " + (p.fim || "hoje") + ".xlsx", new Blob([buf], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+      m.className = "status-msg show ok"; m.textContent = "Planilha gerada: " + lista.length + " abono(s), " + g.colab.length + " colaborador(es), " + g.solic.length + " solicitante(s).";
+    }catch(e){ m.className = "status-msg show error"; m.textContent = "Não consegui gerar a planilha: " + ((e && e.message) || "tente de novo."); }
+  }
   function renderAbonos(){
     var corpo = $("abnTbody"); if(!corpo || !state.obraId) return;
     abnAtualizarBadge(); abnRenderPeriodoInfo();
@@ -3127,6 +3485,7 @@
     $("abnNivelInfo").textContent = "Seu nível: " + (abnNivel() === "admin" ? "Administração (todas as etapas)" : ABN_NIVEL_ROTULO[abnNivel()]) +
       (state.perfil && !isAdmin() ? (state.perfil.abonoSemAprovacao ? " · suas solicitações não precisam de aprovação" : (state.perfil.aprovadores && state.perfil.aprovadores.length ? " · suas solicitações são aprovadas por " + (function(pe){ return pe.e1.map(function(p){ return p.nome; }).join(" ou ") + (pe.e2.length ? " → " + pe.e2.map(function(p){ return p.nome; }).join(" ou ") : ""); })(aprovPorEtapa(state.perfil.aprovadores)) : "")) : "") +
       (abnVeTudo() ? "" : vinc ? " — você vê " + vinc + " colaborador" + (vinc === 1 ? "" : "es") + " sob a sua liderança." : " — você ainda não está vinculado a nenhum colaborador (o DP faz isso em Cadastro > Liderança).");
+    abnRenderRank();
     var lista = abnListaFiltrada(), dp = abnEhDP();
     var linhaAbono = function(a){
       var tipo = ABN_TIPOS[a.tipo] || a.tipo, min = a.minutos ? ' <span class="abn-sub">' + a.minutos + " min</span>" : "";
@@ -3168,7 +3527,7 @@
       });
     });
   }
-  // Faltas (F) e atrasos do colaborador, vindos do ponto/Diário, até ontem e nos últimos 62 dias. Atraso só em dia sem código de ausência.
+  // Faltas (F) e atrasos do colaborador, vindos do ponto/Diário, até hoje (o dia de hoje pode estar parcial) e nos últimos 62 dias. Atraso só em dia sem código de ausência.
   // Prazo para quem não é DP/administração: o período de fechamento (16 a 15) pode receber solicitações até o dia 21 do mês em que fecha.
   // Ex.: período 16/10 a 15/11 aceita até 21/11; depois disso só vale o período seguinte. Dentro do prazo, o período anterior ainda aparece.
   function abnLimitado(){ return !isAdmin() && !abnEhDP(); }
@@ -3203,7 +3562,7 @@
   }
   function abnDiasOcorr(){        // dias que entram na busca: só o período de apuração em aberto (vale para todos; DP/admin ainda podem digitar outra data)
     var hoje = todayIso(), lim = addDaysIso(hoje, -62), pz = abnPrazo().ini; if(pz > lim) lim = pz;
-    return Object.keys(state.dias).filter(function(iso){ return iso < hoje && iso >= lim; }).sort();
+    return Object.keys(state.dias).filter(function(iso){ return iso <= hoje && iso >= lim; }).sort();
   }
   function abnOcorrencias(fid){
     var out = [];
@@ -3228,6 +3587,7 @@
     abnIdx = {porData:porData, datas:Object.keys(porData).sort().reverse()};
   }
   function abnSemana(iso){ return new Date(iso + "T12:00:00").toLocaleDateString("pt-BR", {weekday:"short"}).replace(".", ""); }
+  function abnRotDia(iso){ return iso === todayIso() ? "hoje" : abnSemana(iso); }      // na lista de ocorrências do pedido de abono: o dia de hoje vem destacado (e pode estar parcial)
   function abnRotOcorr(o){ return o.tipo === "falta" ? '<span class="t-falta">Falta</span>' : '<span class="t-atraso">Atraso ' + fmtHM(o.min) + "</span>"; }
   function abnRenderOcorr(){
     var box = $("abnOcorr"), fid = $("abnFunc").value, dt = $("abnFiltroData").value;
@@ -3253,7 +3613,7 @@
       var ja = abnJaSolicitado(o.fid, o.iso, o.tipo), sel = !!abnSel[abnChave(o)];
       var f = state.funcionarios[o.fid] || {};
       var esq = porData ? '<span class="nm">' + escapeHtml(funcName(o.fid)) + "</span><small>" + escapeHtml(fmtFuncao(f.funcao) || "") + "</small> " + abnRotOcorr(o)
-                        : "<b>" + escapeHtml(abnSemana(o.iso)) + " " + escapeHtml(fmtDateBR(o.iso).slice(0, 5)) + "</b>" + abnRotOcorr(o);
+                        : "<b>" + escapeHtml(abnRotDia(o.iso)) + " " + escapeHtml(fmtDateBR(o.iso).slice(0, 5)) + "</b>" + abnRotOcorr(o);
       return '<button type="button" class="abn-oc' + (sel ? " sel" : "") + '" data-fid="' + escapeHtml(o.fid) + '" data-iso="' + o.iso + '" data-tipo="' + o.tipo + '" data-min="' + (o.min || "") + '"' + (ja ? " disabled" : "") + ' aria-pressed="' + sel + '">' +
         '<span><span class="ck">✓</span>' + esq + "</span>" + (ja ? '<span class="abn-status ' + abnStatusDe(ja) + '">Já solicitado</span>' : "") + "</button>";
     }).join("");
@@ -3295,7 +3655,7 @@
     $("abnFuncInfo").textContent = todos.length ? todos.length + " colaborador" + (todos.length === 1 ? "" : "es") : "";
     abnConstruirIndice(todos);
     $("abnFiltroData").innerHTML = '<option value="">' + (abnIdx.datas.length ? "Todas as datas…" : "Sem ocorrências no período") + "</option>" + abnIdx.datas.map(function(iso){
-      var n = abnIdx.porData[iso].length; return '<option value="' + iso + '">' + escapeHtml(abnSemana(iso) + " " + fmtDateBR(iso) + " · " + n + " colaborador" + (n === 1 ? "" : "es")) + "</option>";
+      var n = abnIdx.porData[iso].length; return '<option value="' + iso + '">' + escapeHtml(abnRotDia(iso) + " " + fmtDateBR(iso) + " · " + n + " colaborador" + (n === 1 ? "" : "es")) + "</option>";
     }).join("");
     if(abnIdx.datas.indexOf(dAtual) >= 0) $("abnFiltroData").value = dAtual; else abnModoData = false;
     $("abnDataInfo").textContent = abnIdx.datas.length ? abnIdx.datas.length + " data" + (abnIdx.datas.length === 1 ? "" : "s") + " com ocorrência" : "";
@@ -3550,6 +3910,7 @@
     renderMensal();
     renderCadastro();
     renderAbonos();
+    renderRefeicoes();
   }
 
   // ================= TAB: DIÁRIO =================
@@ -4074,6 +4435,56 @@
     }
   }
 
+  // Monta uma aba no mesmo modelo das outras exportações (Vale-Transporte/HHT/Grade): título, subtítulo, faixa navy, cabeçalho cinza com filete verde,
+  // linhas zebradas, linha de totais e painéis congelados. cols: [{h, w, fmt, al, wrap}]; rows: arrays (valor ou {formula:"SUM(C{r}:F{r})", result}); opt: {totais:{rotulo, cols:[idx]}, congelar, cinza:[bool]}.
+  function exportSheet(wb, nome, titulo, subtitulo, info, cols, rows, opt){
+    opt = opt || {};
+    var larg = cols.map(function(c){ return c.w || 14; }), ws = wb.addWorksheet(nome, {pageSetup:{paperSize:9, orientation:cols.length > 6 ? "landscape" : "portrait", fitToPage:true, fitToWidth:1, fitToHeight:0,
+      horizontalCentered:true, margins:{left:0.4, right:0.4, top:0.55, bottom:0.55, header:0.25, footer:0.25}}});
+    var FIRST = 2, last = FIRST + cols.length - 1;
+    var hr = buildExportHeader(ws, titulo, subtitulo, info, last);
+    ws.getColumn(1).width = 1.8;
+    var quebra = false;
+    cols.forEach(function(c, i){
+      var h = String(c.h), minimo = Math.ceil(h.length * 1.1) + 2;
+      if(minimo > larg[i]) quebra = true;
+      ws.getColumn(FIRST + i).width = larg[i]; ws.getCell(hr, FIRST + i).value = c.h;
+    });
+    styleExportHeaderRow(ws, hr, FIRST, last);
+    for(var k = FIRST; k <= last; k++) ws.getCell(hr, k).alignment = {vertical:"middle", horizontal:"center", wrapText:true};
+    ws.getRow(hr).height = quebra ? 32 : 20;
+    // faixa azul com o texto explicativo: quebra em quantas linhas precisar
+    var totalW = larg.reduce(function(a, b){ return a + b; }, 0), linhasInfo = Math.max(1, Math.ceil(String(info || "").length / Math.max(20, totalW * 0.92)));
+    ws.getRow(6).height = Math.max(22, 15 * linhasInfo + 8);
+    ws.getCell(6, 2).alignment = {vertical:"middle", indent:1, wrapText:true};
+    rows.forEach(function(r, idx){
+      var rr = hr + 1 + idx;
+      r.forEach(function(v, i){
+        var c = ws.getCell(rr, FIRST + i), d = cols[i];
+        if(v && typeof v === "object" && v.formula) v = {formula:v.formula.replace(/\{r\}/g, rr), result:v.result};
+        c.value = (v === "" || v === undefined) ? null : v;
+        if(d.fmt) c.numFmt = d.fmt;
+        c.alignment = {horizontal:d.al || "left", vertical:"middle", wrapText:!!d.wrap};
+      });
+      styleExportDataRow(ws, rr, FIRST, last, idx % 2 === 1);
+      if(opt.cinza && opt.cinza[idx]) for(var k2 = FIRST; k2 <= last; k2++) ws.getCell(rr, k2).font = {name:EXPORT_FONT, size:10, color:{argb:"FF8A8F98"}};
+    });
+    var n = rows.length, fim = hr + n;
+    if(opt.totais && n){
+      var rt = fim + 1; ws.getCell(rt, FIRST).value = opt.totais.rotulo || "Total";
+      opt.totais.cols.forEach(function(ci){
+        var L = ws.getColumn(FIRST + ci).letter, soma = rows.reduce(function(t, r){ var v = r[ci]; return t + (parseFloat(v && typeof v === "object" ? v.result : v) || 0); }, 0);
+        var c = ws.getCell(rt, FIRST + ci); c.value = {formula:"SUM(" + L + (hr + 1) + ":" + L + fim + ")", result:soma};
+        if(cols[ci].fmt) c.numFmt = cols[ci].fmt; c.alignment = {horizontal:cols[ci].al || "center"};
+      });
+      styleExportTotalsRow(ws, rt, FIRST, last);
+    }
+    ws.views = [{state:"frozen", ySplit:hr, xSplit:opt.congelar || 0, showGridLines:false}];
+    if(n) ws.autoFilter = {from:{row:hr, column:FIRST}, to:{row:fim, column:last}};
+    ws.pageSetup.printTitlesRow = hr + ":" + hr;
+    ws.headerFooter = {oddFooter:"&L&8Apontamento Diário · Rio Ave&C&8Página &P de &N&R&8Gerado em &D"};
+    return ws;
+  }
   function periodoLabel(){
     var d = new Date();
     return d.toLocaleDateString("pt-BR");
@@ -5287,6 +5698,647 @@
     }
   }
 
+  // ================= TAB: REFEIÇÕES =================
+  // Controle de almoço na obra, por QUINZENA (01 a 15 e 16 ao fim do mês). Funcionários: contados sozinhos pelo Diário (quem bate ponto e não tem
+  // código de ausência no dia), separados em OPERACIONAL e ADMINISTRATIVO pela função, com exceções marcadas à mão ("não almoçou").
+  // Terceirizados: virão da catraca da obra (ainda não ligado). Avulsos: pedidos digitados (visitas, reuniões…).
+  // Dados: obras/<obra>/refeicoes_ajustes/<AAAA-MM-DD> = {sem:{<fid>:{motivo, por, porNome, em}}}; obras/<obra>/refeicoes_avulsas/<REF-AAAAMMDD-XXXX>;
+  // refeicoes_config/funcoes = {map:{<função normalizada>:"op"|"adm"}} (vale para todas as obras; o que não está no mapa segue o padrão abaixo).
+  var REF_TIPOS = ["Almoço"];
+  var REF_ADM_RE = /administrativ|engenheir|arquitet|analista|assistente|secretari|recepcion|gerente|diretor|coordenador|comprador|orcament|projetist|planejador|contador|contabil|financeiro|juridic|recursos humanos|tecnico em seguranca|estagi|apontador|almoxarif/;
+  var REF_CLASSES = {op:"Operacional", adm:"Administrativo"};
+  // Funções que não entram na contagem de almoço (bata ponto ou não): recepcionistas e jovens aprendizes.
+  var REF_EXCLUI_RE = /recepcion|aprendiz/;
+  // Quem não bate ponto não tem código de ausência no Diário: conta só em dia útil (segunda a sexta, sem feriado); sábado, domingo e feriado ficam de fora.
+  function refDiaUtil(iso){ var d = new Date(iso + "T12:00:00").getDay(); return d >= 1 && d <= 5 && !feriadoDoDia(iso); }
+  var refDiaAberto = "", refConfirmaDel = "";
+  function refChaveFuncao(f){ return normName(f || "") || "sem funcao"; }
+  function refClassePadrao(chave){ return REF_ADM_RE.test(chave) ? "adm" : "op"; }
+  function refClasseDe(id){
+    var chave = refChaveFuncao((state.funcionarios[id] || {}).funcao), o = (state.refClasses || {})[chave];
+    return (o === "op" || o === "adm") ? o : refClassePadrao(chave);
+  }
+  function refElegiveis(iso){
+    if(!state.dias[iso]) return [];            // dia sem ponto importado: ainda não dá para contar
+    var perm = deptsPermitidosDoUsuario();
+    return Object.keys(state.funcionarios).filter(function(id){
+      var f = state.funcionarios[id];
+      if(!visivelNaVisao(id, true)) return false;
+      if(REF_EXCLUI_RE.test(refChaveFuncao(f.funcao))) return false;
+      if(!batePonto(id) && !refDiaUtil(iso)) return false;
+      if(perm && perm.indexOf(deptKey(f.departamento)) < 0) return false;
+      if(f.admissao && f.admissao > iso) return false;
+      if(f.inativo && f.demissao && f.demissao < iso) return false;
+      var a = getAusenciaDoDia(iso, id);
+      return !(a && a.codigo);
+    }).sort(function(a, b){ return funcName(a).localeCompare(funcName(b)); });
+  }
+  // Dia TRAVADO (pedido enviado): vale a foto tirada na hora de travar (pessoas, exceções, terceirizados e avulsos) e nada mais muda com as sincronizações.
+  function refTravaDe(iso){ var t = (state.refTravas || {})[iso]; return (t && t.travado) ? t : null; }
+  function refAvulsosDoDia(iso){
+    var tr = refTravaDe(iso); if(tr) return (tr.avulsos || []).slice();
+    var av = state.refAvulsos || {};
+    return Object.keys(av).map(function(k){ var a = av[k]; a.id = k; return a; }).filter(function(a){ return a.data === iso; })
+      .sort(function(x, y){ return String(x.criadoEm || "").localeCompare(String(y.criadoEm || "")); });
+  }
+  function refNumPed(v){ var n = parseInt(v, 10); return n > 0 ? n : 0; }
+  function refPessoaSnap(id){ var f = state.funcionarios[id] || {}; return {id:id, n:funcName(id), f:fmtFuncao(f.funcao) || "", np:!batePonto(id)}; }
+  function refContagemVivo(iso){
+    var tem = !!state.dias[iso], el = refElegiveis(iso), sem = ((state.refAjustes || {})[iso] || {}).sem || {};
+    var n = {op:0, adm:0}, nSem = 0, listas = {op:[], adm:[]}, semList = [];
+    el.forEach(function(id){
+      var k = refClasseDe(id), p = refPessoaSnap(id);
+      if(sem[id]){ nSem++; semList.push({id:id, n:p.n, f:p.f, c:k, m:sem[id].motivo || "", p:sem[id].porNome || ""}); }
+      else { n[k]++; listas[k].push(p); }
+    });
+    var nAv = refAvulsosDoDia(iso).reduce(function(t, a){ return t + (parseInt(a.qtd, 10) || 0); }, 0);
+    var td = (state.refTerc || {})[iso] || null, nTerc = td ? (parseInt(td.total, 10) || 0) : 0;      // terceirizados: pessoas na catraca no dia
+    var pd = (state.refPedidos || {})[iso] || null;      // café e janta: pedido manual
+    return {tem:tem, elegiveis:el, sem:sem, nSem:nSem, semList:semList, listas:listas, nOp:n.op, nAdm:n.adm, nFunc:n.op + n.adm, nAv:nAv, nTerc:nTerc, temTerc:!!td, terc:td, total:n.op + n.adm + nTerc + nAv,
+      cafe:refNumPed(pd && pd.cafe), janta:refNumPed(pd && pd.janta), cafeTxt:(pd && pd.cafe != null) ? pd.cafe : "", jantaTxt:(pd && pd.janta != null) ? pd.janta : "", obsPed:(pd && pd.obs) || "", temPed:!!pd};
+  }
+  function refContagem(iso){
+    var tr = refTravaDe(iso); if(!tr) return refContagemVivo(iso);
+    return {tem:true, travado:true, trava:tr, elegiveis:[], sem:{}, nSem:(tr.sem || []).length, semList:tr.sem || [], listas:{op:tr.op || [], adm:tr.adm || []}, nOp:tr.nOp || 0, nAdm:tr.nAdm || 0,
+      nFunc:(tr.nOp || 0) + (tr.nAdm || 0), nAv:tr.nAv || 0, nTerc:tr.nTerc || 0, temTerc:!!tr.temTerc, terc:tr.terc || null, total:tr.total || 0,
+      cafe:tr.cafe || 0, janta:tr.janta || 0, cafeTxt:tr.cafe != null ? tr.cafe : "", jantaTxt:tr.janta != null ? tr.janta : "", obsPed:tr.obsPed || "", temPed:!!tr.temPed};
+  }
+  function refSnapshot(iso){
+    var c = refContagemVivo(iso), terc = c.terc ? {total:c.nTerc, empresas:c.terc.empresas || {}} : null;
+    return {travado:true, data:iso, op:c.listas.op, adm:c.listas.adm, nOp:c.nOp, nAdm:c.nAdm, sem:c.semList, temTerc:c.temTerc, terc:terc, nTerc:c.nTerc,
+      avulsos:refAvulsosDoDia(iso).map(function(a){ return {id:a.id || "", data:a.data || iso, qtd:parseInt(a.qtd, 10) || 0, tipo:a.tipo || "Almoço", pedidoPor:a.pedidoPor || "", obs:a.obs || "", criadoPor:a.criadoPor || "", criadoPorNome:a.criadoPorNome || "", criadoEm:a.criadoEm || ""}; }),
+      nAv:c.nAv, total:c.total, cafe:c.cafe, janta:c.janta, obsPed:c.obsPed || "", temPed:!!c.temPed};
+  }
+  // Pedir/confirmar a trava (ou destravar) de um dia
+  var refTravaAlvo = "";
+  function refPedirTrava(iso){
+    var c = refContagem(iso), tr = c.travado ? c.trava : null, m = $("refMsg");
+    refTravaAlvo = iso; $("refTravaErro").classList.remove("show");
+    if(tr){
+      if(!(isAdmin() || !isReadOnly() || normEmail(tr.por) === state.email)){ m.className = "status-msg show error"; m.textContent = "Só o DP, a administração ou quem travou pode destravar este dia."; return; }
+      $("refTravaTitulo").textContent = "Destravar " + fmtDateBR(iso);
+      $("refTravaTexto").textContent = "Travado por " + (tr.porNome || nomeBonito(tr.por || "")) + " em " + fmtDataHora(tr.em) + " (total " + (tr.total || 0) + "). Ao destravar, a contagem do dia volta a seguir o Diário, a catraca e os pedidos avulsos, e pode mudar.";
+      $("refTravaOk").textContent = "Destravar";
+    } else {
+      if(!(c.tem || c.nAv || c.temTerc)){ m.className = "status-msg show error"; m.textContent = "Este dia ainda não tem nada para travar (sem ponto, catraca ou pedidos)."; return; }
+      $("refTravaTitulo").textContent = "Travar " + fmtDateBR(iso) + " · pedido enviado";
+      $("refTravaTexto").textContent = "A contagem atual será congelada: " + c.nOp + " operacional, " + c.nAdm + " administrativo, " + c.nTerc + " terceirizado(s) e " + c.nAv + " avulso(s) = " + c.total + " almoço(s); café " + c.cafe + " e janta " + c.janta + ". Depois disso nada muda com as sincronizações, importações nem digitação.";
+      $("refTravaOk").textContent = "Travar o dia";
+    }
+    $("modalRefTrava").classList.add("show");
+  }
+  async function refConfirmarTrava(){
+    var iso = refTravaAlvo, erro = $("refTravaErro"); erro.classList.remove("show");
+    if(!iso || !state.db || !state.obraId) return;
+    var tr = refTravaDe(iso), col = state.db.collection("obras/" + state.obraId + "/refeicoes_travas"), agora = new Date().toISOString();
+    $("refTravaOk").disabled = true;
+    try{
+      if(tr){
+        var d = {travado:false, data:iso, destravadoEm:agora, destravadoPor:state.email, destravadoPorNome:abnNomeUsuario(), travadoEm:tr.em || "", travadoPor:tr.por || ""};
+        (state.refTravas = state.refTravas || {})[iso] = d; await col.doc(iso).set(d);
+      } else {
+        var snap = refSnapshot(iso); snap.em = agora; snap.por = state.email; snap.porNome = abnNomeUsuario();
+        (state.refTravas = state.refTravas || {})[iso] = snap; await col.doc(iso).set(snap);
+      }
+      $("modalRefTrava").classList.remove("show"); renderRefeicoes();
+      var m = $("refMsg"); m.className = "status-msg show ok"; m.textContent = tr ? "Dia " + fmtDateBR(iso) + " destravado." : "Dia " + fmtDateBR(iso) + " travado: a contagem não muda mais.";
+    }catch(e){ erro.textContent = "Não consegui salvar: " + ((e && (e.code || e.message)) || "tente de novo."); erro.classList.add("show"); }
+    $("refTravaOk").disabled = false;
+  }
+  function refIntervalo(ym, q){
+    var nd = daysInMonth(ym), fim = ym + "-" + String(nd).padStart(2, "0");
+    if(q === "1") return {ini:ym + "-01", fim:ym + "-15"};
+    if(q === "2") return {ini:ym + "-16", fim:fim};
+    return {ini:ym + "-01", fim:fim};
+  }
+  function refRotuloQuin(ym, q){
+    var r = refIntervalo(ym, q), nome = q === "1" ? "1ª quinzena" : (q === "2" ? "2ª quinzena" : "Mês inteiro");
+    return nome + " (" + r.ini.slice(8) + " a " + r.fim.slice(8) + "/" + ym.slice(5) + ")";
+  }
+  // Todos os dias do mês (até hoje, ou com pedido avulso), com a contagem de cada um; as quinzenas somam a partir daqui.
+  function refMesCalculado(ym){
+    var hoje = todayIso(), amanha = addDaysIso(hoje, 1), nd = daysInMonth(ym), out = [];
+    for(var d = 1; d <= nd; d++){
+      var iso = ym + "-" + String(d).padStart(2, "0"), c = refContagem(iso);
+      if(iso > amanha && !c.nAv && !c.temPed) continue;      // dias futuros só aparecem com pedido avulso ou de café/janta (e o dia de amanhã, para já poder pedir)
+      out.push({iso:iso, c:c});
+    }
+    return out;
+  }
+  function refSomar(linhas, ini, fim){
+    var t = {op:0, adm:0, terc:0, av:0, total:0, cafe:0, janta:0, dias:0};
+    linhas.forEach(function(l){ if(l.iso < ini || l.iso > fim) return; t.op += l.c.nOp; t.adm += l.c.nAdm; t.terc += l.c.nTerc; t.av += l.c.nAv; t.total += l.c.total; t.cafe += l.c.cafe; t.janta += l.c.janta; if(l.c.total) t.dias++; });
+    return t;
+  }
+  function refSelecao(){
+    var ym = $("mesRefeicoes").value || todayIso().slice(0, 7), q = $("quinRefeicoes").value || "1";
+    var iv = refIntervalo(ym, q), todas = refMesCalculado(ym);
+    return {ym:ym, q:q, iv:iv, todas:todas, linhas:todas.filter(function(l){ return l.iso >= iv.ini && l.iso <= iv.fim; })};
+  }
+  // Número clicável: abre a lista de quem compõe aquele campo (operacional, administrativo, avulsos ou todos) no dia ou no intervalo.
+  function refLink(valor, campo, ini, fim, rot){
+    if(!valor) return String(valor);
+    return '<a href="#" class="nome-link" data-ref-lista="' + campo + '" data-ini="' + ini + '" data-fim="' + fim + '" data-rot="' + escapeHtml(rot) + '" title="Ver a lista">' + valor + "</a>";
+  }
+  var REF_CAMPOS = {op:"Operacional", adm:"Administrativo", terc:"Terceirizados", av:"Pedidos avulsos", total:"Todos os almoços"};
+  function refAbrirLista(campo, ini, fim, rot){
+    var linhas = refMesCalculado(ini.slice(0, 7)).filter(function(l){ return l.iso >= ini && l.iso <= fim; });
+    var umDia = ini === fim, pessoas = {}, nAlm = 0, porEmp = {}, nTerc = 0, av = [];
+    linhas.forEach(function(l){
+      ["op", "adm"].forEach(function(k){
+        if(campo === "av" || campo === "terc" || (campo !== "total" && campo !== k)) return;
+        (l.c.listas[k] || []).forEach(function(p){ var x = pessoas[p.id] = pessoas[p.id] || {p:p, k:k, d:0}; x.d++; nAlm++; });
+      });
+      if(campo === "terc" || campo === "total"){
+        var emp = (l.c.terc && l.c.terc.empresas) || {};
+        Object.keys(emp).forEach(function(e){ (emp[e].pessoas || []).forEach(function(nm){ var m = (porEmp[e] = porEmp[e] || {}); m[nm] = (m[nm] || 0) + 1; nTerc++; }); });
+      }
+      if(campo === "av" || campo === "total") refAvulsosDoDia(l.iso).forEach(function(a){ av.push(a); });
+    });
+    var sub = {op:[], adm:[]};
+    Object.keys(pessoas).sort(function(a, b){ return pessoas[a].p.n.localeCompare(pessoas[b].p.n); }).forEach(function(id){ sub[pessoas[id].k].push(pessoas[id]); });
+    av.sort(function(x, y){ return (x.data + (x.criadoEm || "")).localeCompare(y.data + (y.criadoEm || "")); });
+    var nAv = av.reduce(function(t, a){ return t + (parseInt(a.qtd, 10) || 0); }, 0);
+    var pessoa = function(x){
+      return '<div class="ref-item"><div class="ref-nome">' + escapeHtml(x.p.n) + "<small>" + escapeHtml(x.p.f || "") + (x.p.np ? " · não bate ponto" : "") + "</small></div>" +
+        (umDia ? "" : '<span class="abn-sub">' + x.d + " dia(s)</span>") + "</div>";
+    };
+    var html = "";
+    ["op", "adm"].forEach(function(k){
+      if(!sub[k].length) return;
+      html += (campo === "total" ? '<div class="ref-grupo">' + REF_CLASSES[k] + " · " + sub[k].length + " pessoa(s)</div>" : "") + sub[k].map(pessoa).join("");
+    });
+    var emps = Object.keys(porEmp).sort();
+    if(emps.length){
+      if(campo === "total") html += '<div class="ref-grupo">Terceirizados · ' + emps.reduce(function(t, e){ return t + Object.keys(porEmp[e]).length; }, 0) + " pessoa(s)</div>";
+      html += emps.map(function(e){
+        var nomes = Object.keys(porEmp[e]).sort(function(a, b){ return a.localeCompare(b); });
+        return '<div class="ref-grupo">' + escapeHtml(e) + " · " + nomes.length + "</div>" + nomes.map(function(n){
+          return '<div class="ref-item"><div class="ref-nome">' + escapeHtml(n) + "</div>" + (umDia ? "" : '<span class="abn-sub">' + porEmp[e][n] + " dia(s)</span>") + "</div>";
+        }).join("");
+      }).join("");
+    }
+    if(av.length) html += (campo === "total" ? '<div class="ref-grupo">Pedidos avulsos · ' + nAv + "</div>" : "") + av.map(function(a){
+      return '<div class="ref-item"><div class="ref-nome"><b>' + (parseInt(a.qtd, 10) || 0) + "</b> " + escapeHtml(a.tipo || "Almoço") + (a.pedidoPor ? " · pedido por " + escapeHtml(a.pedidoPor) : "") +
+        "<small>" + (umDia ? "" : escapeHtml(fmtDateBR(a.data)) + " · ") + (a.obs ? escapeHtml(a.obs) : "registrado por " + escapeHtml(a.criadoPorNome || nomeBonito(a.criadoPor || ""))) + "</small></div></div>";
+    }).join("");
+    $("refListaTitulo").textContent = REF_CAMPOS[campo] + " · " + rot;
+    var npes = sub.op.length + sub.adm.length;
+    $("refListaSub").textContent = (campo === "av" ? nAv + " almoço(s) em " + av.length + " pedido(s)"
+      : (campo === "terc" ? emps.length + " empresa(s) · " + nTerc + " passagem(ns) de pessoa"
+        : npes + " pessoa(s) · " + nAlm + " almoço(s)" + (campo === "total" ? " + " + nTerc + " terceirizado(s) + " + nAv + " avulso(s)" : ""))) + (umDia ? "" : ". \"dia(s)\" = dias em que a pessoa almoçou ou passou pela catraca no período.");
+    $("refListaCorpo").innerHTML = html || '<div class="ref-vazio">Ninguém neste campo.</div>';
+    $("modalRefLista").classList.add("show");
+  }
+  var refRenderPend = false, refHoldTs = 0;
+  function refInput(iso, campo, valor, bloq){
+    return bloq ? '<span class="num">' + (valor === "" ? "—" : escapeHtml(String(valor))) + "</span>"
+      : '<input type="number" min="0" step="1" class="ref-num" data-ref-ped="' + campo + '" data-iso="' + iso + '" value="' + escapeHtml(String(valor)) + '" aria-label="' + (campo === "cafe" ? "Café" : "Janta") + " de " + fmtDateBR(iso) + '">';
+  }
+  function renderRefeicoes(){
+    if(!$("refTbody") || !$("tab-refeicoes").classList.contains("active")) return;      // só calcula com a aba aberta
+    var ae = document.activeElement, noFoco = ae && $("refTbody").contains(ae) && /^(INPUT|A|BUTTON)$/.test(ae.tagName);
+    if(noFoco || Date.now() - refHoldTs < 500){ refRenderPend = true; return; }      // não tira o foco de quem está digitando (o "change" dispara no meio do Tab)
+    var r = refSelecao(), hoje = todayIso(), t = refSomar(r.linhas, r.iv.ini, r.iv.fim), hojeLinha = null;
+    $("refObraSub").textContent = (state.obras[state.obraId] || {}).nome || "";
+    $("btnRefFuncoes").style.display = (isAdmin() || !isReadOnly()) ? "" : "none";      // a classificação vale para todas as obras: só DP e administração mudam
+    $("btnRefImport").style.display = (isAdmin() || !isReadOnly()) ? "" : "none";
+    r.linhas.forEach(function(l){ if(l.iso === hoje) hojeLinha = l; });
+    $("refKpis").innerHTML = kpiCard("Almoços da quinzena", t.total, "") + kpiCard("Operacional", t.op, "") + kpiCard("Administrativo", t.adm, "") + kpiCard("Terceirizados", t.terc, "") + kpiCard("Avulsos", t.av, "") + kpiCard("Café", t.cafe, "") + kpiCard("Janta", t.janta, "");
+    var resumoLinha = function(rotulo, iv, cls, q){
+      var x = refSomar(r.todas, iv.ini, iv.fim), L = function(v, c){ return refLink(v, c, iv.ini, iv.fim, rotulo); };
+      return '<tr class="' + cls + '"' + (q ? ' data-ref-quin="' + q + '"' : "") + "><td>" + escapeHtml(rotulo) + '</td><td class="num">' + L(x.op, "op") + '</td><td class="num">' + L(x.adm, "adm") + '</td><td class="num">' + L(x.terc, "terc") + '</td><td class="num">' + L(x.av, "av") + '</td><td class="num">' + x.cafe + '</td><td class="num"><b>' + L(x.total, "total") + '</b></td><td class="num">' + x.janta + "</td></tr>";
+    };
+    $("refResumo").innerHTML = ["1", "2"].map(function(q){ return resumoLinha(refRotuloQuin(r.ym, q), refIntervalo(r.ym, q), "ref-quin" + (r.q === q ? " sel" : ""), q); }).join("") + resumoLinha("Mês inteiro", refIntervalo(r.ym, "m"), "ref-total", "");
+    $("refHint").textContent = refRotuloQuin(r.ym, r.q) + ". Almoço = operacional + administrativo + terceirizados + avulsos. Operacional e administrativo = funcionários sem ausência no Diário naquele dia, menos as exceções marcadas, separados pela função (use Classificar funções para ajustar). Quem não bate ponto também conta, só em dia útil. Recepcionistas e jovens aprendizes não entram. Terceirizados = pessoas que passaram pela catraca no dia (entrada ou saída), por empresa, pela planilha de acessos; o Essenza é desconsiderado. Café e janta são pedidos manuais: digite direto na tabela. O cadeado ao lado do dia trava tudo quando o pedido é enviado. Clique em um dia para ver os nomes, os pedidos avulsos e a observação.";
+    $("refTbody").innerHTML = r.linhas.length ? r.linhas.map(function(l){
+      var c = l.c, dow = new Date(l.iso + "T12:00:00").getDay(), fds = dow === 0 || dow === 6;
+      var sd = '<span class="ref-semdado" title="Ponto deste dia ainda não importado">—</span>', rotD = fmtDateBR(l.iso) + " · " + weekdayLabel(l.iso), LD = function(v, c){ return refLink(v, c, l.iso, l.iso, rotD); };
+      var trv = c.travado ? c.trava : null;
+      return '<tr class="ref-linha' + (l.iso === hoje ? " ref-hoje" : "") + (fds ? " ref-fds" : "") + (trv ? " ref-travado" : "") + '" data-ref-dia="' + l.iso + '">' +
+        '<td class="num"><button type="button" class="ref-trava' + (trv ? " on" : "") + '" data-ref-trava="' + l.iso + '" title="' + (trv ? "Dia travado por " + escapeHtml(trv.porNome || nomeBonito(trv.por || "")) + " em " + escapeHtml(fmtDataHora(trv.em)) + " (pedido enviado). Clique para destravar." : "Travar o dia: depois que o pedido for enviado, a contagem não muda mais com as sincronizações.") + '">' + (trv ? "🔒" : "🔓") + "</button>" + escapeHtml(fmtDateBR(l.iso)) + "</td><td>" + escapeHtml(weekdayLabel(l.iso)) + "</td>" +
+        '<td class="num">' + (c.tem ? LD(c.nOp, "op") : sd) + '</td><td class="num">' + (c.tem ? LD(c.nAdm, "adm") : sd) + "</td>" +
+        '<td class="num">' + (c.temTerc ? LD(c.nTerc, "terc") : '<span class="ref-semdado" title="Sem dados da catraca neste dia">—</span>') + "</td>" +
+        '<td class="num">' + (c.nAv ? LD(c.nAv, "av") : '<span class="ref-semdado">0</span>') + "</td>" +
+        '<td class="num">' + refInput(l.iso, "cafe", c.cafeTxt, !!trv) + "</td>" +
+        '<td class="num"><b>' + (c.tem || c.nAv || c.temTerc ? LD(c.total, "total") : "—") + "</b>" + (c.nSem ? ' <span class="abn-sub" title="Marcados como não almoçou">(−' + c.nSem + ")</span>" : "") + "</td>" +
+        '<td class="num">' + refInput(l.iso, "janta", c.jantaTxt, !!trv) + "</td>" +
+        '<td><button class="btn-ghost btn-sm" type="button" data-ref-dia-btn="' + l.iso + '">Detalhar</button></td></tr>';
+    }).join("") + '<tr class="ref-total"><td colspan="2">Total da seleção</td><td class="num">' + refLink(t.op, "op", r.iv.ini, r.iv.fim, refRotuloQuin(r.ym, r.q)) + '</td><td class="num">' + refLink(t.adm, "adm", r.iv.ini, r.iv.fim, refRotuloQuin(r.ym, r.q)) + '</td><td class="num">' + refLink(t.terc, "terc", r.iv.ini, r.iv.fim, refRotuloQuin(r.ym, r.q)) + '</td><td class="num">' + refLink(t.av, "av", r.iv.ini, r.iv.fim, refRotuloQuin(r.ym, r.q)) + '</td><td class="num">' + t.cafe + '</td><td class="num">' + refLink(t.total, "total", r.iv.ini, r.iv.fim, refRotuloQuin(r.ym, r.q)) + '</td><td class="num">' + t.janta + "</td><td></td></tr>"
+      : '<tr class="empty-row"><td colspan="10">Nenhum dia neste período.</td></tr>';
+    Array.prototype.forEach.call($("refTbody").querySelectorAll("a, button"), function(el){ el.setAttribute("tabindex", "-1"); });      // Tab pula direto entre os campos de café e janta, como numa planilha
+    var st = state.refTercStatus;      // situação dos dados de terceirizados (planilha da catraca)
+    var dTerc = Object.keys(state.refTerc || {}).sort();
+    $("refCatraca").textContent = !dTerc.length && !st ? "Terceirizados: ainda sem dados. Use Importar catraca (xlsx) com o relatório de acessos do DANT."
+      : (st && st.resultado === "erro" ? "Terceirizados: a última atualização falhou (" + (st.msg || "erro") + "), em " + fmtDataHora(st.em) + "."
+        : "Terceirizados: " + (st && st.origem === "planilha" ? "planilha da catraca importada em " : "atualizado em ") + (st ? fmtDataHora(st.em) : "—") + (dTerc.length ? " · dados de " + fmtDateBR(dTerc[0]) + " a " + fmtDateBR(dTerc[dTerc.length - 1]) : "") + ".");
+    if(refDiaAberto && $("modalRefDia").classList.contains("show")) refRenderDia();
+  }
+  function refAbrirDia(iso){ refDiaAberto = iso; refConfirmaDel = ""; refRenderDia(); $("modalRefDia").classList.add("show"); }
+  function refRenderDia(){
+    var iso = refDiaAberto, c = refContagem(iso), av = refAvulsosDoDia(iso), tr = c.travado ? c.trava : null;
+    $("refDiaTitulo").textContent = "Almoços de " + fmtDateBR(iso) + " · " + weekdayLabel(iso);
+    $("refDiaResumo").textContent = (c.tem ? c.nOp + " operacional · " + c.nAdm + " administrativo" : "Ponto deste dia ainda não importado") + " · " + (c.temTerc ? c.nTerc + " terceirizado(s) · " : "") + c.nAv + " avulso(s) · total " + (c.tem || c.nAv || c.temTerc ? c.total : "—");
+    $("refDiaResumo").textContent += " · café " + c.cafe + " · janta " + c.janta;
+    [["refDiaCafe", c.cafeTxt], ["refDiaJanta", c.jantaTxt], ["refDiaObs", c.obsPed]].forEach(function(x){ var el = $(x[0]); el.disabled = !!tr; if(document.activeElement !== el) el.value = x[1]; });
+    $("refDiaTrava").style.display = tr ? "" : "none";
+    if(tr) $("refDiaTrava").textContent = "🔒 Dia travado por " + (tr.porNome || nomeBonito(tr.por || "")) + " em " + fmtDataHora(tr.em) + " (pedido enviado). A contagem não muda com as sincronizações; para alterar, destrave o dia.";
+    $("refDiaTravaBtn").textContent = tr ? "🔒 Destravar o dia" : "🔓 Travar o dia";
+    $("refDiaAvulsoBtn").style.display = tr ? "none" : "";
+    var emp = (c.terc && c.terc.empresas) || {}, enomes = Object.keys(emp).sort();
+    $("refDiaTerc").innerHTML = c.temTerc ? (enomes.length ? enomes.map(function(e){ return '<div class="ref-item"><div class="ref-nome">' + escapeHtml(e) + '</div><span class="abn-sub">' + (parseInt(emp[e].qtd, 10) || 0) + " pessoa(s)</span></div>"; }).join("") : '<div class="ref-vazio">Nenhum terceirizado passou pela catraca neste dia.</div>')
+      : '<div class="ref-vazio">Sem dados da catraca neste dia.</div>';
+    if(tr){
+      var ro = function(p){ return '<div class="ref-item"><div class="ref-nome">' + escapeHtml(p.n) + "<small>" + escapeHtml(p.f || "") + (p.np ? " · não bate ponto" : "") + "</small></div></div>"; };
+      $("refDiaFuncCont").textContent = "· " + (c.nOp + c.nAdm) + " contados" + (c.nSem ? ", " + c.nSem + " sem almoço" : "");
+      $("refDiaFuncs").innerHTML = ["op", "adm"].map(function(k){ var l = c.listas[k] || []; return l.length ? '<div class="ref-grupo">' + REF_CLASSES[k] + " · " + l.length + "</div>" + l.map(ro).join("") : ""; }).join("") +
+        (c.semList.length ? '<div class="ref-grupo">Não almoçaram · ' + c.semList.length + "</div>" + c.semList.map(function(x){ return '<div class="ref-item sem"><div class="ref-nome">' + escapeHtml(x.n) + "<small>" + escapeHtml(x.f || "") + (x.m ? " · " + escapeHtml(x.m) : "") + "</small></div></div>"; }).join("") : "");
+    } else {
+      $("refDiaFuncCont").textContent = c.tem ? "· " + c.elegiveis.length + " no dia" + (c.nSem ? ", " + c.nSem + " sem almoço" : "") : "";
+      var item = function(id){
+        var f = state.funcionarios[id] || {}, ex = c.sem[id];
+        return '<div class="ref-item' + (ex ? " sem" : "") + '"><div class="ref-nome">' + escapeHtml(funcName(id)) + "<small>" + escapeHtml(fmtFuncao(f.funcao) || "") + (batePonto(id) ? "" : " · não bate ponto") + "</small></div>" +
+          '<label class="ref-sem"><input type="checkbox" data-ref-sem="' + escapeHtml(id) + '"' + (ex ? " checked" : "") + "> Não almoçou</label>" +
+          (ex ? '<input type="text" class="ref-motivo" data-ref-motivo="' + escapeHtml(id) + '" maxlength="120" placeholder="Motivo (opcional)" value="' + escapeHtml(ex.motivo || "") + '">' : "") + "</div>";
+      };
+      if(!c.tem) $("refDiaFuncs").innerHTML = '<div class="ref-vazio">O Diário deste dia ainda não foi importado, então não há como contar os funcionários.</div>';
+      else if(!c.elegiveis.length) $("refDiaFuncs").innerHTML = '<div class="ref-vazio">Ninguém para contar neste dia (todos ausentes ou fora da sua visão).</div>';
+      else $("refDiaFuncs").innerHTML = ["op", "adm"].map(function(k){
+        var ids = c.elegiveis.filter(function(id){ return refClasseDe(id) === k; });
+        return ids.length ? '<div class="ref-grupo">' + REF_CLASSES[k] + " · " + ids.length + "</div>" + ids.map(item).join("") : "";
+      }).join("");
+    }
+    $("refDiaAvCont").textContent = av.length ? "· " + av.length + " pedido(s)" : "";
+    $("refDiaAvulsos").innerHTML = av.length ? av.map(function(a){
+      var pode = !tr && (isAdmin() || !isReadOnly() || normEmail(a.criadoPor) === state.email);
+      return '<div class="ref-item"><div class="ref-nome"><b>' + (parseInt(a.qtd, 10) || 0) + "</b> " + escapeHtml(a.tipo || "Almoço") + (a.pedidoPor ? " · pedido por " + escapeHtml(a.pedidoPor) : "") +
+        "<small>" + (a.obs ? escapeHtml(a.obs) + " · " : "") + "registrado por " + escapeHtml(a.criadoPorNome || nomeBonito(a.criadoPor || "")) + " em " + escapeHtml(fmtDataHora(a.criadoEm)) + "</small></div>" +
+        (pode ? '<button class="btn-ghost btn-sm" type="button" data-ref-del="' + escapeHtml(a.id) + '">' + (refConfirmaDel === a.id ? "Confirmar exclusão" : "Excluir") + "</button>" : "") + "</div>";
+    }).join("") : '<div class="ref-vazio">Nenhum pedido avulso neste dia.</div>';
+  }
+  // Café e janta: pedido manual do dia (obras/<obra>/refeicoes_pedidos/<dia>)
+  async function refGravarPedido(iso, campos){
+    if(refTravaDe(iso) || !state.db || !state.obraId) return;
+    var at = (state.refPedidos || {})[iso] || {}, v = function(k){ return k in campos ? campos[k] : at[k]; };
+    var num = function(x){ if(x === "" || x === null || x === undefined) return null; var n = parseInt(x, 10); return n >= 0 ? n : null; };
+    var doc = {cafe:num(v("cafe")), janta:num(v("janta")), obs:String(v("obs") || "").trim(), por:state.email, porNome:abnNomeUsuario(), em:new Date().toISOString()};
+    (state.refPedidos = state.refPedidos || {})[iso] = doc;
+    renderRefeicoes();
+    try{ await state.db.collection("obras/" + state.obraId + "/refeicoes_pedidos").doc(iso).set(doc); }
+    catch(e){ var m = $("refMsg"); m.className = "status-msg show error"; m.textContent = "Não consegui salvar o pedido: " + ((e && (e.code || e.message)) || "tente de novo."); }
+  }
+  async function refGravarSem(iso, sem){
+    if(refTravaDe(iso)) return;      // dia travado: a contagem não muda
+    var agora = new Date().toISOString();
+    (state.refAjustes = state.refAjustes || {})[iso] = {sem:sem, atualizadoEm:agora, atualizadoPor:state.email};   // atualiza já na tela
+    renderRefeicoes();
+    try{ await state.db.collection("obras/" + state.obraId + "/refeicoes_ajustes").doc(iso).set({sem:sem, atualizadoEm:agora, atualizadoPor:state.email}); }
+    catch(e){ var m = $("refMsg"); m.className = "status-msg show error"; m.textContent = "Não consegui salvar a marcação: " + ((e && (e.code || e.message)) || "tente de novo."); }
+  }
+  function refSemAtual(iso){ var o = ((state.refAjustes || {})[iso] || {}).sem || {}, c = {}; Object.keys(o).forEach(function(k){ c[k] = o[k]; }); return c; }
+  function refAbrirAvulso(iso){
+    $("refAvData").value = iso || todayIso(); $("refAvQtd").value = ""; $("refAvObs").value = ""; $("refAvPor").value = abnNomeUsuario();
+    $("refAvTipo").innerHTML = REF_TIPOS.map(function(t){ return '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + "</option>"; }).join("");
+    $("refAvErro").classList.remove("show");
+    $("modalRefAvulso").classList.add("show");
+    setTimeout(function(){ try{ $("refAvQtd").focus(); }catch(e){} }, 30);
+  }
+  function refCodigo(iso){
+    var r = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return "REF-" + iso.replace(/-/g, "") + "-" + r;
+  }
+  async function refSalvarAvulso(){
+    var erro = $("refAvErro"); erro.classList.remove("show");
+    var falha = function(t){ erro.textContent = t; erro.classList.add("show"); };
+    var data = $("refAvData").value, qtd = parseInt($("refAvQtd").value, 10), por = $("refAvPor").value.trim(), obs = $("refAvObs").value.trim();
+    if(!state.db || !state.obraId) return;
+    if(!data) return falha("Informe a data.");
+    if(refTravaDe(data)) return falha("O dia " + fmtDateBR(data) + " está travado (pedido enviado). Destrave o dia para incluir um pedido avulso.");
+    if(!(qtd >= 1 && qtd <= 999)) return falha("Informe a quantidade (de 1 a 999).");
+    if(!por) return falha("Informe quem pediu.");
+    var doc = {data:data, qtd:qtd, tipo:$("refAvTipo").value || REF_TIPOS[0], pedidoPor:por, obs:obs, criadoPor:state.email, criadoPorNome:abnNomeUsuario(), criadoEm:new Date().toISOString()};
+    $("refAvSalvar").disabled = true;
+    try{
+      await state.db.collection("obras/" + state.obraId + "/refeicoes_avulsas").doc(refCodigo(data)).set(doc);
+      $("modalRefAvulso").classList.remove("show");
+      var m = $("refMsg"); m.className = "status-msg show ok"; m.textContent = "Pedido registrado: " + qtd + " " + doc.tipo.toLowerCase() + "(s) em " + fmtDateBR(data) + ".";
+    }catch(e){ falha("Não consegui salvar: " + ((e && (e.code || e.message)) || "tente de novo.")); }
+    $("refAvSalvar").disabled = false;
+  }
+  async function refExcluirAvulso(id){
+    if(refTravaDe(refDiaAberto)) return;
+    if(refConfirmaDel !== id){ refConfirmaDel = id; refRenderDia(); return; }
+    refConfirmaDel = "";
+    try{ await state.db.collection("obras/" + state.obraId + "/refeicoes_avulsas").doc(id).delete(); }
+    catch(e){ var m = $("refMsg"); m.className = "status-msg show error"; m.textContent = "Não consegui excluir: " + ((e && (e.code || e.message)) || "tente de novo."); }
+  }
+  // ---- importação do relatório de acessos da catraca (xlsx do DANT) ----
+  // Conta, por dia, cada PESSOA que teve ao menos uma passagem liberada (entrada ou saída), por empresa. Empresas desmarcadas (própria, refeições, vigilância…) ficam de fora.
+  var refImp = null;
+  var REF_TERC_EXCLUI_RE = /refei|seguranca patrimonial|vigilan/;
+  function refEmpresaPropria(emp){
+    var obra = ((state.obras[state.obraId] || {}).nome || "").toLowerCase();
+    var toks = normName(obra).split(" ").filter(function(t){ return t && ["ltda", "spe", "eireli", "sa", "s/a", "do", "da", "de"].indexOf(t) < 0; });
+    var e = " " + normName(emp).replace(/[^a-z0-9]+/g, " ") + " ";
+    return toks.length >= 2 && toks.every(function(t){ return e.indexOf(" " + t + " ") >= 0; });
+  }
+  function refContarPadrao(emp){ return !(refEmpresaPropria(emp) || REF_TERC_EXCLUI_RE.test(normName(emp))); }
+  function refContarEmpresa(emp){
+    var esc = (state.refTercCfg || {}).escolhas || {}, k = normName(emp);
+    return k in esc ? !!esc[k] : refContarPadrao(emp);
+  }
+  function refNomePessoa(n){
+    return String(n || "").trim().toLowerCase().split(/\s+/).map(function(w){ return ["da", "de", "do", "das", "dos", "e"].indexOf(w) >= 0 ? w : w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+  }
+  function refIsoDeCelula(v){
+    if(typeof v === "number"){ var d = XLSX.SSF.parse_date_code(v); return d ? d.y + "-" + String(d.m).padStart(2, "0") + "-" + String(d.d).padStart(2, "0") : ""; }
+    if(v instanceof Date) return isoDeData(v);
+    var m = String(v || "").match(/(\d{2})\/(\d{2})\/(\d{4})/);
+    return m ? m[3] + "-" + m[2] + "-" + m[1] : "";
+  }
+  async function refLerCatraca(file){
+    var erro = $("refMsg"); erro.className = "status-msg";
+    try{
+      var wb = XLSX.read(await file.arrayBuffer(), {type:"array"}), ws = null, rows = null;
+      wb.SheetNames.forEach(function(n){
+        if(ws) return;
+        var r = XLSX.utils.sheet_to_json(wb.Sheets[n], {header:1, raw:true, defval:""});
+        if(r.length && r[0].some(function(h){ return normName(h) === "sentido"; }) && r[0].some(function(h){ return normName(h) === "empresa"; })){ ws = n; rows = r; }
+      });
+      if(!rows) throw new Error("não parece o relatório de acessos do DANT (faltam as colunas Empresa e Sentido).");
+      var col = {}; rows[0].forEach(function(h, i){ col[normName(h)] = i; });
+      var iE = col["empresa"], iN = col["nome"], iD = col["data"], iS = col["sentido"], iSit = col["situacao"], iSet = col["setor"], essenza = {};
+      if(iN === undefined || iD === undefined) throw new Error("faltam as colunas Nome e Data.");
+      var dias = {}, empresas = {}, lidos = 0;
+      rows.slice(1).forEach(function(r){
+        // conta qualquer passagem liberada (entrada OU saída): a catraca às vezes não registra um dos dois lados
+        if(iSit !== undefined && r[iSit] !== "" && normName(r[iSit]).indexOf("liberad") < 0) return;   // só acessos liberados
+        var iso = refIsoDeCelula(r[iD]); if(!iso) return;
+        var emp = String(r[iE] || "SEM EMPRESA").trim(), nome = String(r[iN] || "").trim(); if(!nome) return;
+        if(normName(iSet !== undefined ? r[iSet] : "").indexOf("essenza") >= 0 || normName(emp).indexOf("essenza") >= 0){ essenza[emp + "|" + normName(nome)] = 1; return; }      // Essenza é desconsiderado
+        var chave = normName(nome); lidos++;
+        ((dias[iso] = dias[iso] || {})[emp] = dias[iso][emp] || {})[chave] = refNomePessoa(nome);
+        (empresas[emp] = empresas[emp] || {})[chave] = 1;
+      });
+      if(!Object.keys(dias).length) throw new Error("não achei acessos liberados no arquivo.");
+      refImp = {arquivo:file.name, dias:dias, empresas:empresas, escolhas:{}, essenza:Object.keys(essenza).length};
+      Object.keys(empresas).forEach(function(e){ refImp.escolhas[e] = refContarEmpresa(e); });
+      $("refImpErro").classList.remove("show");
+      refRenderImport();
+      $("modalRefImport").classList.add("show");
+    }catch(e){ erro.className = "status-msg show error"; erro.textContent = "Não consegui ler a planilha: " + ((e && e.message) || "arquivo inválido."); }
+  }
+  function refImpDocs(){            // {iso: {total, empresas:{emp:{qtd, pessoas}}}} só com as empresas marcadas
+    var out = {};
+    Object.keys(refImp.dias).sort().forEach(function(iso){
+      var emp = {}, total = 0;
+      Object.keys(refImp.dias[iso]).sort().forEach(function(e){
+        if(!refImp.escolhas[e]) return;
+        var pes = Object.keys(refImp.dias[iso][e]).map(function(k){ return refImp.dias[iso][e][k]; }).sort(function(a, b){ return a.localeCompare(b); });
+        emp[e] = {qtd:pes.length, pessoas:pes}; total += pes.length;
+      });
+      out[iso] = {total:total, empresas:emp};
+    });
+    return out;
+  }
+  function refRenderImport(){
+    var ds = Object.keys(refImp.dias).sort();
+    $("refImpSub").textContent = refImp.arquivo + " · " + ds.length + " dia(s), de " + fmtDateBR(ds[0]) + " a " + fmtDateBR(ds[ds.length - 1]) + ". O último dia pode estar incompleto se o relatório foi tirado durante o dia." + (refImp.essenza ? " " + refImp.essenza + " pessoa(s) do Essenza foram desconsideradas." : "");
+    var emps = Object.keys(refImp.empresas).sort();
+    $("refImpEmpresas").innerHTML = emps.map(function(e){
+      var n = Object.keys(refImp.empresas[e]).length, propria = refEmpresaPropria(e);
+      return '<div class="ref-item"><label class="ref-sem"><input type="checkbox" data-ref-imp-emp="' + escapeHtml(e) + '"' + (refImp.escolhas[e] ? " checked" : "") + "> Contar</label>" +
+        '<div class="ref-nome">' + escapeHtml(e) + "<small>" + n + " pessoa(s) no período" + (propria ? " · parece ser funcionário próprio (vem do Diário)" : "") + "</small></div></div>";
+    }).join("");
+    var docs = refImpDocs();
+    $("refImpDiasCont").textContent = "· total por dia, só das empresas marcadas";
+    $("refImpDias").innerHTML = ds.map(function(iso){
+      var d = docs[iso], ne = Object.keys(d.empresas).length;
+      return '<div class="ref-item"><div class="ref-nome">' + escapeHtml(fmtDateBR(iso) + " · " + weekdayLabel(iso)) + '</div><span class="abn-sub">' + d.total + " pessoa(s) em " + ne + " empresa(s)" + (refTravaDe(iso) ? " · dia TRAVADO: será mantido como está" : ((state.refTerc || {})[iso] ? " · substitui o que já existe" : "")) + "</span></div>";
+    }).join("");
+    $("refImpSalvar").textContent = "Importar " + ds.filter(function(i){ return !refTravaDe(i); }).length + " dia(s)";
+  }
+  async function refSalvarImport(){
+    var erro = $("refImpErro"); erro.classList.remove("show");
+    if(!refImp || !state.db || !state.obraId) return;
+    var docs = refImpDocs(), ds = Object.keys(docs).sort(), col = state.db.collection("obras/" + state.obraId + "/refeicoes_terceiros"), agora = new Date().toISOString(), puladosTrava = 0;
+    $("refImpSalvar").disabled = true;
+    try{
+      for(var i = 0; i < ds.length; i++){
+        $("refImpSalvar").textContent = "Salvando " + (i + 1) + "/" + ds.length + "…";
+        if(refTravaDe(ds[i])){ puladosTrava++; continue; }      // dia travado: mantém o que foi enviado
+        var d = docs[ds[i]];
+        await col.doc(ds[i]).set({data:ds[i], total:d.total, empresas:d.empresas, fonte:"planilha", arquivo:refImp.arquivo, atualizadoEm:agora, atualizadoPor:state.email});
+      }
+      await col.doc("_config").set({escolhas:refImp.escolhas, atualizadoEm:agora, atualizadoPor:state.email});
+      await col.doc("_status").set({em:agora, resultado:"ok", msg:"", origem:"planilha", arquivo:refImp.arquivo, ultimoDia:ds[ds.length - 1], por:state.email});
+      $("modalRefImport").classList.remove("show");
+      var m = $("refMsg"); m.className = "status-msg show ok"; m.textContent = "Importados " + (ds.length - puladosTrava) + " dia(s) de terceirizados (" + fmtDateBR(ds[0]) + " a " + fmtDateBR(ds[ds.length - 1]) + ")." + (puladosTrava ? " " + puladosTrava + " dia(s) travado(s) foram mantidos como estavam." : "");
+      refImp = null;
+    }catch(e){ erro.textContent = "Não consegui salvar: " + ((e && (e.code || e.message)) || "tente de novo."); erro.classList.add("show"); }
+    $("refImpSalvar").disabled = false; if(refImp) refRenderImport();
+  }
+
+  // ---- Relatórios do fornecedor: mesmos modelos das planilhas usadas hoje (Chef Food e Controle de Entrega) ----
+  var REF_LOGO_RIOAVE = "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";
+  var REF_LOGO_UNIQUE = "iVBORw0KGgoAAAANSUhEUgAAAZIAAACuCAYAAAAcTYuYAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyJpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENTNiAoV2luZG93cykiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6MURFRkE1M0E4M0Y2MTFFRUI1RkVDRjRDN0QxMTk1MEEiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6MURFRkE1M0I4M0Y2MTFFRUI1RkVDRjRDN0QxMTk1MEEiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDoxREVGQTUzODgzRjYxMUVFQjVGRUNGNEM3RDExOTUwQSIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDoxREVGQTUzOTgzRjYxMUVFQjVGRUNGNEM3RDExOTUwQSIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PkHJFyYAAB5ESURBVHja7J0HuNVUuoYT4IB0BCljQZqiKOKo2BXQQbExosJVEQvq2AXL9arXdhnGcXTEOuqMYlfErqggNhQQGVERxAKIKKDSpEo7wL7f715n2IR9zlrZO1lJdr73ef4nZ5+sZK38K1lfVo2byWROcqrmQ9d1f3QsgfQ0xaaLJtgbSNMqJwYgvWXYNIc1hjWC1YHVgNWCrVe2GrYCtgw2H2lf5sQMXEd9bHbRBJuCtK91SGU+rKfugYbqPqitrEwF2Upt16htubo3VilbDlsKH6+kNyv1sfj1aE2wt+HDpRbTtCM2nasIsg7peTXkNLjY/A4m5WfNKDJGx/GW09PVIE2tIr6Z28Kuhf0bVp7xz0+wJ2HHwWrF5AGNvd9jVJhtBTsIdgXsUdhnsDWZ4FgFmwR7BDYAtj+sJj3/m+9bGfhvT8tpOlOTnqUhx98TNjMTITV4a/rKsIOwuR52ZJGnagHrq2wxzns7tvfbfIsivvK9Ojb7qnzvDtsn5Lc+qcXsrawCEaqP5W1bauSwT3G/bGTupP7evAibe6NORzVmhVFmNYcNx5/jAhARL01gN8NmII6+9HZs8rwM1gM2FD8XwD6E3Qg7MJKmg2yz2CGw/4OJoEit9gHY4UroSPruUal53R2HtFBI9JnVDZtpsD4hR7UNTJq7XoDVpecjy+8OsCH4U/oFR8L6O9n+r7jRDHaeqqH8iDTfCtuJOZgqro5LGU4hqbpQOQub0arWYIsTYOPVoANiJ5+rwU6EfaBeGi5Twp4URFT+GzYd1/Ae7FjV+UpK956V/D06LumhkFSeUadi85CTHYFlm06wd5GGrZkToeZxTdj5UgDDnneyTUdJpytsBOwr1QnMftDSRF4061NI4l3ASKf6oxH7Z3fYS2z/DiV/a6ja5kzY/bC2JXiZ7WGPwL7GtfaTWhdzvqSoE6fE8G1ly0JGmjSkY73M56EyT0Q6ZKVpZJ6TnRMgHaRSq2gD29/Rz9PwIvNppHP1OuZMYPkrgyWkD6RDyFHJ/JCFylaq3xVzcGTId231RinNUk3U7zAQkXwcJkOVB7iu+z7vgtTwJuxnCkk03AXbzmdm3QcbiYe0XFOItcKmH2yAY97vIvNVXsa5JzFrihIQmTQmwySPDfjU8qDKKKopsC9ULWc28muRz/SJoMj90Q7WUVlnJTRBIM2lYxDPc9gOtDnJmETGLcjnMbYeME5I3BR3Nx9zcGaoEV2FxFNP5o7ANhrGNSnspolSnZCoOtJlUt/KgOZeLYA9Djsd1sZC+ndSfR3DYIsDuoZlsPOS2CHPCYm+/NDVphMoJJvi/sjwQXwD1iCA+I5SD7UJJ1NICnrYxgdQ8P6ghH//KPsapL8MdgjsHtiPAVzXO7DtEpinFJKYCQk74DZlTA9s9jMIKnMLjkeVcXmxceIcci4ZwrfGsImLQzrN81NG3X3uZCcQFoI0U0ozkPSptEJeXQH7KMrZ5Ih7A2ws7BL83AF2DOwVJ7ueWyEcJk1y8FUv3jGEQhIMFxqEkfbvk/EgrwuwcBjvZCeW6ZA28y7MJq2AyJBeGYn1FKyQWuMS2F9hOyJv+sBGx3EpEiUqsniptBhIE5sss1PIy41MtnxR1bjYZ0ooJEUUPrJ671EGQc8KoiaSp1B4XL1Z6jiTuVVlPm6LjUwqPL9AAbkG1hL5cS3sp6RcN9I6B3aliJ+THeVXyOrSl8Pe5kRYQiEpHJlNrnsbG46HdVyIaZCCYIMmTC++NVYqIntgM9Exa57MRYbk3iJv9cjfW5K8hLss+gm7CX+2ht3hZJvn/CA13onwZXveUYRC4p8jDMLcFnIhIM1mwzXBpKnmAGbXFiIi/Rgi8tv7PFRqgbvC99eU0srLuJYlMKlhyKTWN30eLiI0QTr1eWcRCol5ISQ+OEwT7HM8mJ9YSM5QgzCH87bdLP/+6GSXBPGzXITM/ThJ+hdg35Wqb3Bt02EyiOQ0mJ95LTKJ9k0l0IRQSAxo6+g7ZV+wlJYxsF80YfZilv1HRGTZ/Rcdf6sQSF7uhgL2hbT4CdcqAw92g73u4zCZaT9CPprEO41QSPR0MgjzlqUHXkYHvRtAetMgIr2d7NIfpvewDLE+Gz6WmsgvafMXrlm+qXIc7GKY6ahDEejnZTVh3nGEQlI17TT7pQN8ssX06JZCaRmXz/NGKCJSID7l4/6V5qsDUJg+nGa/4fozsH/gz0Nhc32IybPw+WEsKgiFpHJ20OyfhYdvjcX0TDMIs22KRURGZflZVFOGA++DPJzMW/0/giKj2+RzwRMND5Fmrpfhe9aGCYWkEppr9v9gOT1zKCSVioiMKBrhmK+UK7WW7mlsyjIQk/lOdpDJi4aHyGCG15K2pAqhkNhC19E+33J6TJZ9rpO2TEIBJgWZdBabTpiTJpx+Qa5CUIJissrJfkLatMlPhle/iryoTe8RCsnm1NTsL7ecnrUGYVL1TXe1xph8pGlXw0P+hkLyYukT4O2tFRPpAzwH9oDhITJq8H56jlBItqyyV4XtiWq/Mku24ArYiYZhh6BwvJou8yUmIrgX+hCTM2QZenqOUEg2UT1mD3U5s2Sz2oh0Cv/VMPhDTnapGVKYmMjQ4GcMD7kTedOBniMUEhJ3EZEmPOkwN1lfbBTsfDZnFSUm0sx1Bszkc7zyGelhaR+KTigkJP5ITWRng3Dymds+qiAkxYmJDE6Q75NMNwguC2XeRK8RCgmJa21EFqe82CCo9GH1QgG4gl4LTEyWKDEx6a+7kvNLCIWExFFEZLKh9HeYfBGyLwq+WfRa4GLyJTZnGQSVZseHovwEMaGQEJKPi2AmHbl3ylcC6a7QxEQ+NWyyIrUMiDibHqOQEBKX2ohMOLzJIOhUGIf5hs9AJ/uJaR2DkXcN6C4KCSFx4HpYQ00Y6VTvjzfmtXRX6LWSlYa1jWZO9lPFhEJCSKS1kZaO2ffWpUlrEj1mTUxk4ct/GgS9BHm4DT1GISEkSq519Kv6/gi7ka6yjtQ2dF9ZlHk/19FVFBJCoqqNyKqy/Q2CXo03ZC4jY79WIkOCbzAI+ifkZRN6jEJCSBRcalAb+Qz2JF0VGQ/CvtKEkZWBL6CrKCSE2K6N1MPGZBHAa7kESqS1kvXYDDIIegmXTqGQEGKbUx39SK2JKMhG0VWR86yTXZKmKmQE14l0FYWEEJucYxDmb3RTLGolG7G5LaA8JRQSQopHrdPUWRNsBuwVeitWtZJ5mjDdkLdt6SoKCSE2OMUgzH3qTZjEo1YiKwSbzCs5ld6ikBBig96a/TJ7/XG6KXbIGly6Zfv70E0UEkJCRX39sI0m2Et4A/6F3opdrUQmhuoGP+yOPG5Pb1FICAmTow3CPE03xRaTvDmGbqKQEBImR2n2L4eNpptiy6uwNQG8LBAKCSH+yWQyjbHZVxPsDa7wG1/UysBvaYIdgryuQ29RSAgJgwMM7r+RdFPseVOzv6ajH95NKCSEFMTBBmE4kz3+mIj9QXQThYSQMDhQs/8b13UX0E3xBnk0y8ku7U8hoZAQYp1Omv3j6aLEMK7IvCYUEkL8kclkdnT0izR+RE8lBl1ebacGVxAKCSGB0dEgzOd0U2KYYhBmD7qJQkJIkLTTVVpg0+imkhKSNnQThYSQIGml2T+Xn9NNDsirhdgsoZBQSAiJk5DMoosSx+wi85xQSAjxRYsiCyUSP3Ti35wuopAQEiRNNPvn00WJQzfnZxu6qHSpQReQCNAVKovposShW+q/KV1knWcymcwaGxFRSEgUNCqyUCLxQyf+9egi61hrTmTTFokj6+mCxKF78+VLawlDISFWQVW7rkGw5fRU4lit2V+XLqKQEBIUZQZhNtJNhFBICKkMk4mGtekmQigkhOTFdd1yg2C16KnEoWu6YnMlhYSQQNGJCT/NmjzqF5nnJMFwJAWJAhkqWtXs9iZ0UeLYWrN/CV1kncccS6tEUEhIHIWkGV2UOHSTTDk3yD6Puq47xkZEbNoiUbBQs387uihxbK/Zz88mlzAUEhIFczT7W9FFiUOXZ3PpIgoJIUEyW7O/NV2UHDKZjDSR67438gM9RSEhxKaQNELhtD3dlBhERHT9rTPoJgoJIUHytUGYjnRTYuhkEOYbuolCQkiQTDUI83u6KTHsrdm/gUJCISEkUFzXXYHNd5pgB9NTiWF/zf5pyPN1dBOFhJCg+Viz/4BMJsP7M+Ygj2oaCMm/6SkKCSFhMF6zXz5+tSfdlIjaiG5ttIl0E4WEkCiERDiaboo9xxiEGUM3UUgICYPJsKWaMEfRTYkXknmu686kmygkhAQOChcZyTNaE+zATCbTkt6KJ8ibXbDZTRPsLXqKQkJImIw0CNObbootfQzCjKCbKCSEhMkbjv6zuv3opljWRlxsTtcEW8caCYWEkFBxXVdWhH1XE6wTCq296a3Y0QXWVhPmdTVniFBICAmVZwzCnE83xY4LDcIMp5soJITY4AXYak2Y01AraUpXxQPkxQ7YnKAJtgz2Kr1FISEkdFzXlSHAz2qCbQW7mN6KDVfAqmvCPIG8XU1XUUgIscVQgzCX4E24EV0VeW1EPql7jkHQh+gtCgkhNmslY7H5RBNsa9hAeityrobV1YQZgzz9nK6ikBBimyEGYS7DG3EzuqqoGkXTQvub1OTQiwyC3k5PU0gIiQLpJ9F9jrUB7M90VeEi4mSHW79boJjc4mT7q6riKyc7P4hQSAixi+u667EZZBD0HBSC/OhV4SKyuzJfYoKwMm/kFIOgg5CXG+lxCgkhUfEY7FuDe/ZBFGzV6a6CRKQCYzFBGFkm/j6DqKY5+hF4hEJCSOi1khsMgspMd3a8m4nI9ti87xERr5jo+p2ug3UwiO4q1kYoJITEgWGwCQbh/oICcHe6SysiY2C7VhFMfPihCpvvHPs62ZFaOt6BiLBvhEJCSCxqJRnD2oY0tzyNgm4req1SZC5HW4NwEmaMV0zwu574GFZDc7zUJC+luykkhMRJTOQb3/80CNoRdg89VikycfBbw7D5xORhQyG6HXn2Jd1NISEkblwF+9GksEThdw7dlVeQ52LTtRAxgV3umH0LRr5+OIjeppAQEsdCcLljvurvfSj4DqHXAhOTj2G3GYSVZsj+iGMVPU0hISSuhaB8Xe9fBkHLYK9ATNrTa5WKyaGwLwwPaWFYNtyhlrchFBJCYo00sUw3CCdrcb1V2egjiokrzYSH+RATHZ/CrqFniamQ1LWcploGYViVTk8B+KuTbas3yXP5Toa08Ten5/L6cmFAYiLNjn1wvnUxvdQ6luOrTSExazaIW6asY7GQqgJwCjbnGgaXNv5xrJmEJibSL9IX5/k2xpdZM4YvvyUvJMs0YWx/A6K+QRh+Bzp9BaDMZzBdVbYdbCzEpB09V6WYfFLA4Tfg+NciTP4ygzANLKepQQBpTryQLNeE+Z3lNG2n2b8KN/IGFgepRIYEv2gYthVsAsTkQLqtUjG52edha5zov8O+UtWKiilDgmZbzf7lpX4/iZDMM3i7s0kbzf45LAZSW/jJOk79YB8ZHiJf83sHYnIqvbc58MkF2Dzj8zBZReC9KGt6uAfKsVmgCdbWcrJ08c0r9ftJhET3DYiOltPUKe2ZQqosSKTTvQdsqo/C7ykUfnfCytLuP1lSBvagk13NtxB/yNv+mIibDXUvk3tYTo8uvrlpEJJpmjA72RoFg3hktIXuWxNfOCTtYiJtzocb3Lu5DIC9j3usbVr9hmuXxRtl+ZliVwKIWkx0ZcB+SFsNSz7dCZtmRaa3JIRkskG4HpbSc5jBW9Jkh1BMsm383Xw+pAfI/YOHvz/MTZGAVIPJQpifBNjCEKWY6MoA6fy21TfWI4D0loSQTDQIZ6uN2SSeCQ4hm8TkUPWWbYqsaDvUyU5ebFPqPsI17uZkv0dyhxP8fIeoxMSkDIhLmSUrI08qeSHBwzjfQDG7h738BM4vo8NO0ASbg/R+zSKU5IjJElWT9Tsk9bemMdx3g2B1S80vuKZGsNvUs32wz8Of9SHOUYiJ1KyW6Ap48UHIPpZm+P01wT7EPboyDTUSYaTueXXMvlxXDNc6+ok9/HAOyScmMvv9eNg/fB4qHfHXw6ajUDi/FDrjcQ01VTPWDNiVjv5bIl4Gw06GHRFXMVHD/9/UBKuvrj9MTFY9Tk+ZhRtgl4wZh4cU/16w9QbxHxhC3JM1cd4ZQX7oOD6EOLsaxNsqAfeyLCu/NlMYM9XxtRL4DNeBXQj7ocBrXwn7L885G8Im+jjHXFtfrUQ8PQzSI/fBLiHF39Mg/o1hrbAgz6JB/F2juBEnGCTsJ9UEFXQVfKZB3F+HdN0UkhISEnUtnWHfZwrnZ9j1sBYJuNYdYINhi4q43mmqLyXf+f2KyUJYRwvXXV0Jl44vgm66VIX4YoO4R4V4/bEVkuMNb5SpsKYBxennJj2LQkIh8fmC8kymOMphL6m3z1oxurbasD6wEbANRV7jg+qTukE9pzbFZKBhet5VUwuCiHN7wxffUAvyOAuJa1CoVjBLdTQVE1872BTD+GZL2y+FhEJSwHX1g/2SKZ5lsCdgJ4XdiVvJdWwtM/Rh8p36FQFcj9S6jgvppc+KmChBXWCYnk9grYuMT+anzDGMb1zI1x5PIVGJ6+Lzbe3vsG18xlEfdh1slY+4jg/xmikkJSwk6tqaw4ZngmODagq+FfbHMNrBcc6WsN7qGZsUQM0jl6GwxgW2IEyImZic4SM9v8Ku1dXA8sTRDHaHYT9uxf2xV5qExM2TwEexOcPHOVbDXlI2znXdn/OcU25a6SjvCZMOPT+rc47AOXuGKSRO1cuy3IX4B9oWEk2QXkjTy0ELCTbvaYK1RryznYSCazwKmyGwMDpgl8I+h82CiY++h8k8l8Vq31rYRvXMiUlT2dbKpC9GvqWyo0rbrur/QSPpuxR5+EERPpQmIhlq3c3wkEWwwxDn1JDy1FX3bRefeTVcXYcMz/0lz3klT2TYtExJ6OVkR/iZcjfOOSBsIcHmO00wqXGOi+phqycd20U2AXyt3vSnFdkJONdvjYc1EtZINNdZptrWF2XSgwySOVdmuAfkwzqq3yEWNRPVb7GwCP9Ix/mXqiz4Cra0iHN9KuuZWbiPW8XpBtvixlKTZ+SLdIUufSy1jfbqLb8DrEmB55GaTm+kZ5FDSFBVcNcth8nLgYiizI0q5W9FSG3oClgbXPODavXkIHwoC2cea1CDrUBeBt8NS0zUN+lPgZUXeIrGqhbYSdUIGxZ4nkWqzFpj450oTjdatUoyRqqhPVRhHgVyQ5yAdHA5FBKWoKyE/Vk1J8l3TkppVWlpWrsE1hLXOAS2OgT/xU1M3lZisjEin8uLd3eLX45cGHshURkjhbgsPfGz5TRJ++XRiH+UQ0j4grIMJkuJyIgeWTfp/YReiryhvuVk2/N3wjXdqwr7MH3nV0zCzssXnOwKB7aXJJFPcXRB/JMtXqv4fnrshUQlVj4g1NnijSKLm+2n3i4IsVkISZPXMFhX/NwZdouT7TiPO9842Sa6tkj7ETIIA7becoFmIiahdrrnpGeEk13/ylahPhq2r00RyeGJZL3qZOeY9DecSVoIi1QHaPUIro2d7U56OtsL8MvesJtVJ2pckOHAN8L2jJGfquqAtzJB0ZOeGrCrDGegF4IsRXNaxD6XgVHT43BD+k14TTX646OA4pflCy73O66bQkIhieheaQHrC7tfTabdaOEZXa9E7H41GbJpjP2TT0ysi0iewvZKtSJHEEjZd3ZYE6QLuD6Z2P1N1ELiFnEB8i0H6ZCXsdb7ONlRMFWtniqdYDK6QpaAHi9VwrCruaZC4nAeSSrmkYRRSGEja1RJQSmLFbZW1tLxP/JH5jLIJ2SlvV3avr90sl+AnBJGZ3mYYuJsmmdipTnLR9okn7o72TltUmbJRNKqWkGkiVDu949VmTXKYme6n+uS78xc7GQHG8hIWevL+bgBXkw1lTEylE4esBpKPJYrk2+JlMcwE/ZR6a2MuUj3TMtp6qoJ8gWHRce+QJU31ibKyvIIi3QIr1ICsgT5ubaErl0KNvkm/JC4iEhlzV9K9Bsoq6bEY6XKl3lqyXpCCCGEhEl1uoAQQgiFhBBCCIWEEEIIhYQQQgiFhBBCCKGQEEIIoZAQQgihkBBCCKGQEEIIIRQSQgghFBJCCCEUEkIIIRQSQgghhEJCCCGEQkIIIYRCQgghhEJCCCGEUEgIIYRQSAghhFBICCGEUEgIIYRQSAghhJACcOmCZJDJZBpj07LAwxfDFrmuu5qeNPZ3PWxq5PxrJfy3PqS4yrCpm/svxLWsyHM29Dzfv+Kc5cxZQtJdsJ2ZKY6NsE9h18O2ifha/hc2uxKbBqsbA3+P8fiva4hxbQvb4ImvbRHna+s5l5x7O4u+awSbXkUeD+QTTUgyhSSXFbCzIrqOOrDFmvRdlCYhUfG95olvcBHnGuw512uWffc/mvz9EVaTTzUhyRaSCi6L4DouMEjXDFi1lAlJL098c2HVCzhPdXVsLr0s+q0sT/z5OJ1PdelQgy5ILF/BRhuEk/Z3adY4FLa1Z9/f8UCPdV13kqVCRsTBK14VfQG1YRVvqe1gPWEvpyg/pdYwH9Zc/ZY8OwI20ud5uqtjK1igzm2LPp7418LWONn+mgY5/78c9jgfY0KirZE8WsCb4kWwdZ7zvGHxGnp64p6Us+9kz74P0lQjUXHe6onz+QLO8ZznHLdZ9tunnviPU/93YV969v2BTzYhCRKSnPP08ZynHNYgosK5X86+GnmaRDqnTEjae+Jc52dghISFrfWco71Fn3WtqokSf5/n2f86n2xCEigk6lxf2X4zRBz7eOL8ydvhit9Xe8IMS5OQqHjHeuId4OPYAZ5jx1r22aue+C/17M830GIXPt3JpxpdkEo+8fxubiFOb9/I/a7rrvP871+wVTm/e6Og2SFlefOQ5/fZPo71hh1qUUSk5nNszr9WwB7JDYP8XqXyOJfL+ThSSEgy8U5EzYRcyGzvZDthKxABeWCLRLnuL87mHbAyamlAyvLmOVUIV9BRanMmNT4J6ynIn7OY7oGe+2oo8nNFnnD3wnIndvZD2pvykaSQkAQhnZ7Y7Of5988hRytNHLkjBJ9GIbOgkrB3eX6fizTXT43CZ9/any6gVuINMwzn+tXSPdUEmzM8Lyb3VHJ98zwCtxXsAj6ZhNh5WIPqbPfO41gb5kxyWWoEttQT556aY0Z6wg+MwN+R9JFU1C48cYv/alcRvnYeH3e2mN7rPHG/ogm/ryf8fNhWfMoJibmQqGUrBudZiuOlkNN9qSe+MQbHHOk55jsZ1ZUWIVHxf+6J/7Qqwvb1hJ1iMZ01YT974u9mcNyHnmPO4VOeXDghMbkcbCgm0iwkE8R+72ya8FeB9FVcH2IhI30c3trEXQaHykRLmXC5q/rdCtbLsdvmHzXS6X53zu/+sCcrCds/z7G2ONXZfLDGVNd13zM47k7YATm/B+J+kX6VDB9tQuzVSIplY9jrbeH8J+WpWVQzPPZPnmMnpKxG0hi2xpOGNnnCtVZ5mdtU2dhSGmWS4RRPGs82PFbmDf3gObYHn3RCkiMkMoejp4U0j/fEe7mPY2vnmXNwYFqERKVhmCcNg/KEGRTV3BvE1d0T90I/fR0Ie5Xn+Lf4pCcTNm2lB1nT6iMnu37VY2F/mwSFgowMyy345VsY7+D/rXyc5kVYbtu5CNGHKcozaaI6Oee3vEzchLzbqHwstbsz8xxjC++LgfS3tUC6TI8X4ZBVjsvU7z/g2I64vql8XAmxUyN5WnWgm1itCNL7XAirFctAgdYpqpFUg83ypOPInP3eQQmzbK2ajHg6ZMLhYT7tyYPzSJLLOry5LTW0tZYLQKl19Arpfk3NR5FUzeMRz7/7V/K38EhFbSWC2khQnIb7pwUfbwoJITIBsXpI5z5balkp8qUISa449FZzRpbK3zn/zyc6Yb0oNJMCP6TTSzPXxXyEkgX7SEjQhYx8K/xcz7+HO9lvUhTKwbCKT8/WVee/LQ3+RA1DVkQehT+PrvgXrGGeoKMkrKVkXQjLbS79xsn2vxVKPdiJOb/PxzX/Jex+PELSWEAHtvpvyOm80pPOcQGc0/sdkzlhT1CMQx9JTlpOMOhbOMFSWmqr0VmBrh6d5zsmXDaFkDQKiZob8H2+DxsVeV7pdP7ac96+KRKSMjXTfXYlJvvKLKXlXI9fPg3ovKd4zvtN1J9bJj5qznRBYoRkR2xy10+abesTuT7SKG3nh+b8aw3S+FpA594Zmz1y/jUf5x4b4rV0wSZ3Vdr3Ed9C3oe/CWrux7Y+g1++DeJlwckuQ5+7+sJ7OPdiPv3x5/8FGAArS9LTvcj1oAAAAABJRU5ErkJggg==";
+  function refObraRelatorioPadrao(){ return ((state.obras[state.obraId] || {}).nome || "").replace(/\b(LTDA|SPE|EIRELI)\b\.?/gi, "").replace(/\s+/g, " ").trim().toUpperCase(); }
+  function refAbrirRelat(){
+    var cfg = state.refPedCfg || {}, ob = cfg.obra || refObraRelatorioPadrao(), r = refSelecao(), v = function(x){ return (x === undefined || x === null || x === "") ? "" : String(x).replace(".", ","); };
+    $("refRelPeriodo").textContent = "Período: " + refRotuloQuin(r.ym, r.q) + " (muda em Mês e Quinzena, na tela). Café e janta vêm do que foi digitado; o almoço é a contagem da tabela.";
+    $("refRelObra").value = ob; $("refRelCanteiro").value = cfg.canteiro || (/paiva/i.test(ob) ? ob + " UNIQUE" : ob);
+    $("refRelFornecedor").value = cfg.fornecedor || ""; $("refRelOrdem").value = ""; $("refRelNF").value = "";
+    $("refRelVCafe").value = v(cfg.vCafe); $("refRelVAlmoco").value = v(cfg.vAlmoco); $("refRelVJanta").value = v(cfg.vJanta);
+    $("refRelErro").classList.remove("show"); $("modalRefRelat").classList.add("show");
+  }
+  function refValor(txt){ var n = parseFloat(String(txt || "").replace(/\./g, "").replace(",", ".")); return n >= 0 ? n : 0; }
+  async function refSalvarCfgRelat(){
+    var cfg = {obra:$("refRelObra").value.trim(), canteiro:$("refRelCanteiro").value.trim(), fornecedor:$("refRelFornecedor").value.trim(),
+      vCafe:refValor($("refRelVCafe").value), vAlmoco:refValor($("refRelVAlmoco").value), vJanta:refValor($("refRelVJanta").value), atualizadoEm:new Date().toISOString(), atualizadoPor:state.email};
+    state.refPedCfg = cfg;
+    try{ await state.db.collection("obras/" + state.obraId + "/refeicoes_pedidos").doc("_config").set(cfg); }catch(e){ /* a planilha sai mesmo assim */ }
+    return cfg;
+  }
+  // todos os dias do período (calendário inteiro), com a contagem de cada um; dias futuros sem nada ficam em branco
+  function refDiasRelatorio(r){
+    var hoje = todayIso(), out = [], d = r.iv.ini;
+    while(d <= r.iv.fim){ var c = refContagem(d); out.push({iso:d, c:c, vazio:d > hoje && !c.nAv && !c.temPed && !c.travado}); d = addDaysIso(d, 1); }
+    return out;
+  }
+  function refDataExtenso(iso){ return iso.slice(8) + " de " + MESES_NOMES[+iso.slice(5, 7) - 1] + " " + iso.slice(0, 4); }
+  async function refGerarAbastecimento(){
+    var r = refSelecao(), cfg = await refSalvarCfgRelat(), dias = refDiasRelatorio(r), obraNome = (state.obras[state.obraId] || {}).nome || "obra";
+    var wb = new ExcelJS.Workbook(), nomeAba = r.q === "m" ? "MÊS" : r.q + "ª QUINZENA", ws = wb.addWorksheet(nomeAba, {pageSetup:{orientation:"portrait", paperSize:9, fitToPage:true, fitToWidth:1, fitToHeight:1}});
+    var F = "Calibri", AZ = {type:"pattern", pattern:"solid", fgColor:{argb:"FFDDEBF7"}}, TN = {style:"thin"}, MD = {style:"medium"}, box = function(st){ return {top:st, left:st, bottom:st, right:st}; };
+    var CUR = '"R$" #,##0.00', QTD = "#,##0";
+    ws.columns = [{width:19}, {width:18.3}, {width:18.3}, {width:23.4}, {width:16.1}, {width:16.6}, {width:9}];
+    ws.mergeCells("E1:G3"); ws.getCell("E1").fill = AZ;
+    ws.mergeCells("E4:G8");
+    ws.mergeCells("A1:D3"); var t = ws.getCell("A1"); t.value = "ABASTECIMENTO DE REFEIÇÃO"; t.font = {name:F, size:18, bold:true}; t.alignment = {horizontal:"center", vertical:"middle"}; t.fill = AZ;
+    ["A1","B1","C1","D1","A2","D2","A3","B3","C3","D3"].forEach(function(a){ ws.getCell(a).border = {top:a.charAt(1) === "1" ? MD : undefined, left:a.charAt(0) === "A" ? MD : undefined, right:a.charAt(0) === "D" ? MD : undefined, bottom:a.charAt(1) === "3" ? TN : undefined}; });
+    [1, 2, 3].forEach(function(i){ ws.getRow(i).height = 22; });
+    var linhas = [["Obra", cfg.obra], ["Fornecedor", cfg.fornecedor], ["Ordem de compras", $("refRelOrdem").value.trim()], ["     Número da NF", $("refRelNF").value.trim()], ["Periodo da Entrega", fmtDateBR(r.iv.ini) + " a " + fmtDateBR(r.iv.fim)]];
+    linhas.forEach(function(x, i){
+      var n = 4 + i; ws.mergeCells("B" + n + ":C" + n);
+      var a = ws.getCell("A" + n); a.value = x[0]; a.font = {name:F, size:11, bold:true}; a.alignment = {horizontal:"center", vertical:"middle"}; a.border = {left:MD, top:TN, bottom:TN, right:TN};
+      var b = ws.getCell("B" + n); b.value = x[1] || ""; b.font = {name:F, size:11}; b.alignment = {horizontal:"center", vertical:"middle"}; b.border = box(TN); ws.getCell("C" + n).border = box(TN);
+    });
+    ws.mergeCells("A9:D9"); var q = ws.getCell("A9"); q.value = nomeAba; q.font = {name:F, size:14, bold:true}; q.alignment = {horizontal:"center", vertical:"middle"}; q.border = {left:MD, right:MD, top:TN, bottom:TN};
+    ["DATA/MÊS", "QUANT. CAFÉ", "QUANT. ALMOÇO", "QUANT. JANTAR"].forEach(function(h, i){ var c = ws.getCell(10, 1 + i); c.value = h; c.font = {name:F, size:11, bold:true}; c.alignment = {horizontal:"center", vertical:"middle"}; c.border = {top:TN, bottom:TN, left:i === 0 ? MD : TN, right:i === 3 ? MD : TN}; });
+    var primeira = 11;
+    var vazioLinha = primeira + dias.length;      // linha em branco, com grade, antes dos totais (como no modelo)
+    for(var kv = 1; kv <= 4; kv++) ws.getCell(vazioLinha, kv).border = {top:TN, bottom:TN, left:kv === 1 ? MD : TN, right:kv === 4 ? MD : TN};
+    dias.forEach(function(d, i){
+      var n = primeira + i, c = d.c, a = ws.getCell("A" + n);
+      a.value = new Date(d.iso + "T12:00:00"); a.numFmt = "dd/mm/yyyy"; a.font = {name:F, size:11, bold:true}; a.alignment = {horizontal:"center"}; a.border = {left:MD, top:TN, bottom:TN, right:TN};
+      [c.cafe, c.total, c.janta].forEach(function(v, k){
+        var cell = ws.getCell(n, 2 + k); cell.value = d.vazio ? null : v; cell.numFmt = "0"; cell.font = {name:F, size:10.5}; cell.alignment = {horizontal:"center"}; cell.border = {top:TN, bottom:TN, left:TN, right:k === 2 ? MD : TN};
+      });
+      if(c.obsPed){ var o = ws.getCell("E" + n); o.value = c.obsPed; o.font = {name:F, size:10, italic:true}; }
+    });
+    var ult = primeira + dias.length - 1, tot = ult + 2, soma = function(k){ return dias.reduce(function(s2, d){ return s2 + (d.vazio ? 0 : [d.c.cafe, d.c.total, d.c.janta][k]); }, 0); };
+    var unit = [cfg.vCafe || 0, cfg.vAlmoco || 0, cfg.vJanta || 0], qt = [soma(0), soma(1), soma(2)];
+    ws.getCell("A" + tot).value = "TOTAL"; ws.getCell("A" + (tot + 1)).value = "V.UNITÁRIO"; ws.getCell("A" + (tot + 2)).value = "TOTAL"; ws.mergeCells("B" + (tot + 3) + ":D" + (tot + 3)); ws.getCell("A" + (tot + 3)).value = "TOTAL GERAL ";
+    [0, 1, 2].forEach(function(k){
+      var L = "BCD".charAt(k);
+      var a = ws.getCell(L + tot); a.value = {formula:"SUM(" + L + primeira + ":" + L + ult + ")", result:qt[k]}; a.numFmt = QTD;
+      var b = ws.getCell(L + (tot + 1)); b.value = unit[k]; b.numFmt = CUR;
+      var c = ws.getCell(L + (tot + 2)); c.value = {formula:L + tot + "*" + L + (tot + 1), result:qt[k] * unit[k]}; c.numFmt = CUR;
+    });
+    var geral = ws.getCell("B" + (tot + 3)); geral.value = {formula:"SUM(B" + (tot + 2) + ":D" + (tot + 2) + ")", result:qt[0] * unit[0] + qt[1] * unit[1] + qt[2] * unit[2]}; geral.numFmt = CUR;
+    [tot, tot + 1, tot + 2, tot + 3].forEach(function(n, i){
+      for(var k = 1; k <= 4; k++){ var c = ws.getCell(n, k); c.font = {name:F, size:i >= 2 ? 14 : 11, bold:true}; c.alignment = {horizontal:k === 1 ? "center" : (n === tot + 3 ? "right" : "center"), vertical:"middle"}; c.border = {top:i === 0 ? MD : TN, bottom:i === 3 ? MD : TN, left:k === 1 ? MD : TN, right:k === 4 ? MD : TN}; }
+    });
+    ws.getCell("A" + (tot + 3)).font = {name:F, size:14, bold:true};
+    ws.mergeCells("A" + (tot + 5) + ":D" + (tot + 5)); var l1 = ws.getCell("A" + (tot + 5)); l1.value = "________________________________________"; l1.alignment = {horizontal:"center"}; l1.font = {name:F, size:14, bold:true};
+    ws.mergeCells("A" + (tot + 6) + ":D" + (tot + 6)); var l2 = ws.getCell("A" + (tot + 6)); l2.value = "RESPONSÁVEL"; l2.alignment = {horizontal:"center"}; l2.font = {name:F, size:11, bold:true};
+    // moldura externa (A1 até o TOTAL GERAL, colunas A a G) e caixa do logo, como no modelo
+    var ultLinha = tot + 3, mescla = function(c, o){ c.border = Object.assign({}, c.border || {}, o); };
+    for(var rr = 1; rr <= ultLinha; rr++){
+      mescla(ws.getCell(rr, 1), {left:MD}); mescla(ws.getCell(rr, 7), {right:MD});
+      if(rr === 1) for(var cc = 1; cc <= 7; cc++) mescla(ws.getCell(1, cc), {top:MD});
+      if(rr === ultLinha) for(var cc2 = 1; cc2 <= 7; cc2++) mescla(ws.getCell(ultLinha, cc2), {bottom:MD});
+    }
+    for(var rb = 4; rb <= 8; rb++) for(var cb = 5; cb <= 7; cb++) mescla(ws.getCell(rb, cb), {top:rb === 4 ? TN : undefined, bottom:rb === 8 ? TN : undefined, left:cb === 5 ? TN : undefined});
+    var img = wb.addImage({base64:REF_LOGO_RIOAVE, extension:"png"}); ws.addImage(img, {tl:{col:4.6, row:3.7}, ext:{width:142, height:68}});
+    for(var rh = 11; rh <= ult; rh++) ws.getRow(rh).height = 16.5;
+    try{
+      var buf = await wb.xlsx.writeBuffer();
+      await saveFile("Abastecimento de Refeicao - " + obraNome + " - " + r.ym + " - " + (r.q === "m" ? "mes" : r.q + "a quinzena") + ".xlsx", new Blob([buf], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+      var m = $("refMsg"); m.className = "status-msg show ok"; m.textContent = "Abastecimento de Refeição gerado: " + refRotuloQuin(r.ym, r.q) + "."; $("modalRefRelat").classList.remove("show");
+    }catch(e){ $("refRelErro").textContent = "Não consegui gerar a planilha: " + ((e && e.message) || "tente de novo."); $("refRelErro").classList.add("show"); }
+  }
+  async function refGerarControle(){
+    var r = refSelecao(), cfg = await refSalvarCfgRelat(), dias = refDiasRelatorio(r), obraNome = (state.obras[state.obraId] || {}).nome || "obra";
+    var wb = new ExcelJS.Workbook(), ws = wb.addWorksheet("CONTROLE", {pageSetup:{orientation:"landscape", paperSize:9, fitToPage:true, fitToWidth:1, fitToHeight:1}});
+    var V = "Verdana", AZ = {type:"pattern", pattern:"solid", fgColor:{argb:"FFDCE6F1"}}, TN = {style:"thin"}, MD = {style:"medium"};
+    [6.7, 10.9, 20.7, 20.7, 10.9, 20.7, 20.7, 10.9, 20.7, 20.7].forEach(function(w, i){ ws.getColumn(i + 1).width = w; });
+    ws.mergeCells("A1:J5"); var t = ws.getCell("A1"); t.value = "CONTROLE PARA ENTREGA DAS REFEIÇÕES"; t.font = {name:V, size:18, bold:true}; t.alignment = {horizontal:"center", vertical:"middle"};
+    [1, 2, 3, 4, 5].forEach(function(i){ ws.getRow(i).height = 19; for(var k = 1; k <= 10; k++) ws.getCell(i, k).border = {top:i === 1 ? MD : undefined, left:k === 1 ? MD : undefined, right:k === 10 ? MD : undefined}; });
+    ws.mergeCells("A6:G6"); ws.mergeCells("H6:J6");
+    var c6 = ws.getCell("A6"); c6.value = "CANTEIRO DE OBRA: " + (cfg.canteiro || cfg.obra || obraNome).toUpperCase(); var h6 = ws.getCell("H6"); h6.value = "MÊS E ANO: " + (r.q === "m" ? "01 a " + r.iv.fim.slice(8) : r.iv.ini.slice(8) + " a " + r.iv.fim.slice(8)) + " de " + MESES_NOMES[+r.ym.slice(5) - 1] + " " + r.ym.slice(0, 4);
+    [c6, h6].forEach(function(c){ c.font = {name:V, size:8, bold:true}; c.alignment = {horizontal:"center", vertical:"middle"}; c.fill = AZ; });
+    ws.getRow(6).height = 20; for(var k6 = 1; k6 <= 10; k6++) ws.getCell(6, k6).border = {top:TN, bottom:TN, left:k6 === 1 ? MD : undefined, right:k6 === 10 ? MD : undefined};
+    ["DATA", "CAFÉ", "ASS. RESP. OBRA", "ASS. RESP. COZINHA", "ALMOÇO", "ASS. RESP. OBRA", "ASS. RESP. COZINHA", "JANTA", "ASS. RESP. OBRA", "ASS. RESP. COZINHA"].forEach(function(h, i){
+      var c = ws.getCell(7, 1 + i); c.value = h; c.font = {name:V, size:8, bold:true}; c.alignment = {horizontal:"center", vertical:"middle"}; c.fill = AZ; c.border = {top:MD, bottom:MD, left:i === 0 ? MD : TN, right:i === 9 ? MD : TN};
+    });
+    ws.getRow(7).height = 20;
+    dias.forEach(function(d, i){
+      var n = 8 + i, c = d.c;
+      ws.getRow(n).height = 20;
+      for(var k = 1; k <= 10; k++){
+        var cell = ws.getCell(n, k), val = null;
+        if(k === 1) val = +d.iso.slice(8); else if(k === 2) val = d.vazio ? null : c.cafe; else if(k === 5) val = d.vazio ? null : c.total; else if(k === 8) val = d.vazio ? null : c.janta;
+        cell.value = val;
+        cell.font = k === 1 ? {name:V, size:8, bold:true} : {name:"Calibri", size:10.5};
+        cell.alignment = {horizontal:"center", vertical:k === 1 ? "middle" : "top"};
+        if(k === 1) cell.fill = AZ;
+        cell.border = {top:TN, bottom:TN, left:k === 1 ? MD : TN, right:k === 10 ? MD : TN};
+      }
+    });
+    var fim = 8 + dias.length; ws.mergeCells("A" + fim + ":J" + (fim + 1));
+    var ass = ws.getCell("A" + fim); ass.value = "ASS. RESP. OBRA: "; ass.font = {name:V, size:9, bold:true}; ass.alignment = {horizontal:"left", vertical:"center"};
+    for(var k = 1; k <= 10; k++){ ws.getCell(fim, k).border = {top:MD, bottom:MD, left:k === 1 ? MD : undefined, right:k === 10 ? MD : undefined}; ws.getCell(fim + 1, k).border = {bottom:MD, left:k === 1 ? MD : undefined, right:k === 10 ? MD : undefined}; }
+    ws.getRow(fim).height = 20; ws.getRow(fim + 1).height = 20;
+    var i1 = wb.addImage({base64:REF_LOGO_RIOAVE, extension:"png"}); ws.addImage(i1, {tl:{col:0.3, row:0.15}, ext:{width:154, height:73}});
+    if(/paiva|unique/i.test(cfg.canteiro || cfg.obra || obraNome)){ var i2 = wb.addImage({base64:REF_LOGO_UNIQUE, extension:"png"}); ws.addImage(i2, {tl:{col:8.9, row:0.1}, ext:{width:150, height:66}}); }
+    try{
+      var buf = await wb.xlsx.writeBuffer();
+      await saveFile("Controle de Entrega - " + obraNome + " - " + r.ym + " - " + (r.q === "m" ? "mes" : r.q + "a quinzena") + ".xlsx", new Blob([buf], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+      var m = $("refMsg"); m.className = "status-msg show ok"; m.textContent = "Controle para Entrega gerado: " + refRotuloQuin(r.ym, r.q) + "."; $("modalRefRelat").classList.remove("show");
+    }catch(e){ $("refRelErro").textContent = "Não consegui gerar a planilha: " + ((e && e.message) || "tente de novo."); $("refRelErro").classList.add("show"); }
+  }
+
+  // ---- classificação das funções (operacional x administrativo) ----
+  var refFuncEdit = {};
+  function refAbrirFuncoes(){
+    refFuncEdit = {};
+    var por = {};
+    Object.keys(state.funcionarios).forEach(function(id){
+      var f = state.funcionarios[id]; if(f.foraEscopo === true) return;
+      var k = refChaveFuncao(f.funcao); if(REF_EXCLUI_RE.test(k)) return; (por[k] = por[k] || {nome:fmtFuncao(f.funcao) || "Sem função", n:0}).n++;
+    });
+    var chaves = Object.keys(por).sort(function(a, b){ return por[a].nome.localeCompare(por[b].nome); });
+    $("refFuncoesLista").innerHTML = chaves.length ? chaves.map(function(k){
+      var atual = (state.refClasses || {})[k]; atual = (atual === "op" || atual === "adm") ? atual : refClassePadrao(k); refFuncEdit[k] = atual;
+      var rd = function(v){ return '<label><input type="radio" name="rf_' + escapeHtml(k) + '" data-ref-func="' + escapeHtml(k) + '" value="' + v + '"' + (atual === v ? " checked" : "") + "> " + REF_CLASSES[v] + "</label>"; };
+      return '<div class="ref-item"><div class="ref-nome">' + escapeHtml(por[k].nome) + "<small>" + por[k].n + " pessoa(s) · padrão: " + REF_CLASSES[refClassePadrao(k)] + '</small></div><div class="ref-radios">' + rd("op") + rd("adm") + "</div></div>";
+    }).join("") : '<div class="ref-vazio">Nenhuma função cadastrada nesta obra.</div>';
+    $("refFuncoesErro").classList.remove("show");
+    $("modalRefFuncoes").classList.add("show");
+  }
+  async function refSalvarFuncoes(){
+    var erro = $("refFuncoesErro"); erro.classList.remove("show");
+    var map = {}; Object.keys(state.refClasses || {}).forEach(function(k){ map[k] = state.refClasses[k]; });
+    Object.keys(refFuncEdit).forEach(function(k){ if(refFuncEdit[k] === refClassePadrao(k)) delete map[k]; else map[k] = refFuncEdit[k]; });   // só guarda o que difere do padrão
+    $("refFuncoesSalvar").disabled = true;
+    try{
+      await state.db.collection("refeicoes_config").doc("funcoes").set({map:map, atualizadoEm:new Date().toISOString(), atualizadoPor:state.email});
+      state.refClasses = map; $("modalRefFuncoes").classList.remove("show"); renderRefeicoes();
+      var m = $("refMsg"); m.className = "status-msg show ok"; m.textContent = "Classificação das funções salva.";
+    }catch(e){ erro.textContent = "Não consegui salvar: " + ((e && (e.code || e.message)) || "tente de novo."); erro.classList.add("show"); }
+    $("refFuncoesSalvar").disabled = false;
+  }
+  async function refExportarExcel(){
+    var msg = $("refMsg"), r = refSelecao(), obraNome = (state.obras[state.obraId] || {}).nome || "obra", rotQ = refRotuloQuin(r.ym, r.q);
+    var dt = function(iso){ return iso ? new Date(iso + "T12:00:00") : null; };
+    var wb = new ExcelJS.Workbook(), sub = rotQ + " · Gerado em " + periodoLabel();
+    var N = {al:"center"};
+    // Por dia
+    var cDia = [{h:"Data", w:12, fmt:"dd/mm/yyyy", al:"center"}, {h:"Dia", w:8, al:"center"}, {h:"Operacional", w:13, al:"center"}, {h:"Administrativo", w:15, al:"center"}, {h:"Terceirizados", w:14, al:"center"}, {h:"Avulsos", w:10, al:"center"},
+      {h:"Almoço", w:10, al:"center"}, {h:"Café", w:10, al:"center"}, {h:"Janta", w:10, al:"center"}, {h:"Não almoçaram", w:16, al:"center"}, {h:"Travado", w:22, al:"center"}, {h:"Observação do pedido", w:34}];
+    var rDia = r.linhas.map(function(l){ var c = l.c; return [dt(l.iso), weekdayLabel(l.iso), c.tem ? c.nOp : null, c.tem ? c.nAdm : null, c.temTerc ? c.nTerc : null, c.nAv, {formula:"SUM(D{r}:G{r})", result:c.total}, c.temPed ? c.cafe : null, c.temPed ? c.janta : null,
+      c.tem ? c.nSem : null, c.travado ? "Sim · " + (c.trava.porNome || nomeBonito(c.trava.por || "")) : "", c.obsPed || ""]; });
+    exportSheet(wb, "Por dia", "REFEIÇÕES POR DIA — " + obraNome, sub, "Operacional e administrativo pelo Diário · terceirizados pela catraca · avulsos digitados. Só almoço.", cDia, rDia, {totais:{rotulo:"Total", cols:[2, 3, 4, 5, 6, 7, 8, 9]}, congelar:2});
+    // Quinzenas
+    var cQ = [{h:"Quinzena", w:34}, {h:"Operacional", w:13, al:"center"}, {h:"Administrativo", w:15, al:"center"}, {h:"Terceirizados", w:14, al:"center"}, {h:"Avulsos", w:10, al:"center"}, {h:"Almoço", w:10, al:"center"}, {h:"Café", w:10, al:"center"}, {h:"Janta", w:10, al:"center"}];
+    var rQ = ["1", "2", "m"].map(function(q){ var iv = refIntervalo(r.ym, q), x = refSomar(r.todas, iv.ini, iv.fim); return [refRotuloQuin(r.ym, q), x.op, x.adm, x.terc, x.av, {formula:"SUM(C{r}:F{r})", result:x.total}, x.cafe, x.janta]; });
+    exportSheet(wb, "Quinzenas", "REFEIÇÕES POR QUINZENA — " + obraNome, "Mês " + r.ym.slice(5) + "/" + r.ym.slice(0, 4) + " · Gerado em " + periodoLabel(), "Quinzenas: 01 a 15 e 16 ao fim do mês.", cQ, rQ);
+    // Terceirizados por empresa
+    var rT = [];
+    r.linhas.forEach(function(l){ var emp = (l.c.terc && l.c.terc.empresas) || {}; Object.keys(emp).sort().forEach(function(e){ rT.push([dt(l.iso), e, parseInt(emp[e].qtd, 10) || 0]); }); });
+    exportSheet(wb, "Terceirizados", "TERCEIRIZADOS POR EMPRESA — " + obraNome, sub, "Pessoas que passaram pela catraca no dia (entrada ou saída), por empresa.", [{h:"Data", w:12, fmt:"dd/mm/yyyy", al:"center"}, {h:"Empresa", w:48}, {h:"Pessoas na catraca", w:20, al:"center"}], rT, {totais:{rotulo:"Total", cols:[2]}});
+    // Avulsos
+    var av = [];
+    r.linhas.forEach(function(l){ refAvulsosDoDia(l.iso).forEach(function(a){ av.push(a); }); });
+    av.sort(function(x, y){ return (x.data + (x.criadoEm || "")).localeCompare(y.data + (y.criadoEm || "")); });
+    exportSheet(wb, "Avulsos", "PEDIDOS AVULSOS — " + obraNome, sub, "Visitas, reuniões, eventos e outras refeições fora da contagem dos funcionários.",
+      [{h:"Data", w:12, fmt:"dd/mm/yyyy", al:"center"}, {h:"Quantidade", w:12, al:"center"}, {h:"Tipo", w:12, al:"center"}, {h:"Quem pediu", w:28}, {h:"Observação", w:40}, {h:"Registrado por", w:26}, {h:"Registrado em", w:18, fmt:"dd/mm/yyyy hh:mm", al:"center"}],
+      av.map(function(a){ return [dt(a.data), parseInt(a.qtd, 10) || 0, a.tipo || "Almoço", a.pedidoPor || "", a.obs || "", a.criadoPorNome || nomeBonito(a.criadoPor || ""), a.criadoEm ? new Date(a.criadoEm) : null]; }), {totais:{rotulo:"Total", cols:[1]}});
+    // Não almoçaram
+    var rN = [];
+    r.linhas.forEach(function(l){
+      (l.c.semList || []).forEach(function(x){ rN.push([dt(l.iso), x.n, x.f || "", REF_CLASSES[x.c] || "", x.m || "", x.p || ""]); });
+    });
+    exportSheet(wb, "Não almoçaram", "FUNCIONÁRIOS QUE NÃO ALMOÇARAM — " + obraNome, sub, "Exceções marcadas à mão no dia (saem da contagem).",
+      [{h:"Data", w:12, fmt:"dd/mm/yyyy", al:"center"}, {h:"Funcionário", w:38}, {h:"Função", w:30}, {h:"Classe", w:15, al:"center"}, {h:"Motivo", w:34}, {h:"Marcado por", w:26}], rN);
+    try{
+      var buf = await wb.xlsx.writeBuffer();
+      await saveFile("Refeicoes - " + obraNome + " - " + r.ym + " - " + (r.q === "m" ? "mes" : r.q + "a quinzena") + ".xlsx", new Blob([buf], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+      msg.className = "status-msg show ok"; msg.textContent = "Planilha gerada: " + rotQ + ", " + r.linhas.length + " dia(s), " + av.length + " pedido(s) avulso(s).";
+    }catch(e){ msg.className = "status-msg show error"; msg.textContent = "Não consegui gerar a planilha: " + ((e && e.message) || "tente de novo."); }
+  }
+
   // ================= TAB: CADASTRO =================
   // (O painel "Quem tem acesso a esta obra" saiu daqui: o acesso agora é cadastrado por usuário, na aba
   // "Usuários e acessos", visível só para a administração.)
@@ -5306,27 +6358,21 @@
     }).sort(function(a, b){ return funcName(a).localeCompare(funcName(b)); });
     if(!ids.length){ msg.className = "status-msg show error"; msg.textContent = "Não há funcionários para exportar."; return; }
     var obraNome = (state.obras[state.obraId] || {}).nome || "obra", hoje = todayIso();
-    var wb = new ExcelJS.Workbook(), ws = wb.addWorksheet("Funcionários");
-    var cols = [["Matrícula", 12], ["Nome", 40], ["Função", 30], ["Departamento", 24], ["Admissão", 12], ["Demissão", 12], ["Tempo de empresa", 24], ["Situação", 12], ["Bate ponto", 12], ["Escopo", 14], ["Liderança", 44]];
-    ws.columns = cols.map(function(c){ return {header:c[0], width:c[1]}; });
-    var cab = ws.getRow(1); cab.font = {bold:true, color:{argb:"FFFFFFFF"}}; cab.fill = {type:"pattern", pattern:"solid", fgColor:{argb:"FF2B3A55"}}; cab.height = 22; cab.alignment = {vertical:"middle"};
     var dt = function(iso){ return iso ? new Date(iso + "T12:00:00") : null; };
-    ids.forEach(function(id){
+    var nDes = ids.filter(function(id){ return state.funcionarios[id].inativo; }).length;
+    var cols = [{h:"Matrícula", w:12, fmt:"@", al:"center"}, {h:"Nome", w:40}, {h:"Função", w:30}, {h:"Departamento", w:24}, {h:"Admissão", w:12, fmt:"dd/mm/yyyy", al:"center"}, {h:"Demissão", w:12, fmt:"dd/mm/yyyy", al:"center"},
+      {h:"Tempo de empresa", w:24}, {h:"Situação", w:12, al:"center"}, {h:"Bate ponto", w:12, al:"center"}, {h:"Escopo", w:14, al:"center"}, {h:"Liderança", w:44}];
+    var rows = ids.map(function(id){
       var f = state.funcionarios[id], fim = f.inativo ? f.demissao : hoje, tmp = (f.admissao && fim) ? tempoEntre(f.admissao, fim) : null;
-      var lid = (f.liderancas || []).map(function(l){ return l.nome || idLegivel(l.id); }).join("; ");
-      var r = ws.addRow([String(f.matricula || ""), funcName(id), fmtFuncao(f.funcao) || "", f.departamento || "", dt(f.admissao), dt(f.demissao), tmp ? fmtTempo(tmp) : "",
-        f.inativo ? "Desligado" : "Ativo", foraEscopo(id) ? "Não" : (batePonto(id) ? "Sim" : "Não"), f.foraEscopo === true ? "Fora do escopo" : "Acompanhado", lid]);
-      if(f.admissao) r.getCell(5).numFmt = "dd/mm/yyyy";
-      if(f.demissao) r.getCell(6).numFmt = "dd/mm/yyyy";
-      r.getCell(1).numFmt = "@";
-      if(f.inativo) r.font = {color:{argb:"FF8A8F98"}};
+      return [String(f.matricula || ""), funcName(id), fmtFuncao(f.funcao) || "", f.departamento || "", dt(f.admissao), dt(f.demissao), tmp ? fmtTempo(tmp) : "", f.inativo ? "Desligado" : "Ativo",
+        foraEscopo(id) ? "Não" : (batePonto(id) ? "Sim" : "Não"), f.foraEscopo === true ? "Fora do escopo" : "Acompanhado", (f.liderancas || []).map(function(l){ return l.nome || idLegivel(l.id); }).join("; ")];
     });
-    ws.views = [{state:"frozen", xSplit:2, ySplit:1}];
-    ws.autoFilter = {from:{row:1, column:1}, to:{row:ids.length + 1, column:cols.length}};
+    var wb = new ExcelJS.Workbook();
+    exportSheet(wb, "Funcionários", "CADASTRO DE FUNCIONÁRIOS — " + obraNome, "Gerado em " + periodoLabel() + " · " + (ids.length - nDes) + " ativo(s) e " + nDes + " desligado(s)",
+      "Funcionários da obra que você tem permissão de ver, ativos e desligados (desligados em cinza).", cols, rows, {congelar:3, cinza:ids.map(function(id){ return !!state.funcionarios[id].inativo; })});
     try{
       var buf = await wb.xlsx.writeBuffer();
       await saveFile("Cadastro - " + obraNome + " - " + hoje + ".xlsx", new Blob([buf], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
-      var nDes = ids.filter(function(id){ return state.funcionarios[id].inativo; }).length;
       msg.className = "status-msg show ok"; msg.textContent = "Planilha gerada com " + ids.length + " funcionário(s) (" + (ids.length - nDes) + " ativo(s) e " + nDes + " desligado(s)).";
     }catch(e){ msg.className = "status-msg show error"; msg.textContent = "Não consegui gerar a planilha: " + ((e && e.message) || "tente de novo."); }
   }
@@ -7061,6 +8107,82 @@
   $("syncDe").addEventListener("change", renderSync); $("syncAte").addEventListener("change", renderSync);
   $("mesGrade").addEventListener("change", function(){ aplicarMes("Grade"); renderGrade(); });
   $("mesResumo").addEventListener("change", function(){ aplicarMes("Resumo"); renderMensal(); });
+  $("mesRefeicoes").addEventListener("change", renderRefeicoes);
+  $("quinRefeicoes").addEventListener("change", renderRefeicoes);
+  $("refResumo").addEventListener("click", function(ev){ if(refCliqueLista(ev)) return; var l = ev.target.closest("[data-ref-quin]"); if(l){ $("quinRefeicoes").value = l.getAttribute("data-ref-quin"); renderRefeicoes(); } });
+  $("btnRefFuncoes").addEventListener("click", refAbrirFuncoes);
+  $("refFuncoesCancelar").addEventListener("click", function(){ $("modalRefFuncoes").classList.remove("show"); });
+  $("modalRefFuncoes").addEventListener("click", function(ev){ if(ev.target === this) this.classList.remove("show"); });
+  $("refFuncoesLista").addEventListener("change", function(ev){ var k = ev.target.getAttribute("data-ref-func"); if(k) refFuncEdit[k] = ev.target.value; });
+  $("refFuncoesSalvar").addEventListener("click", refSalvarFuncoes);
+  var refCliqueLista = function(ev){
+    var a = ev.target.closest("[data-ref-lista]"); if(!a) return false;
+    ev.preventDefault(); ev.stopPropagation();
+    refAbrirLista(a.getAttribute("data-ref-lista"), a.getAttribute("data-ini"), a.getAttribute("data-fim"), a.getAttribute("data-rot"));
+    return true;
+  };
+  $("refTbody").addEventListener("click", function(ev){
+    if(ev.target.closest("input.ref-num")) return;
+    var tb = ev.target.closest("[data-ref-trava]");
+    if(tb){ ev.preventDefault(); ev.stopPropagation(); refPedirTrava(tb.getAttribute("data-ref-trava")); return; }
+    if(refCliqueLista(ev)) return;
+    var l = ev.target.closest("[data-ref-dia]"); if(l) refAbrirDia(l.getAttribute("data-ref-dia"));
+  });
+  $("refDiaTravaBtn").addEventListener("click", function(){ if(refDiaAberto) refPedirTrava(refDiaAberto); });
+  $("refTravaCancelar").addEventListener("click", function(){ $("modalRefTrava").classList.remove("show"); });
+  $("modalRefTrava").addEventListener("click", function(ev){ if(ev.target === this) this.classList.remove("show"); });
+  $("refTravaOk").addEventListener("click", refConfirmarTrava);
+  $("refListaFechar").addEventListener("click", function(){ $("modalRefLista").classList.remove("show"); });
+  $("modalRefLista").addEventListener("click", function(ev){ if(ev.target === this) this.classList.remove("show"); });
+  $("btnRefAvulso").addEventListener("click", function(){ refAbrirAvulso(""); });
+  $("btnRefRelat").addEventListener("click", refAbrirRelat);
+  $("refRelFechar").addEventListener("click", function(){ $("modalRefRelat").classList.remove("show"); });
+  $("modalRefRelat").addEventListener("click", function(ev){ if(ev.target === this) this.classList.remove("show"); });
+  $("refRelGerarAbast").addEventListener("click", refGerarAbastecimento);
+  $("refRelGerarCtrl").addEventListener("click", refGerarControle);
+  // café e janta: digitados direto na tabela ou no painel do dia
+  $("refTbody").addEventListener("change", function(ev){ var t = ev.target, c = t.getAttribute && t.getAttribute("data-ref-ped"); if(c){ var o = {}; o[c] = t.value; refGravarPedido(t.getAttribute("data-iso"), o); } });
+  ["focusin", "keydown", "input"].forEach(function(e){ $("refTbody").addEventListener(e, function(){ refHoldTs = Date.now(); }); });
+  $("refTbody").addEventListener("focusout", function(ev){
+    var nxt = ev.relatedTarget; if(nxt && $("refTbody").contains(nxt)) return;      // o foco continua na tabela
+    setTimeout(function(){ if(refRenderPend){ refRenderPend = false; renderRefeicoes(); } }, 600);
+  });
+  $("refDiaCafe").addEventListener("change", function(){ refGravarPedido(refDiaAberto, {cafe:this.value}); });
+  $("refDiaJanta").addEventListener("change", function(){ refGravarPedido(refDiaAberto, {janta:this.value}); });
+  $("refDiaObs").addEventListener("change", function(){ refGravarPedido(refDiaAberto, {obs:this.value}); });
+  $("btnRefExport").addEventListener("click", refExportarExcel);
+  $("btnRefImport").addEventListener("click", function(){ $("refFileCatraca").value = ""; $("refFileCatraca").click(); });
+  $("refFileCatraca").addEventListener("change", function(){ if(this.files && this.files[0]) refLerCatraca(this.files[0]); });
+  $("refImpCancelar").addEventListener("click", function(){ $("modalRefImport").classList.remove("show"); refImp = null; });
+  $("modalRefImport").addEventListener("click", function(ev){ if(ev.target === this){ this.classList.remove("show"); refImp = null; } });
+  $("refImpEmpresas").addEventListener("change", function(ev){ var e = ev.target.getAttribute("data-ref-imp-emp"); if(e !== null && refImp){ refImp.escolhas[e] = ev.target.checked; refRenderImport(); } });
+  $("refImpSalvar").addEventListener("click", refSalvarImport);
+  $("refDiaFechar").addEventListener("click", function(){ $("modalRefDia").classList.remove("show"); refDiaAberto = ""; refConfirmaDel = ""; });
+  $("modalRefDia").addEventListener("click", function(ev){ if(ev.target === this){ this.classList.remove("show"); refDiaAberto = ""; refConfirmaDel = ""; } });
+  $("refDiaAvulsoBtn").addEventListener("click", function(){ refAbrirAvulso(refDiaAberto); });
+  $("refDiaFuncs").addEventListener("change", function(ev){
+    var t = ev.target, id = t.getAttribute("data-ref-sem");
+    if(id){
+      var sem = refSemAtual(refDiaAberto);
+      if(t.checked) sem[id] = {motivo:"", por:state.email, porNome:abnNomeUsuario(), em:new Date().toISOString()}; else delete sem[id];
+      refGravarSem(refDiaAberto, sem); return;
+    }
+    id = t.getAttribute("data-ref-motivo");
+    if(id){
+      var sem2 = refSemAtual(refDiaAberto); if(!sem2[id]) return;
+      sem2[id].motivo = t.value.trim(); refGravarSem(refDiaAberto, sem2);
+    }
+  });
+  $("refDiaAvulsos").addEventListener("click", function(ev){ var b = ev.target.closest("[data-ref-del]"); if(b) refExcluirAvulso(b.getAttribute("data-ref-del")); });
+  $("refAvCancelar").addEventListener("click", function(){ $("modalRefAvulso").classList.remove("show"); });
+  $("modalRefAvulso").addEventListener("click", function(ev){ if(ev.target === this) this.classList.remove("show"); });
+  $("refAvSalvar").addEventListener("click", refSalvarAvulso);
+  $("btnAbnExport").addEventListener("click", abnExportarExcel);
+  $("abnRank").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-abn-rank]"); if(!b) return;
+    $("abnBusca").value = b.getAttribute("data-abn-rank"); renderAbonos();
+    try{ $("abnTbody").scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
+  });
   $("mesAbonos").addEventListener("change", function(){ aplicarMes("Abonos"); renderAbonos(); });
   ["ini","fim"].forEach(function(k){ $(k+"Abonos").addEventListener("change", function(){ sincronizarMes("Abonos"); renderAbonos(); }); });
   $("modoResumo").addEventListener("change", renderMensal);
@@ -7143,8 +8265,9 @@
       $("tab-"+btn.getAttribute("data-tab")).classList.add("active");
       document.body.classList.remove("menu-open");
       window.scrollTo(0,0);
-      $("app").classList.toggle("tab-global", btn.getAttribute("data-tab") === "usuarios" || btn.getAttribute("data-tab") === "abonos");
+      $("app").classList.toggle("tab-global", btn.getAttribute("data-tab") === "usuarios" || btn.getAttribute("data-tab") === "abonos" || btn.getAttribute("data-tab") === "refeicoes");
       if(btn.getAttribute("data-tab") === "usuarios") iniciarUsuarios();
+      if(btn.getAttribute("data-tab") === "refeicoes") renderRefeicoes();
       if(btn.getAttribute("data-tab") === "abonos" && state.obraId && abnNivel() === "solicitacao"){ abnMarcarVisto(); abnAtualizarBadge(); }
       ajustarLarguraPagina();
     });
