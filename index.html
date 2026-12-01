@@ -750,11 +750,11 @@
         <div id="syncStatus"></div>
         <div id="syncAcoes" style="margin-top:10px;">
           <div class="sync-linha-acoes">
-            <button class="btn-ghost btn-sm" id="btnSyncHoje">⟳ Sincronizar hoje</button>
+            <button class="btn-ghost btn-sm" id="btnSyncHoje">⟳ Hoje</button>
             <span class="sync-sep"></span>
             <div class="field"><label for="syncDe">De</label><input type="date" id="syncDe"></div>
             <div class="field"><label for="syncAte">Até</label><input type="date" id="syncAte"></div>
-            <button class="btn-ghost btn-sm" id="btnSyncPeriodo">⟳ Sincronizar período</button>
+            <button class="btn-ghost btn-sm" id="btnSyncPeriodo">⟳ Período</button>
           </div>
         </div>
         <p class="panel-hint" id="syncHint" style="margin:10px 0 0;"></p>
@@ -3942,61 +3942,58 @@
     box.style.display = "block";
     var doc = syncDocAtual(), u = doc.ultimaSync || null, ped = doc.pedido || null;
     var hoje = todayIso(), b = mesBounds(mesDoFechamento(hoje));
-    var html = "";
+    // Painel enxuto: uma linha por assunto (robô, dias sem importação, Cartão Ponto em PDF, pedido); detalhes ficam no "title" (passe o mouse).
+    var html = "", dm = function(iso){ return fmtDateBR(iso).slice(0, 5); };
+    var muted = function(t, tip){ return '<span style="color:var(--text-faint)"' + (tip ? ' title="' + escapeHtml(tip) + '"' : "") + ">" + t + "</span>"; };
     if(u){
       var cls = u.resultado === "ok" ? "sync-ok" : (u.resultado === "parcial" ? "sync-warn" : "sync-bad");
       var rot = u.resultado === "ok" ? "completa" : (u.resultado === "parcial" ? "parcial" : "com erro");
-      var idade = (Date.now() - new Date(u.em).getTime()) / 3600000;
-      html += '<div class="sync-linha"><b>Última sincronização automática:</b> '+fmtDataHora(u.em)+
-        ' <span class="sync-pill '+cls+'">'+rot+'</span> '+
-        '<span style="color:var(--text-faint)">dias '+fmtDateBR(u.de).slice(0,5)+' a '+fmtDateBR(u.ate).slice(0,5)+' · '+(u.diasOk||0)+' de '+(u.diasTotal||0)+' importados'+(u.msg ? " · "+escapeHtml(u.msg) : "")+'</span></div>';
-      if(idade > 30) html += '<div class="sync-linha"><span class="sync-pill sync-warn">sem sincronizar há '+Math.floor(idade)+' h</span> <span style="color:var(--text-faint)">o robô deveria rodar todo dia às 9h — confira se o PC dele está ligado.</span></div>';
+      var idade = (Date.now() - new Date(u.em).getTime()) / 3600000, dow = new Date().getDay(), limite = [0, 1, 2, 6].indexOf(dow) >= 0 ? 80 : 30;      // sem rodada no fim de semana
+      html += '<div class="sync-linha"><b>Robô</b> <span class="sync-pill ' + cls + '">' + rot + "</span>" +
+        muted(fmtDataHora(u.em).replace(", ", " ") + " · " + dm(u.de) + " a " + dm(u.ate) + " · " + (u.diasOk || 0) + "/" + (u.diasTotal || 0) + " dias", u.msg || "") +
+        (idade > limite ? ' <span class="sync-pill sync-warn" title="O robô roda de segunda a sexta, às 9h. Confira se o PC dele está ligado.">há ' + Math.floor(idade) + " h</span>" : "") + "</div>";
     } else {
-      html += '<div class="sync-linha"><span class="sync-pill sync-info">sem registro</span> <span style="color:var(--text-faint)">o robô ainda não registrou uma sincronização para esta obra.</span></div>';
+      html += '<div class="sync-linha"><b>Robô</b> <span class="sync-pill sync-info">sem registro</span></div>';
     }
     // dias do fechamento (até hoje) sem importação
     var faltando = [], cur = b.ini;
     while(cur <= hoje && cur <= b.fim){ if(!state.dias[cur]) faltando.push(cur); cur = addDaysIso(cur, 1); }
-    if(faltando.length){
-      html += '<div class="sync-linha"><span class="sync-pill sync-warn">'+faltando.length+' dia(s) sem importação</span> <span style="color:var(--text-faint)">no fechamento atual: '+
-        faltando.slice(0,8).map(function(i){ return fmtDateBR(i).slice(0,5); }).join(", ")+(faltando.length > 8 ? "…" : "")+'</span></div>';
-    }
+    if(faltando.length) html += '<div class="sync-linha"><span class="sync-pill sync-warn">' + faltando.length + " dia(s) sem importação</span>" + muted(faltando.slice(0, 4).map(dm).join(", ") + (faltando.length > 4 ? "…" : ""), faltando.map(fmtDateBR).join(", ")) + "</div>";
     html += syncPdfLinha();
-    var podeCancelar = false;
-    if(ped && ped.status){
+    var podeCancelar = false, ativoPed = syncPedidoAtivo(ped);
+    var recente = ped && ped.pedidoEm && (Date.now() - new Date(ped.pedidoEm).getTime()) < 12 * 3600 * 1000;
+    if(ped && ped.status && (recente || ativoPed)){
       var pc = ped.status === "concluido" ? "sync-ok" : (ped.status === "erro" ? "sync-bad" : (ped.status === "cancelado" ? "sync-warn" : "sync-info"));
-      var pr = {pendente:"pedido enviado", andamento:"sincronizando", concluido:"concluído", erro:"erro", cancelado:"cancelado"}[ped.status] || ped.status;
-      var abandonado = (ped.status === "pendente" || ped.status === "andamento") && !syncPedidoAtivo(ped);
-      html += '<div class="sync-linha"><b>Pedido:</b> <span class="sync-pill '+(abandonado ? "sync-warn" : pc)+'">'+(abandonado ? "sem resposta" : pr)+'</span> '+
-        '<span style="color:var(--text-faint)">'+(ped.tipo === "periodo" ? (ped.de === ped.ate ? "dia "+fmtDateBR(ped.de) : fmtDateBR(ped.de)+" a "+fmtDateBR(ped.ate)) : (ped.tipo === "dia" ? "dia "+fmtDateBR(ped.dia) : "fechamento"))+' · pedido às '+fmtDataHora(ped.pedidoEm)+(ped.pedidoPor ? " por "+escapeHtml(ped.pedidoPor) : "")+
-        (ped.concluidoEm ? " · terminou às "+fmtDataHora(ped.concluidoEm) : "")+(ped.msg ? " · "+escapeHtml(ped.msg) : "")+'</span>'+
+      var pr = {pendente:"enviado", andamento:"sincronizando", concluido:"concluído", erro:"erro", cancelado:"cancelado"}[ped.status] || ped.status;
+      var abandonado = (ped.status === "pendente" || ped.status === "andamento") && !ativoPed;
+      var oque = ped.tipo === "periodo" ? (ped.de === ped.ate ? dm(ped.de) : dm(ped.de) + " a " + dm(ped.ate)) : (ped.tipo === "dia" ? dm(ped.dia) : "fechamento");
+      html += '<div class="sync-linha"><b>Pedido</b> <span class="sync-pill ' + (abandonado ? "sync-warn" : pc) + '">' + (abandonado ? "sem resposta" : pr) + "</span>" +
+        muted(oque + " · " + (fmtDataHora(ped.pedidoEm).indexOf(dm(hoje)) === 0 ? "às " + fmtDataHora(ped.pedidoEm).split(", ")[1] : fmtDataHora(ped.pedidoEm).replace(", ", " ")), [ped.pedidoPor ? "Pedido por " + ped.pedidoPor : "", ped.msg || ""].filter(Boolean).join(" · ")) +
         // só dá para cancelar o pedido que o robô ainda NÃO começou (pendente); com a rodada em andamento ela termina sozinha
-        ((podeCancelar = !isReadOnly() && ped.status === "pendente") ? ' <button class="btn-ghost btn-sm" id="btnSyncCancelar" type="button" title="Cancela o pedido antes de o robô começar a atender">✕ Cancelar pedido</button>' : "")+'</div>';
+        ((podeCancelar = !isReadOnly() && ped.status === "pendente") ? ' <button class="btn-ghost btn-sm" id="btnSyncCancelar" type="button" title="Cancela o pedido antes de o robô começar a atender">✕ Cancelar</button>' : "") + "</div>";
     }
     $("syncStatus").innerHTML = html;
     if(podeCancelar) $("btnSyncCancelar").addEventListener("click", cancelarSync);
     var ro = isReadOnly(), ativo = syncPedidoAtivo(ped);
     $("syncAcoes").style.display = ro ? "none" : "block";
     $("btnSyncHoje").disabled = ativo; $("btnSyncPeriodo").disabled = ativo;
-    $("btnSyncHoje").textContent = "⟳ Sincronizar hoje";
-    $("btnSyncHoje").title = "Pede ao robô o dia de hoje (" + fmtDateBR(hoje) + ")";
-    $("btnSyncPeriodo").textContent = "⟳ Sincronizar período";
+    $("btnSyncHoje").textContent = "⟳ Hoje";
+    $("btnSyncHoje").title = "Pede ao robô o dia de hoje (" + fmtDateBR(hoje) + "). Ele atende em até uns 5 minutos e a tela se atualiza sozinha.";
+    $("btnSyncPeriodo").textContent = "⟳ Período";
+    $("btnSyncPeriodo").title = "Pede ao robô o período escolhido (até 62 dias). Ele atende em até uns 5 minutos.";
     // sugestão inicial: o fechamento em andamento (16 até hoje); depois respeita o que a pessoa digitar
     if(!$("syncDe").value && !$("syncAte").value){ $("syncDe").value = b.ini; $("syncAte").value = hoje; }
-    $("syncHint").textContent = ro ? "" : "O robô do PC da DP atende o pedido em até uns 5 minutos e a tela se atualiza sozinha. Ele reimporta o ponto do Secullum: todos os ajustes são feitos no ponto e chegam ao painel pela sincronização.";
+    if(!/^(Informe|Escolha|Período muito|Não consegui)/.test($("syncHint").textContent)) $("syncHint").textContent = "";      // só mantém avisos de erro do pedido
   }
   // Status do Cartão Ponto importado em PDF: lê dos próprios dias (arquivoNome/origemImport/importadoEm/importadoPor gravados na importação).
   function syncPdfLinha(){
     var dias = Object.keys(state.dias).filter(function(iso){ return state.dias[iso] && state.dias[iso].origemImport === "pdf"; });
-    if(!dias.length) return '<div class="sync-linha"><b>Cartão Ponto (PDF):</b> <span class="sync-pill sync-info">sem PDF importado</span> <span style="color:var(--text-faint)">nenhum dia desta obra veio de um Cartão Ponto em PDF.</span></div>';
+    if(!dias.length) return "";
     var ult = dias.reduce(function(a, iso){ return String(state.dias[iso].importadoEm || "") > String(state.dias[a].importadoEm || "") ? iso : a; }, dias[0]), ud = state.dias[ult];
     var arq = ud.arquivoNome || "", mesmo = dias.filter(function(iso){ return (state.dias[iso].arquivoNome || "") === arq; }).sort();
-    var ini = mesmo[0], fim = mesmo[mesmo.length - 1], nAus = 0, nHoras = 0, nBat = 0;
-    mesmo.forEach(function(iso){ var d = state.dias[iso]; nAus += Object.keys(d.ausencias || {}).length; nHoras += Object.keys(d.horas || {}).length ? 1 : 0; });
-    var ate = dias.length - mesmo.length;
-    return '<div class="sync-linha"><b>Cartão Ponto (PDF):</b> <span class="sync-pill sync-ok">lido</span> <span style="color:var(--text-faint)">' + (arq ? escapeHtml(arq) + " · " : "") + mesmo.length + " dia(s) de " + fmtDateBR(ini) + " a " + fmtDateBR(fim) +
-      " · " + nAus + " ausência(s)" + (nHoras ? " · horas lidas em " + nHoras + " dia(s)" : "") + " · importado em " + fmtDataHora(ud.importadoEm) + (ud.importadoPor ? " por " + escapeHtml(nomeBonito(ud.importadoPor)) : "") +
-      (ate > 0 ? " · mais " + ate + " dia(s) de outros PDFs" : "") + "</span></div>";
+    var nAus = 0; mesmo.forEach(function(iso){ nAus += Object.keys(state.dias[iso].ausencias || {}).length; });
+    var tip = (arq ? arq + " · " : "") + fmtDateBR(mesmo[0]) + " a " + fmtDateBR(mesmo[mesmo.length - 1]) + " · importado por " + (ud.importadoPor ? nomeBonito(ud.importadoPor) : "—") + (dias.length > mesmo.length ? " · mais " + (dias.length - mesmo.length) + " dia(s) de outros PDFs" : "");
+    return '<div class="sync-linha"><b>Cartão Ponto (PDF)</b> <span class="sync-pill sync-ok">lido</span><span style="color:var(--text-faint)" title="' + escapeHtml(tip) + '">' + mesmo.length + " dias · " + nAus + " ausências · " + fmtDataHora(ud.importadoEm).replace(", ", " ") + "</span></div>";
   }
   // Cancela o pedido de sincronização que o robô ainda não começou.
   function cancelarSync(){
