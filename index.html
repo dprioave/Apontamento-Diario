@@ -6421,9 +6421,9 @@
       var fx = state.funcionarios[id];
       if(fx.inativo && fx.demissao && fx.demissao < corte) nAntigos++;
     });
-    $("lblDesligAntigos").style.display = (!readOnly && nAntigos > 0) ? "" : "none";
-    $("txtDesligAntigos").textContent = "Mostrar quem saiu antes de " + fmtDateBR(corte) + " (" + nAntigos + ")";
-    var verAntigos = !readOnly && $("chkDesligAntigos").checked;
+    // O Cadastro mostra TODOS os funcionários, ativos e inativos (desligados de qualquer data), para o DP e para a engenharia.
+    $("lblDesligAntigos").style.display = "none";
+    var verAntigos = true;
     var podeVerFora = !readOnly && !perm && nFora > 0;
     $("lblForaEscopo").style.display = podeVerFora ? "" : "none";
     $("txtForaEscopo").textContent = "Mostrar fora do escopo (" + nFora + ")";
