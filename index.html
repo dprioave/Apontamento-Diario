@@ -1433,7 +1433,8 @@
 <div class="modal-backdrop" id="modalBaseGeral">
   <div class="modal-box wide" style="max-width:1040px;max-height:92vh;overflow:auto;">
     <h3>Atualizar cadastros (base geral)</h3>
-    <p class="modal-sub">Envie a base de funcionários do grupo (Empresa / Nome da Empresa / Funcionário / Nome do Funcionário / Função / Admissão / Demissão). Nada é gravado antes de você conferir e confirmar.</p>
+    <p class="modal-sub">Envie a base de funcionários do grupo (Empresa / Nome da Empresa / Funcionário / Nome do Funcionário / Função / Admissão / Demissão). Ao escolher o arquivo, os cadastros são <b>atualizados na hora</b>, com as opções marcadas abaixo, e as pendências do ponto que a base resolve (não encontrados, "marcar inativo", admissão) são limpas sem esperar uma sincronização.</p>
+    <div id="baseOpcoes"></div>
     <div class="dropzone" id="dzBase">
       <input type="file" id="fileBase" accept=".xls,.xlsx">
       <div class="dropzone-label">📇 Base geral de funcionários</div>
@@ -6814,7 +6815,23 @@
     return plano;
   }
 
-  var baseGeral = {plano:null, opts:{novosDemitidos:true, atualizar:true, demissoes:true, reativar:false, foraBase:false}};
+  var baseGeral = {plano:null, aplicado:false, opts:{novosDemitidos:true, atualizar:true, demissoes:true, reativar:false, foraBase:false}};
+  var BASE_OPCOES = [
+    ["novosDemitidos", "Cadastrar também os demitidos que ainda não estão no cadastro (como inativos, com a data de demissão)"],
+    ["atualizar", "Atualizar função e admissão de quem já existe e preencher a matrícula que estiver vazia"],
+    ["demissoes", "Registrar demissões (inativar quem tem data de demissão na base)"],
+    ["reativar", "Reativar quem está inativo no sistema mas ativo na base"],
+    ["foraBase", "Inativar os ativos do sistema que NÃO aparecem na base (use só se a base for completa)"]
+  ];
+  function renderOpcoesBase(){
+    var o = baseGeral.opts;
+    $("baseOpcoes").innerHTML = '<div style="margin:4px 0 6px;font-size:12.5px;font-weight:600;">O que aplicar ao enviar o arquivo</div>' + BASE_OPCOES.map(function(d){
+      return '<label style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--text-dim);margin:5px 0;cursor:pointer;"><input type="checkbox" data-baseopt="' + d[0] + '"' + (o[d[0]] ? " checked" : "") + ' style="margin-top:2px;accent-color:var(--accent);"> <span>' + d[1] + "</span></label>";
+    }).join("") + '<div style="height:10px;"></div>';
+    Array.prototype.forEach.call($("baseOpcoes").querySelectorAll("input[data-baseopt]"), function(el){
+      el.addEventListener("change", function(){ o[el.getAttribute("data-baseopt")] = el.checked; });
+    });
+  }
 
   function contagensBase(it){
     var o = baseGeral.opts, d = it.diff;
@@ -6837,16 +6854,6 @@
   function renderPlanoBase(){
     var plano = baseGeral.plano, box = $("basePlano"), o = baseGeral.opts;
     if(!plano){ box.innerHTML = ""; return; }
-    var optDefs = [
-      ["novosDemitidos", "Cadastrar também os demitidos que ainda não estão no cadastro (como inativos, com a data de demissão)"],
-      ["atualizar", "Atualizar função e admissão de quem já existe e preencher a matrícula que estiver vazia"],
-      ["demissoes", "Registrar demissões (inativar quem tem data de demissão na base)"],
-      ["reativar", "Reativar quem está inativo no sistema mas ativo na base"],
-      ["foraBase", "Inativar os ativos do sistema que NÃO aparecem na base (use só se a base for completa)"]
-    ];
-    var opcoes = '<div style="margin:14px 0 6px;font-size:12.5px;font-weight:600;">O que aplicar</div>'+optDefs.map(function(d){
-      return '<label style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--text-dim);margin:5px 0;cursor:pointer;"><input type="checkbox" data-baseopt="'+d[0]+'"'+(o[d[0]]?' checked':'')+' style="margin-top:2px;accent-color:var(--accent);"> <span>'+d[1]+'</span></label>';
-    }).join("");
     var tot = {novos:0, dados:0, demissoes:0, reativar:0, foraBase:0, obras:0, criar:0};
     var linhas = plano.map(function(it, i){
       if(it.semObra){
@@ -6860,17 +6867,17 @@
         listaBase("Demissões", d.demissoes, function(x){ return [x.nome, fmtDateBR(x.demissao)+(x.jaInativo?" (já inativo, só a data)":"")]; })+
         listaBase("Inativos no sistema, ativos na base", d.reativar, function(x){ return [x.nome, "reativar?"]; })+
         listaBase("Ativos no sistema, fora da base", d.foraBase, function(x){ return [x.nome, "possível desligamento"]; });
-      return '<tr class="'+(it.incluir?'':'off')+'"><td><input type="checkbox" data-baseemp="'+i+'"'+(it.incluir?' checked':'')+'></td>'+
+      return '<tr class="'+(it.incluir?'':'off')+'"><td><input type="checkbox" data-baseemp="'+i+'"'+(it.incluir?' checked':'')+(baseGeral.aplicado ? ' disabled' : '')+'></td>'+
         '<td>'+escapeHtml(it.nome)+(det ? '<details><summary>ver detalhes</summary><div style="min-width:420px;">'+det+'</div></details>' : '')+
           (d.nomesDiferentes ? '<div class="lote-aviso">'+d.nomesDiferentes+' pessoa(s) achada(s) pela matrícula com o nome escrito diferente</div>' : '')+'</td>'+
         '<td class="num">'+it.rows.length+'</td><td class="num">'+c.novos+'</td><td class="num">'+c.dados+'</td><td class="num">'+c.demissoes+'</td><td class="num">'+c.reativar+'</td><td class="num">'+c.foraBase+'</td>'+
         '<td>'+(it.criarObra ? '<span class="lote-tag lote-chg">obra será criada</span>' : '<span class="lote-tag lote-ok">obra existente</span>')+'</td></tr>';
     }).join("");
     var escritas = tot.novos + tot.dados + tot.demissoes + tot.reativar + tot.foraBase;
-    box.innerHTML = opcoes +
+    box.innerHTML =
       '<div class="lote-wrap" style="margin-top:14px;"><table><thead><tr><th></th><th>Empresa / obra</th><th>Na base</th><th>Novos</th><th>Atualizar</th><th>Demissões</th><th>Reativar</th><th>Fora da base</th><th>Situação</th></tr></thead><tbody>'+linhas+'</tbody></table></div>'+
       '<p class="lote-resumo">Total: <b>'+tot.novos+'</b> novo(s), <b>'+tot.dados+'</b> atualização(ões), <b>'+tot.demissoes+'</b> demissão(ões), <b>'+tot.reativar+'</b> reativação(ões), <b>'+tot.foraBase+'</b> inativação(ões) por estar fora da base — em '+tot.obras+' obra(s)'+(tot.criar?' ('+tot.criar+' será(ão) criada(s))':'')+'.</p>'+
-      '<button class="btn" id="btnAplicarBase"'+(escritas ? '' : ' disabled')+'>Aplicar ('+escritas+' alteração(ões))</button>';
+      (baseGeral.aplicado ? '<p class="panel-hint" style="margin:6px 0 0;">✓ Aplicado: é o que foi gravado nesta base (as colunas mostram o que mudou em cada empresa).</p>' : (escritas ? '' : '<p class="panel-hint" style="margin:6px 0 0;">Nada a atualizar com as opções marcadas.</p>'));
     Array.prototype.forEach.call(box.querySelectorAll("input[data-baseopt]"), function(el){
       el.addEventListener("change", function(){ o[el.getAttribute("data-baseopt")] = el.checked; renderPlanoBase(); });
     });
@@ -6880,13 +6887,39 @@
     var b = $("btnAplicarBase"); if(b) b.addEventListener("click", aplicarBase);
   }
 
+  // Pendências do ponto já gravadas nos dias da obra: "não encontrados" (admissão nova, reativar) e "ativos que sumiram" (marcar inativo).
+  // Com o cadastro novo (base geral) elas se resolvem sozinhas, sem esperar uma nova sincronização do ponto. Olha os últimos `dias` dias.
+  async function reconciliarPendenciasBase(obraId, mapa, dias, agora){
+    var col = state.db.collection("obras/" + obraId + "/dias"), hoje = todayIso(), isos = [], r = {nao:0, desl:0};
+    for(var k = 0; k < dias; k++) isos.push(addDaysIso(hoje, -k));
+    for(var i = 0; i < isos.length; i += 8){
+      await Promise.all(isos.slice(i, i + 8).map(async function(iso){
+        var snap; try{ snap = await col.doc(iso).get(); }catch(e){ return; }
+        if(!snap || snap.exists === false || !snap.data) return;
+        var d = snap.data() || {}, ne = d.naoEncontrados || [], pd = d.possiveisDesligamentos || [];
+        if(!ne.length && !pd.length) return;
+        var aus = Object.assign({}, d.ausencias || {}), neNovo = [], nr = 0;
+        ne.forEach(function(item){
+          var fid = comFuncionarios(mapa, function(){ return matchFuncionario(item.nome, item.matricula, false, iso); }), f = fid ? mapa[fid] : null;
+          var resolvido = !!f && (!f.inativo || (f.demissao && iso <= f.demissao));       // já está no cadastro (ativo, ou ainda ativo naquele dia)
+          if(resolvido){ if(item.codigo && !aus[fid]) aus[fid] = {codigo:item.codigo, origem:"import", atualizadoEm:agora}; nr++; }
+          else neNovo.push(item);
+        });
+        var pdNovo = pd.filter(function(x){ var f = mapa[x.funcId]; return f && !f.inativo; }), dr = pd.length - pdNovo.length;      // quem a base já inativou (ou não existe mais) sai da lista
+        if(!nr && !dr) return;
+        try{ await col.doc(iso).update({naoEncontrados:neNovo, ausencias:aus, possiveisDesligamentos:pdNovo}); r.nao += nr; r.desl += dr; }catch(e){ /* segue */ }
+      }));
+    }
+    return r;
+  }
+
   async function aplicarBase(){
     var plano = baseGeral.plano, o = baseGeral.opts, statusEl = $("baseStatus");
     if(!plano || !state.db || !isAdmin()) return;
     var alvo = plano.filter(function(it){ return it.incluir && !it.semObra; });
     var btn = $("btnAplicarBase"); if(btn) btn.disabled = true;
     var agora = new Date().toISOString();
-    var tot = {novos:0, atualizados:0, demissoes:0, reativados:0, inativados:0, obras:0}, falhas = [];
+    var tot = {novos:0, atualizados:0, demissoes:0, reativados:0, inativados:0, obras:0, pendNao:0, pendDesl:0}, falhas = [];
     for(var i=0;i<alvo.length;i++){
       var it = alvo[i];
       statusEl.className = "status-msg show info";
@@ -6899,35 +6932,43 @@
           tot.obras++;
         }
         var col = state.db.collection("obras/" + obraId + "/funcionarios");
-        var d = it.diff, writes = [], usados = {};
+        var d = it.diff, writes = [], usados = {}, mapa = {};
+        Object.keys(it.funcs || {}).forEach(function(k){ mapa[k] = Object.assign({}, it.funcs[k]); });       // cadastro como ficará depois das gravações
         var porMim = {atualizadoEm:agora, atualizadoPor:state.email};
         d.novos.forEach(function(r){
           if(r.demissao && !o.novosDemitidos) return;
           var id = comFuncionarios(it.funcs, function(){ return idFuncionarioNovo(r.nome, r.matricula, usados); });
           usados[id] = true;
+          mapa[id] = {nome:r.nome, funcao:r.funcao || "", admissao:r.admissao || null, matricula:r.matricula || "", inativo:!!r.demissao, demissao:r.demissao || null};
           writes.push(col.doc(id).set({nome:r.nome, funcao:r.funcao||"", admissao:r.admissao||null, matricula:r.matricula||"",
             inativo:!!r.demissao, demissao:r.demissao||null, criadoEm:agora, criadoPor:state.email, origem:"base-geral"}));
           tot.novos++;
         });
-        if(o.atualizar) d.dados.forEach(function(c){ writes.push(col.doc(c.fid).update(Object.assign({}, c.upd, porMim))); tot.atualizados++; });
-        if(o.demissoes) d.demissoes.forEach(function(c){ writes.push(col.doc(c.fid).update(Object.assign({inativo:true, demissao:c.demissao}, porMim))); tot.demissoes++; });
-        if(o.reativar) d.reativar.forEach(function(c){ writes.push(col.doc(c.fid).update(Object.assign({inativo:false, demissao:null}, porMim))); tot.reativados++; });
-        if(o.foraBase) d.foraBase.forEach(function(c){ writes.push(col.doc(c.fid).update(Object.assign({inativo:true, inativadoEm:agora}, porMim))); tot.inativados++; });
+        if(o.atualizar) d.dados.forEach(function(c){ writes.push(col.doc(c.fid).update(Object.assign({}, c.upd, porMim))); Object.assign(mapa[c.fid] || {}, c.upd); tot.atualizados++; });
+        if(o.demissoes) d.demissoes.forEach(function(c){ writes.push(col.doc(c.fid).update(Object.assign({inativo:true, demissao:c.demissao}, porMim))); Object.assign(mapa[c.fid] || {}, {inativo:true, demissao:c.demissao}); tot.demissoes++; });
+        if(o.reativar) d.reativar.forEach(function(c){ writes.push(col.doc(c.fid).update(Object.assign({inativo:false, demissao:null}, porMim))); Object.assign(mapa[c.fid] || {}, {inativo:false, demissao:null}); tot.reativados++; });
+        if(o.foraBase) d.foraBase.forEach(function(c){ writes.push(col.doc(c.fid).update(Object.assign({inativo:true, inativadoEm:agora}, porMim))); Object.assign(mapa[c.fid] || {}, {inativo:true}); tot.inativados++; });
         for(var k=0;k<writes.length;k+=150) await Promise.all(writes.slice(k, k+150));
+        if(writes.length){
+          statusEl.textContent = "Resolvendo as pendências do ponto: " + it.nome + " (" + (i+1) + " de " + alvo.length + ")...";
+          var rp = await reconciliarPendenciasBase(obraId, mapa, 45, agora); tot.pendNao += rp.nao; tot.pendDesl += rp.desl;
+        }
       }catch(err){
         falhas.push(it.nome + " (" + ((err && (err.code || err.message)) || "erro") + ")");
       }
     }
     statusEl.className = "status-msg show " + (falhas.length ? "error" : "ok");
     statusEl.textContent = tot.novos + " novo(s), " + tot.atualizados + " atualizado(s), " + tot.demissoes + " demissão(ões), " + tot.reativados + " reativado(s), " + tot.inativados + " inativado(s)" +
-      (tot.obras ? ", " + tot.obras + " obra(s) criada(s)" : "") + "." + (falhas.length ? " Falhou em: " + falhas.join("; ") + "." : "");
-    baseGeral.plano = null; $("basePlano").innerHTML = ""; $("fileBase").value = "";
+      (tot.obras ? ", " + tot.obras + " obra(s) criada(s)" : "") + "." +
+      ((tot.pendNao || tot.pendDesl) ? " Pendências do ponto resolvidas: " + tot.pendNao + " não encontrado(s)/admissão e " + tot.pendDesl + " \"ativo que sumiu\"." : "") + (falhas.length ? " Falhou em: " + falhas.join("; ") + "." : "");
+    baseGeral.aplicado = true; renderPlanoBase(); $("fileBase").value = "";
   }
 
   function openBaseGeral(){
     if(!isAdmin()) return;
-    baseGeral.plano = null; $("basePlano").innerHTML = ""; $("fileBase").value = "";
+    baseGeral.plano = null; baseGeral.aplicado = false; $("basePlano").innerHTML = ""; $("fileBase").value = "";
     $("baseStatus").className = "status-msg";
+    renderOpcoesBase();
     $("modalBaseGeral").classList.add("show");
   }
   function closeBaseGeral(){ $("modalBaseGeral").classList.remove("show"); }
@@ -6940,10 +6981,12 @@
     try{
       var rows = parseBaseGeral(await file.arrayBuffer());
       if(!rows.length) throw new Error("não encontrei funcionários no arquivo.");
+      baseGeral.aplicado = false;
       baseGeral.plano = await planejarBase(rows);
+      var esc = baseGeral.plano.filter(function(it){ return it.incluir && !it.semObra; }).reduce(function(t, it){ var c = contagensBase(it); return t + c.novos + c.dados + c.demissoes + c.reativar + c.foraBase; }, 0);
       statusEl.className = "status-msg show ok";
-      statusEl.textContent = rows.length + " funcionário(s) na base, " + baseGeral.plano.length + " empresa(s). Confira abaixo e aplique.";
-      renderPlanoBase();
+      statusEl.textContent = rows.length + " funcionário(s) na base, " + baseGeral.plano.length + " empresa(s). " + (esc ? "Aplicando " + esc + " alteração(ões)..." : "Nada a atualizar.");
+      if(esc) await aplicarBase(); else renderPlanoBase();
     }catch(err){
       statusEl.className = "status-msg show error";
       statusEl.textContent = "Erro ao ler a base: " + err.message;
