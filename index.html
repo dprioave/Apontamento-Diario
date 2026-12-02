@@ -339,6 +339,18 @@
   table.grade.read-only td.dia-cell:hover{ outline:none; }
   table.grade td.dia-cell .code-tag{ font-family:"IBM Plex Mono",monospace; font-weight:700; font-size:10.5px; }
   table.grade td.weekend{ background:rgba(255,255,255,.02); }
+  .sync-wrap{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .sync-lista{ flex:1 1 260px; min-width:0; }
+  .sync-anel{ flex:0 0 auto; width:112px; text-align:center; }
+  .sync-anel svg{ display:block; width:96px; height:96px; margin:0 auto; }
+  .sync-anel .trilho{ fill:none; stroke:rgba(255,255,255,.09); stroke-width:9; }
+  .sync-anel .arco{ fill:none; stroke-width:9; stroke-linecap:round; transform:rotate(-90deg); transform-origin:50% 50%; transition:stroke-dasharray .6s ease; }
+  .sync-anel .giro{ animation:sync-giro 1.3s linear infinite; }
+  .sync-anel .num{ font-size:19px; font-weight:700; fill:var(--text); text-anchor:middle; dominant-baseline:central; }
+  .sync-anel .num.peq{ font-size:13px; }
+  .sync-anel .leg{ font-size:11px; color:var(--text-faint); margin-top:4px; line-height:1.3; }
+  @keyframes sync-giro{ to{ transform:rotate(270deg); } }
+  @media (prefers-reduced-motion:reduce){ .sync-anel .giro{ animation:none; } }
   .sync-linha{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:13px; margin:2px 0; }
   .sync-pill{ display:inline-block; padding:1px 8px; border-radius:9px; font-size:11px; font-weight:600; }
   .sync-ok{ background:rgba(95,191,143,.18); color:#5fbf8f; }
@@ -1123,10 +1135,10 @@
 
 <!-- ---- MODAL: ocorrências do funcionário ---- -->
 <div class="modal-backdrop" id="modalNovidades">
-  <div class="modal-box" style="max-width:520px;">
+  <div class="modal-box" style="max-width:520px;max-height:90vh;display:flex;flex-direction:column;">
     <h3>O que há de novo</h3>
     <p class="modal-sub">Novidades para você conhecer:</p>
-    <div id="novidadesLista"></div>
+    <div id="novidadesLista" style="overflow:auto;flex:1 1 auto;min-height:0;"></div>
     <div class="modal-actions"><button class="btn" id="novidadesOk" type="button">Entendi</button></div>
   </div>
 </div>
@@ -1491,7 +1503,7 @@
     return true;
   }
   // Nível de acesso ao painel = abas liberadas (campo abas do usuário). Sem o campo: acesso "abonos" = só abonos; senão todas.
-  // Aba Refeições DESLIGADA por enquanto (pedido do usuário em 26/11/2026): o código continua aqui, sem aparecer no menu, no cadastro de usuários,
+  // Aba Refeições (desligada em 26/11/2026, religada e desligada de novo em 02/12/2026 a pedido do usuário): o código continua aqui, sem aparecer no menu, no cadastro de usuários,
   // nos avisos de novidade nem ler/gravar dados. Para religar: REFEICOES_ATIVO = true.
   var REFEICOES_ATIVO = false;
   var ABAS_TODAS = [["diario","Diário"], ["grade","Grade do Mês"], ["mensal","Resumo Mensal"], ["cadastro","Cadastro"], ["abonos","Solicitações de abonos"]];
@@ -3972,7 +3984,23 @@
         // só dá para cancelar o pedido que o robô ainda NÃO começou (pendente); com a rodada em andamento ela termina sozinha
         ((podeCancelar = !isReadOnly() && ped.status === "pendente") ? ' <button class="btn-ghost btn-sm" id="btnSyncCancelar" type="button" title="Cancela o pedido antes de o robô começar a atender">✕ Cancelar</button>' : "") + "</div>";
     }
-    $("syncStatus").innerHTML = html;
+    // Gráfico de carregamento: dias do fechamento atual (até hoje) já importados; gira quando há pedido na fila ou em andamento.
+    var fimJan = hoje < b.fim ? hoje : b.fim, nTot = 0, cd = b.ini;
+    while(cd <= fimJan){ nTot++; cd = addDaysIso(cd, 1); }
+    var nOk = Math.max(0, nTot - faltando.length), pct = nTot ? nOk / nTot : 0, C = 2 * Math.PI * 42, estado, cor, centro, legenda, tip;
+    var emFila = ped && ped.status === "pendente" && ativoPed, rodando = ped && ped.status === "andamento" && ativoPed;
+    if(emFila || rodando){ estado = "giro"; cor = "var(--accent)"; centro = rodando ? "···" : "fila"; legenda = rodando ? "sincronizando…" : "pedido na fila"; tip = rodando ? "O robô está sincronizando agora." : "Pedido enviado: o robô atende em até uns 5 minutos."; }
+    else {
+      estado = (u && u.resultado === "erro") ? "erro" : (pct >= 1 ? "ok" : (pct >= 0.8 ? "alerta" : "ruim"));
+      cor = estado === "ok" ? "var(--good)" : (estado === "alerta" ? "var(--warn)" : "var(--bad)");
+      centro = nOk + "/" + nTot; legenda = estado === "erro" ? "última rodada com erro" : "dias importados";
+      tip = nOk + " de " + nTot + " dias do fechamento atual (" + fmtDateBR(b.ini) + " a " + fmtDateBR(fimJan) + ") já estão importados.";
+    }
+    var arco = estado === "giro" ? '<circle class="arco giro" cx="50" cy="50" r="42" stroke="' + cor + '" stroke-dasharray="' + (C * 0.28).toFixed(1) + " " + C.toFixed(1) + '"/>'
+      : '<circle class="arco" cx="50" cy="50" r="42" stroke="' + cor + '" stroke-dasharray="' + (C * pct).toFixed(1) + " " + C.toFixed(1) + '"/>';
+    var anel = '<div class="sync-anel" title="' + escapeHtml(tip) + '"><svg viewBox="0 0 100 100" role="img" aria-label="' + escapeHtml(tip) + '"><circle class="trilho" cx="50" cy="50" r="42"/>' + arco +
+      '<text class="num' + (centro.length > 4 ? " peq" : "") + '" x="50" y="50">' + escapeHtml(centro) + '</text></svg><div class="leg">' + escapeHtml(legenda) + "</div></div>";
+    $("syncStatus").innerHTML = '<div class="sync-wrap"><div class="sync-lista">' + html + "</div>" + anel + "</div>";
     if(podeCancelar) $("btnSyncCancelar").addEventListener("click", cancelarSync);
     var ro = isReadOnly(), ativo = syncPedidoAtivo(ped);
     $("syncAcoes").style.display = ro ? "none" : "block";
