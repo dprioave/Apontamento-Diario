@@ -377,6 +377,7 @@
   .cal-dia.vazio{ background:transparent; }
   .cal-dia.dom{ background:transparent; color:var(--text-faint); opacity:.55; }
   .cal-dia.fer{ background:rgba(224,95,95,.20); color:#f08a8a; font-weight:700; cursor:help; }
+  .cal-dia.fcol{ background:transparent; color:var(--text-faint); opacity:.5; text-decoration:line-through; cursor:help; }
   .cal-dia.noper{ box-shadow:0 0 0 1.5px rgba(111,179,255,.55) inset; }
   .cal-dia.hoje{ outline:1.5px solid var(--accent); outline-offset:1px; }
   .cal-feriados{ margin-top:8px; border-top:1px solid var(--border); padding-top:6px; font-size:10.5px; color:var(--text-dim); }
@@ -1778,11 +1779,11 @@
     }
     return false;
   }
-  function feriadoDoDia(iso){ return feriasColetivasDoDia(iso) ? "férias coletivas" : (feriadosDoAno(+iso.slice(0,4), cidadeDaObra())[iso] || null); }
+  function feriadoDoDia(iso){ return feriadosDoAno(+iso.slice(0,4), cidadeDaObra())[iso] || null; }
 
   // Horas de um dia: seg–qui 9h, sex 8h; fim de semana e feriado (da cidade da obra) = 0h.
   function horasDoDia(iso){
-    if(feriadoDoDia(iso)) return 0;
+    if(feriadoDoDia(iso) || feriasColetivasDoDia(iso)) return 0;
     return HORAS_POR_DIA_SEMANA[new Date(iso+"T00:00:00").getDay()];
   }
   // Dias e horas de ausência (qualquer código) de um funcionário dentro de uma lista de datas.
@@ -4384,7 +4385,7 @@
     if(cd) return "outro:" + cd;
     var h = d && d.horas && d.horas[fid];
     if(d && d.horas) return (h && h.t > 0) ? "trab" : "neutro";          // dia com horas importadas: precisa ter batida; em branco = não trabalhou
-    return ehNaoUtil(iso) ? "neutro" : "trab";                            // dia sem horas importadas: sem código em dia útil = presente
+    return (ehNaoUtil(iso) || feriasColetivasDoDia(iso)) ? "neutro" : "trab";                            // dia sem horas importadas: sem código em dia útil = presente
   }
   function sequenciasFaltaAtestado(){
     var hoje = todayIso(), k = [state.dias, state.funcionarios, hoje];
@@ -5572,7 +5573,7 @@
     }
     var xb = function(k, t){ return modo === "sab" ? '<button class="xl-btn" data-xl-ctx="sab" data-xl="'+k+'" type="button" title="Filtrar / ordenar'+(t?" — "+t:"")+'">▾</button>' : ""; };
     var clsDia = function(iso){ return (isWeekend(iso)?"weekend":"") + (feriadoDoDia(iso)?" feriado":""); };
-    var tituloDia = function(iso){ var f = feriadoDoDia(iso); return f ? ' title="' + (f === "férias coletivas" ? "Férias coletivas" : "Feriado " + f) + '"' : ""; };
+    var tituloDia = function(iso){ var f = feriadoDoDia(iso); return f ? ' title="Feriado ' + f + '"' : ""; };
     var dm = function(iso){ return iso.slice(8)+"/"+iso.slice(5,7); };
     $("cargaKpisGrade").style.display = "none";
     var dica = modo === "sab"
@@ -5637,7 +5638,6 @@
     if(tipo === "nacional" && NOMES_FERIADOS_NAC[iso.slice(5)]) return NOMES_FERIADOS_NAC[iso.slice(5)] + " (nacional)";
     if(/^estadual/.test(tipo) && iso.slice(5) === "03-06") return "Data Magna de Pernambuco (estadual)";
     if(/convenção/.test(tipo)) return "3ª segunda-feira de outubro (convenção coletiva)";
-    if(tipo === "férias coletivas") return "Férias coletivas (dia fora da contagem)";
     return "Feriado " + tipo;
   }
   var MESES_NOMES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
@@ -5655,20 +5655,21 @@
       '<div class="cal-mini">';
     ["D","S","T","Q","Q","S","S"].forEach(function(l){ html += '<div class="cal-dow">'+l+'</div>'; });
     for(var k = 0; k < primeiro; k++) html += '<div class="cal-dia vazio"></div>';
-    var lista = [];
+    var lista = [], nFerias = 0;
     for(var d = 1; d <= nd; d++){
       var iso = ym + "-" + String(d).padStart(2,"0"), dow = new Date(y, m-1, d).getDay();
-      var fer = feriadoDoDia(iso), cls = "cal-dia";
-      if(fer){ cls += " fer"; lista.push({iso:iso, nome:nomeFeriado(iso)}); }
+      var fer = feriadoDoDia(iso), cls = "cal-dia", fc = feriasColetivasDoDia(iso);
+      if(fc){ cls += " fcol"; nFerias++; }
+      else if(fer){ cls += " fer"; lista.push({iso:iso, nome:nomeFeriado(iso)}); }
       else if(dow === 0) cls += " dom";
       if(dentro[iso]) cls += " noper";
       if(iso === hoje) cls += " hoje";
-      html += '<div class="'+cls+'"'+(fer ? ' title="'+escapeHtml(nomeFeriado(iso))+'"' : (dow === 0 ? ' title="Domingo"' : ''))+'>'+d+'</div>';
+      html += '<div class="'+cls+'"'+(fc ? ' title="Férias coletivas: fora da contagem de dias"' : (fer ? ' title="'+escapeHtml(nomeFeriado(iso))+'"' : (dow === 0 ? ' title="Domingo"' : '')))+'>'+d+'</div>';
     }
     html += '</div>';
     html += '<div class="cal-feriados">' + (lista.length
       ? lista.map(function(f){ return '<div><b>'+f.iso.slice(8)+'/'+f.iso.slice(5,7)+'</b><span>'+escapeHtml(f.nome)+'</span></div>'; }).join("")
-      : 'Nenhum feriado neste mês.') + '</div>';
+      : 'Nenhum feriado neste mês.') + (nFerias ? '<div style="margin-top:4px;"><b style="color:var(--text-dim);">' + nFerias + ' dia(s)</b><span> de férias coletivas (riscados): fora da contagem de dias.</span></div>' : '') + '</div>';
     box.innerHTML = html;
   }
 
@@ -5695,6 +5696,11 @@
       diasUteis = [];
       for(var kd = 1; kd <= ndMes; kd++) diasUteis.push(ymF + "-" + String(kd).padStart(2,"0"));
       rotUteis = " · 01 a " + ndMes + "/" + ymF.slice(5,7);
+      var semFerias = diasUteis.filter(function(iso){ return !feriasColetivasDoDia(iso); });
+      if(semFerias.length !== diasUteis.length){
+        rotUteis += ", sem " + (diasUteis.length - semFerias.length) + " dia(s) de férias coletivas";
+        diasUteis = semFerias;
+      }
     }
     var nNao = diasUteis.filter(ehNaoUtil).length, nUteis = diasUteis.length - nNao;
     var totExt = gh.linhas.reduce(function(a, l){ return a + l.totMin; }, 0);
@@ -5708,7 +5714,7 @@
     var clsDia = function(iso){ return (ehNaoUtil(iso)?"naoutil":"") + (feriadoDoDia(iso)?" feriado":""); };
     var tituloDia = function(iso){
       var f = feriadoDoDia(iso);
-      if(f) return ' title="' + (f === "férias coletivas" ? "Férias coletivas" : "Feriado " + f) + ' — dia não útil"';
+      if(f) return ' title="Feriado '+f+' — dia não útil"';
       return new Date(iso+"T00:00:00").getDay() === 0 ? ' title="Domingo — dia não útil"' : "";
     };
 
@@ -5818,7 +5824,7 @@
   // Funções que não entram na contagem de almoço (bata ponto ou não): recepcionistas e jovens aprendizes.
   var REF_EXCLUI_RE = /recepcion|aprendiz/;
   // Quem não bate ponto não tem código de ausência no Diário: conta só em dia útil (segunda a sexta, sem feriado); sábado, domingo e feriado ficam de fora.
-  function refDiaUtil(iso){ var d = new Date(iso + "T12:00:00").getDay(); return d >= 1 && d <= 5 && !feriadoDoDia(iso); }
+  function refDiaUtil(iso){ var d = new Date(iso + "T12:00:00").getDay(); return d >= 1 && d <= 5 && !feriadoDoDia(iso) && !feriasColetivasDoDia(iso); }
   var refDiaAberto = "", refConfirmaDel = "";
   function refChaveFuncao(f){ return normName(f || "") || "sem funcao"; }
   function refClassePadrao(chave){ return REF_ADM_RE.test(chave) ? "adm" : "op"; }
