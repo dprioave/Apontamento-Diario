@@ -4366,15 +4366,20 @@
   }
   async function abrirPontoFunc(fid){
     var p = state.gradePeriodo; if(!p || !state.funcionarios[fid]) return;
-    var hoje = todayIso(), isos = p.dias.filter(function(i){ return i <= hoje; });
+    var hoje = todayIso(), fn = state.funcionarios[fid] || {}, isos = p.dias.filter(function(i){ return i <= hoje; });
+    var emFerias = function(i){ return !!(fn.feriasIni && fn.feriasFim && i >= fn.feriasIni && i <= fn.feriasFim); };
+    var isosTab = p.dias.filter(function(i){ return i <= hoje || emFerias(i); });      // a tabela também lista os dias de férias que ainda não chegaram
     pontoCabecalho(fid, "Registros de ponto de " + fmtDateBR(p.dias[0]) + " a " + fmtDateBR(p.dias[p.dias.length - 1]));
     $("pontoUteis").innerHTML = pontoUteisHtml(fid, p);
     $("pontoCorpo").innerHTML = '<div class="abn-oc-vazio">Carregando os horários…</div>';
     $("modalPonto").classList.add("show");
     var bat = await pontoCarregarDias(isos), semHorario = 0, tot = {t:0, a:0, e:0, f:0};
-    var linhas = isos.map(function(iso){
+    var linhas = isosTab.map(function(iso){
       var d = state.dias[iso], a = getAusenciaDoDia(iso, fid), h = horasDoFuncNoDia(iso, fid) || {t:0, e:0, a:0}, b = bat[iso] && bat[iso][fid];
       var cls = ehNaoUtil(iso) ? "nao-util" : "";
+      if(emFerias(iso) && !(b && (b[0] || b[1] || b[2] || b[3])) && !(a && a.codigo && a.codigo !== "FE")){
+        return '<tr class="nao-util" title="Período de férias (fora da contagem de dias úteis)"><td>' + fmtDateBR(iso).slice(0, 5) + " " + escapeHtml(abnSemana(iso)) + "</td><td>" + codePill("FE") + '</td><td colspan="7" style="color:var(--text-faint);">Férias' + (iso > hoje ? " (programadas)" : "") + "</td></tr>";
+      }
       if(!d) return '<tr class="sem-dado"><td>' + fmtDateBR(iso).slice(0, 5) + " " + escapeHtml(abnSemana(iso)) + '</td><td colspan="9">dia sem importação</td></tr>';
       if(!b && !(a && a.codigo) && h.t) semHorario++;
       tot.t += h.t || 0; tot.e += h.e || 0; if(a && a.codigo === "F") tot.f++; if(!(a && a.codigo) && h.a) tot.a += h.a;
