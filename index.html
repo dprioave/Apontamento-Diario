@@ -1452,7 +1452,7 @@
 <div class="modal-backdrop" id="modalBaseGeral">
   <div class="modal-box wide" style="max-width:1040px;max-height:92vh;overflow:auto;">
     <h3>Atualizar cadastros (base geral)</h3>
-    <p class="modal-sub">Envie a base de funcionários do grupo (Empresa / Nome da Empresa / Funcionário / Nome do Funcionário / Função / Admissão / Demissão). Ao escolher o arquivo, os cadastros são <b>atualizados na hora</b>, com as opções marcadas abaixo, e as pendências do ponto que a base resolve (não encontrados, "marcar inativo", admissão) são limpas sem esperar uma sincronização.</p>
+    <p class="modal-sub">Envie a base de funcionários do grupo (Empresa / Nome da Empresa / Funcionário / Nome do Funcionário / Função / Admissão / Demissão / Início Férias / Fim Férias). Ao escolher o arquivo, os cadastros são <b>atualizados na hora</b>, com as opções marcadas abaixo, e as pendências do ponto que a base resolve (não encontrados, "marcar inativo", admissão) são limpas sem esperar uma sincronização.</p>
     <div id="baseOpcoes"></div>
     <div class="dropzone" id="dzBase">
       <input type="file" id="fileBase" accept=".xls,.xlsx">
@@ -4336,7 +4336,7 @@
       if(adm && iso < adm){ antes++; return; }
       if(dem && iso > dem){ depois++; return; }
       var au = getAusenciaDoDia(iso, fid);
-      if(au && au.codigo === "FE"){ feriasInd++; return; }      // férias do próprio funcionário (lançadas no ponto)
+      if((au && au.codigo === "FE") || (f.feriasIni && f.feriasFim && iso >= f.feriasIni && iso <= f.feriasFim)){ feriasInd++; return; }      // férias do próprio funcionário (lançadas no ponto ou período da base)
       if(ehNaoUtil(iso)) nao++; else uteis++;
     });
     var cur = p.ini; while(cur <= p.fim){ if(feriasColetivasDoDia(cur)) ferias++; cur = addDaysIso(cur, 1); }
@@ -6756,6 +6756,7 @@
     var anteriores = (f.vinculosAnteriores||[]).map(function(v){ return (v.funcao||"sem função") + (v.admissao ? " desde " + fmtDateBR(v.admissao) : ""); });
     var fimTempo = f.inativo ? f.demissao : todayIso(), tmp = (f.admissao && fimTempo) ? tempoEntre(f.admissao, fimTempo) : null;
     $("ocorrSub").innerHTML = '<div class="funcao">' + escapeHtml(fmtFuncao(f.funcao) || "Sem função") + "</div>" +
+      ((f.feriasIni && f.feriasFim) ? "<div>Férias: " + fmtDateBR(f.feriasIni) + " a " + fmtDateBR(f.feriasFim) + "</div>" : "") +
       (tmp ? '<div>Tempo de empresa: <span class="tempo">' + fmtTempo(tmp) + "</span>" + (f.inativo ? " (até a demissão)" : "") + "</div>" : (f.inativo && !f.demissao ? "<div>Tempo de empresa: sem data de demissão</div>" : "")) +
       "<div>" + (f.admissao ? "Admissão " + fmtDateBR(f.admissao) + " · " : "") + (f.inativo ? "Inativo" : "Ativo") + (f.demissao ? " · Demissão " + fmtDateBR(f.demissao) : "") +
       (anteriores.length ? " · Vínculo anterior: " + escapeHtml(anteriores.join("; ")) : "") + "</div>";
@@ -6880,7 +6881,9 @@
       (rows[i]||[]).forEach(function(v, j){
         if(typeof v !== "string") return;
         var u = stripAccents(v).toLowerCase().trim();
-        if(u.indexOf("nome da empresa")>=0) c.empresa = j;
+        if(u.indexOf("ferias")>=0 && u.indexOf("inicio")>=0) c.feriasIni = j;
+        else if(u.indexOf("ferias")>=0 && /\bfim\b/.test(u)) c.feriasFim = j;
+        else if(u.indexOf("nome da empresa")>=0) c.empresa = j;
         else if(u.indexOf("nome do funcion")>=0) c.nome = j;
         else if(/^funcion/.test(u) && c.matricula==null) c.matricula = j;
         else if(u.indexOf("funcao")>=0) c.funcao = j;
@@ -6890,6 +6893,7 @@
       if(c.empresa!=null && c.nome!=null){ h = i; col = c; }
     }
     if(h<0) throw new Error('não encontrei as colunas "Nome da Empresa" e "Nome do Funcionário" — este arquivo é a base geral de funcionários?');
+    if(col.feriasIni==null || col.feriasFim==null) col.feriasIni = col.feriasFim = null;      // só vale com as duas colunas
     var dt = function(v){
       if(typeof v === "number" && v>20000 && v<80000) return excelSerialToIso(v);
       if(typeof v === "string"){ var m = v.match(/(\d{2})\/(\d{2})\/(\d{4})/); if(m) return m[3]+"-"+m[2]+"-"+m[1]; }
@@ -6904,7 +6908,9 @@
       var mat = txt(dr, col.matricula);
       if(/^\d+$/.test(mat) && mat.length < 6) mat = ("000000"+mat).slice(-6);
       out.push({empresaNome:emp, nome:nome, matricula:mat, funcao:txt(dr, col.funcao),
-                admissao: col.admissao!=null ? dt(dr[col.admissao]) : null, demissao: col.demissao!=null ? dt(dr[col.demissao]) : null});
+                admissao: col.admissao!=null ? dt(dr[col.admissao]) : null, demissao: col.demissao!=null ? dt(dr[col.demissao]) : null,
+                feriasLidas: col.feriasIni!=null && col.feriasFim!=null,
+                feriasIni: col.feriasIni!=null ? dt(dr[col.feriasIni]) : null, feriasFim: col.feriasFim!=null ? dt(dr[col.feriasFim]) : null});
     }
     return out;
   }
@@ -6913,7 +6919,7 @@
   function diffBase(funcs, rows){
     return comFuncionarios(funcs, function(){
       marcarHomonimosLista(rows);
-      var novos = [], dados = [], demissoes = [], reativar = [], nomesDiferentes = 0, ok = 0, tomados = {};
+      var novos = [], dados = [], demissoes = [], reativar = [], ferias = [], nomesDiferentes = 0, ok = 0, tomados = {};
       rows.forEach(function(r){
         var fid = matchFuncionario(r.nome, r.matricula, r.homonimo);
         if(fid && r.homonimo && tomados[fid]) fid = null;
@@ -6928,6 +6934,10 @@
         if(!fid){ novos.push(r); return; }
         tomados[fid] = true;
         var d = funcs[fid], upd = {}, motivos = [];
+        if(r.feriasLidas){        // período de férias da base (um por pessoa): substitui o que está no cadastro; vazio na base = limpa
+          var fi = (r.feriasIni && r.feriasFim && r.feriasIni <= r.feriasFim) ? r.feriasIni : null, ff = fi ? r.feriasFim : null;
+          if((d.feriasIni || null) !== fi || (d.feriasFim || null) !== ff) ferias.push({fid:fid, nome:d.nome, ini:fi, fim:ff});
+        }
         if(normName(d.nome) !== normName(r.nome)) nomesDiferentes++;
         if(!chaveMatricula(d.matricula) && r.matricula){ upd.matricula = r.matricula; motivos.push("matrícula"); }
         if(r.funcao && normName(d.funcao) !== normName(r.funcao)){ upd.funcao = r.funcao; motivos.push("função"); }
@@ -6941,7 +6951,7 @@
       });
       var foraBase = Object.keys(funcs).filter(function(id){ return !tomados[id] && !funcs[id].inativo; })
         .map(function(id){ return {fid:id, nome:funcs[id].nome}; });
-      return {novos:novos, dados:dados, demissoes:demissoes, reativar:reativar, foraBase:foraBase, ok:ok, nomesDiferentes:nomesDiferentes};
+      return {novos:novos, dados:dados, demissoes:demissoes, reativar:reativar, ferias:ferias, foraBase:foraBase, ok:ok, nomesDiferentes:nomesDiferentes};
     });
   }
 
@@ -6969,10 +6979,11 @@
     return plano;
   }
 
-  var baseGeral = {plano:null, aplicado:false, opts:{novosDemitidos:true, atualizar:true, demissoes:true, reativar:false, foraBase:false}};
+  var baseGeral = {plano:null, aplicado:false, opts:{novosDemitidos:true, atualizar:true, ferias:true, demissoes:true, reativar:false, foraBase:false}};
   var BASE_OPCOES = [
     ["novosDemitidos", "Cadastrar também os demitidos que ainda não estão no cadastro (como inativos, com a data de demissão)"],
     ["atualizar", "Atualizar função e admissão de quem já existe e preencher a matrícula que estiver vazia"],
+    ["ferias", "Atualizar o período de férias de cada funcionário (colunas Início/Fim Férias; usado nos dias úteis e não úteis do cartão de ponto)"],
     ["demissoes", "Registrar demissões (inativar quem tem data de demissão na base)"],
     ["reativar", "Reativar quem está inativo no sistema mas ativo na base"],
     ["foraBase", "Inativar os ativos do sistema que NÃO aparecem na base (use só se a base for completa)"]
@@ -6994,6 +7005,7 @@
       dados: o.atualizar ? d.dados.length : 0,
       demissoes: o.demissoes ? d.demissoes.length : 0,
       reativar: o.reativar ? d.reativar.length : 0,
+      ferias: o.ferias ? d.ferias.length : 0,
       foraBase: o.foraBase ? d.foraBase.length : 0
     };
   }
@@ -7008,29 +7020,30 @@
   function renderPlanoBase(){
     var plano = baseGeral.plano, box = $("basePlano"), o = baseGeral.opts;
     if(!plano){ box.innerHTML = ""; return; }
-    var tot = {novos:0, dados:0, demissoes:0, reativar:0, foraBase:0, obras:0, criar:0};
+    var tot = {novos:0, dados:0, ferias:0, demissoes:0, reativar:0, foraBase:0, obras:0, criar:0};
     var linhas = plano.map(function(it, i){
       if(it.semObra){
-        return '<tr class="off"><td></td><td>'+escapeHtml(it.nome)+'</td><td class="num">'+it.rows.length+'</td><td colspan="6"><span class="lote-tag lote-err">empresa fora da lista do sistema — ignorada</span></td></tr>';
+        return '<tr class="off"><td></td><td>'+escapeHtml(it.nome)+'</td><td class="num">'+it.rows.length+'</td><td colspan="7"><span class="lote-tag lote-err">empresa fora da lista do sistema — ignorada</span></td></tr>';
       }
       var c = contagensBase(it);
-      if(it.incluir){ tot.novos += c.novos; tot.dados += c.dados; tot.demissoes += c.demissoes; tot.reativar += c.reativar; tot.foraBase += c.foraBase; tot.obras++; if(it.criarObra) tot.criar++; }
+      if(it.incluir){ tot.novos += c.novos; tot.dados += c.dados; tot.ferias += c.ferias; tot.demissoes += c.demissoes; tot.reativar += c.reativar; tot.foraBase += c.foraBase; tot.obras++; if(it.criarObra) tot.criar++; }
       var d = it.diff;
       var det = listaBase("Novos", d.novos.filter(function(r){ return !r.demissao || o.novosDemitidos; }), function(r){ return [r.nome, (r.funcao||"—")+(r.admissao?" · "+fmtDateBR(r.admissao):"")+(r.demissao?" · demitido "+fmtDateBR(r.demissao):"")]; })+
         listaBase("Dados a atualizar", d.dados, function(x){ return [x.nome, x.motivos.join(", ")]; })+
+        listaBase("Férias", o.ferias ? d.ferias : [], function(x){ return [x.nome, x.ini ? fmtDateBR(x.ini) + " a " + fmtDateBR(x.fim) : "sem férias (limpar)"]; })+
         listaBase("Demissões", d.demissoes, function(x){ return [x.nome, fmtDateBR(x.demissao)+(x.jaInativo?" (já inativo, só a data)":"")]; })+
         listaBase("Inativos no sistema, ativos na base", d.reativar, function(x){ return [x.nome, "reativar?"]; })+
         listaBase("Ativos no sistema, fora da base", d.foraBase, function(x){ return [x.nome, "possível desligamento"]; });
       return '<tr class="'+(it.incluir?'':'off')+'"><td><input type="checkbox" data-baseemp="'+i+'"'+(it.incluir?' checked':'')+(baseGeral.aplicado ? ' disabled' : '')+'></td>'+
         '<td>'+escapeHtml(it.nome)+(det ? '<details><summary>ver detalhes</summary><div style="min-width:420px;">'+det+'</div></details>' : '')+
           (d.nomesDiferentes ? '<div class="lote-aviso">'+d.nomesDiferentes+' pessoa(s) achada(s) pela matrícula com o nome escrito diferente</div>' : '')+'</td>'+
-        '<td class="num">'+it.rows.length+'</td><td class="num">'+c.novos+'</td><td class="num">'+c.dados+'</td><td class="num">'+c.demissoes+'</td><td class="num">'+c.reativar+'</td><td class="num">'+c.foraBase+'</td>'+
+        '<td class="num">'+it.rows.length+'</td><td class="num">'+c.novos+'</td><td class="num">'+c.dados+'</td><td class="num">'+c.ferias+'</td><td class="num">'+c.demissoes+'</td><td class="num">'+c.reativar+'</td><td class="num">'+c.foraBase+'</td>'+
         '<td>'+(it.criarObra ? '<span class="lote-tag lote-chg">obra será criada</span>' : '<span class="lote-tag lote-ok">obra existente</span>')+'</td></tr>';
     }).join("");
-    var escritas = tot.novos + tot.dados + tot.demissoes + tot.reativar + tot.foraBase;
+    var escritas = tot.novos + tot.dados + tot.ferias + tot.demissoes + tot.reativar + tot.foraBase;
     box.innerHTML =
-      '<div class="lote-wrap" style="margin-top:14px;"><table><thead><tr><th></th><th>Empresa / obra</th><th>Na base</th><th>Novos</th><th>Atualizar</th><th>Demissões</th><th>Reativar</th><th>Fora da base</th><th>Situação</th></tr></thead><tbody>'+linhas+'</tbody></table></div>'+
-      '<p class="lote-resumo">Total: <b>'+tot.novos+'</b> novo(s), <b>'+tot.dados+'</b> atualização(ões), <b>'+tot.demissoes+'</b> demissão(ões), <b>'+tot.reativar+'</b> reativação(ões), <b>'+tot.foraBase+'</b> inativação(ões) por estar fora da base — em '+tot.obras+' obra(s)'+(tot.criar?' ('+tot.criar+' será(ão) criada(s))':'')+'.</p>'+
+      '<div class="lote-wrap" style="margin-top:14px;"><table><thead><tr><th></th><th>Empresa / obra</th><th>Na base</th><th>Novos</th><th>Atualizar</th><th>Férias</th><th>Demissões</th><th>Reativar</th><th>Fora da base</th><th>Situação</th></tr></thead><tbody>'+linhas+'</tbody></table></div>'+
+      '<p class="lote-resumo">Total: <b>'+tot.novos+'</b> novo(s), <b>'+tot.dados+'</b> atualização(ões), <b>'+tot.ferias+'</b> férias, <b>'+tot.demissoes+'</b> demissão(ões), <b>'+tot.reativar+'</b> reativação(ões), <b>'+tot.foraBase+'</b> inativação(ões) por estar fora da base — em '+tot.obras+' obra(s)'+(tot.criar?' ('+tot.criar+' será(ão) criada(s))':'')+'.</p>'+
       (baseGeral.aplicado ? '<p class="panel-hint" style="margin:6px 0 0;">✓ Aplicado: é o que foi gravado nesta base (as colunas mostram o que mudou em cada empresa).</p>' : (escritas ? '' : '<p class="panel-hint" style="margin:6px 0 0;">Nada a atualizar com as opções marcadas.</p>'));
     Array.prototype.forEach.call(box.querySelectorAll("input[data-baseopt]"), function(el){
       el.addEventListener("change", function(){ o[el.getAttribute("data-baseopt")] = el.checked; renderPlanoBase(); });
@@ -7073,7 +7086,7 @@
     var alvo = plano.filter(function(it){ return it.incluir && !it.semObra; });
     var btn = $("btnAplicarBase"); if(btn) btn.disabled = true;
     var agora = new Date().toISOString();
-    var tot = {novos:0, atualizados:0, demissoes:0, reativados:0, inativados:0, obras:0, pendNao:0, pendDesl:0}, falhas = [];
+    var tot = {novos:0, atualizados:0, ferias:0, demissoes:0, reativados:0, inativados:0, obras:0, pendNao:0, pendDesl:0}, falhas = [];
     for(var i=0;i<alvo.length;i++){
       var it = alvo[i];
       statusEl.className = "status-msg show info";
@@ -7094,15 +7107,20 @@
           var id = comFuncionarios(it.funcs, function(){ return idFuncionarioNovo(r.nome, r.matricula, usados); });
           usados[id] = true;
           mapa[id] = {nome:r.nome, funcao:r.funcao || "", admissao:r.admissao || null, matricula:r.matricula || "", inativo:!!r.demissao, demissao:r.demissao || null};
-          writes.push(col.doc(id).set({nome:r.nome, funcao:r.funcao||"", admissao:r.admissao||null, matricula:r.matricula||"",
-            inativo:!!r.demissao, demissao:r.demissao||null, criadoEm:agora, criadoPor:state.email, origem:"base-geral"}));
+          var novoDoc = {nome:r.nome, funcao:r.funcao||"", admissao:r.admissao||null, matricula:r.matricula||"",
+            inativo:!!r.demissao, demissao:r.demissao||null, criadoEm:agora, criadoPor:state.email, origem:"base-geral"};
+          if(o.ferias && r.feriasLidas && r.feriasIni && r.feriasFim && r.feriasIni <= r.feriasFim){ novoDoc.feriasIni = r.feriasIni; novoDoc.feriasFim = r.feriasFim; }
+          writes.push(col.doc(id).set(novoDoc));
           tot.novos++;
         });
         if(o.atualizar) d.dados.forEach(function(c){ writes.push(col.doc(c.fid).update(Object.assign({}, c.upd, porMim))); Object.assign(mapa[c.fid] || {}, c.upd); tot.atualizados++; });
         if(o.demissoes) d.demissoes.forEach(function(c){ writes.push(col.doc(c.fid).update(Object.assign({inativo:true, demissao:c.demissao}, porMim))); Object.assign(mapa[c.fid] || {}, {inativo:true, demissao:c.demissao}); tot.demissoes++; });
         if(o.reativar) d.reativar.forEach(function(c){ writes.push(col.doc(c.fid).update(Object.assign({inativo:false, demissao:null}, porMim))); Object.assign(mapa[c.fid] || {}, {inativo:false, demissao:null}); tot.reativados++; });
         if(o.foraBase) d.foraBase.forEach(function(c){ writes.push(col.doc(c.fid).update(Object.assign({inativo:true, inativadoEm:agora}, porMim))); Object.assign(mapa[c.fid] || {}, {inativo:true}); tot.inativados++; });
+        var wf = [];
+        if(o.ferias) d.ferias.forEach(function(c){ wf.push(col.doc(c.fid).update(Object.assign({feriasIni:c.ini, feriasFim:c.fim}, porMim))); Object.assign(mapa[c.fid] || {}, {feriasIni:c.ini, feriasFim:c.fim}); tot.ferias++; });
         for(var k=0;k<writes.length;k+=150) await Promise.all(writes.slice(k, k+150));
+        for(var k2=0;k2<wf.length;k2+=150) await Promise.all(wf.slice(k2, k2+150));
         if(writes.length){
           statusEl.textContent = "Resolvendo as pendências do ponto: " + it.nome + " (" + (i+1) + " de " + alvo.length + ")...";
           var rp = await reconciliarPendenciasBase(obraId, mapa, 45, agora); tot.pendNao += rp.nao; tot.pendDesl += rp.desl;
@@ -7112,7 +7130,7 @@
       }
     }
     statusEl.className = "status-msg show " + (falhas.length ? "error" : "ok");
-    statusEl.textContent = tot.novos + " novo(s), " + tot.atualizados + " atualizado(s), " + tot.demissoes + " demissão(ões), " + tot.reativados + " reativado(s), " + tot.inativados + " inativado(s)" +
+    statusEl.textContent = tot.novos + " novo(s), " + tot.atualizados + " atualizado(s), " + tot.ferias + " com férias atualizadas, " + tot.demissoes + " demissão(ões), " + tot.reativados + " reativado(s), " + tot.inativados + " inativado(s)" +
       (tot.obras ? ", " + tot.obras + " obra(s) criada(s)" : "") + "." +
       ((tot.pendNao || tot.pendDesl) ? " Pendências do ponto resolvidas: " + tot.pendNao + " não encontrado(s)/admissão e " + tot.pendDesl + " \"ativo que sumiu\"." : "") + (falhas.length ? " Falhou em: " + falhas.join("; ") + "." : "");
     baseGeral.aplicado = true; renderPlanoBase(); $("fileBase").value = "";
@@ -7137,7 +7155,7 @@
       if(!rows.length) throw new Error("não encontrei funcionários no arquivo.");
       baseGeral.aplicado = false;
       baseGeral.plano = await planejarBase(rows);
-      var esc = baseGeral.plano.filter(function(it){ return it.incluir && !it.semObra; }).reduce(function(t, it){ var c = contagensBase(it); return t + c.novos + c.dados + c.demissoes + c.reativar + c.foraBase; }, 0);
+      var esc = baseGeral.plano.filter(function(it){ return it.incluir && !it.semObra; }).reduce(function(t, it){ var c = contagensBase(it); return t + c.novos + c.dados + c.ferias + c.demissoes + c.reativar + c.foraBase; }, 0);
       statusEl.className = "status-msg show ok";
       statusEl.textContent = rows.length + " funcionário(s) na base, " + baseGeral.plano.length + " empresa(s). " + (esc ? "Aplicando " + esc + " alteração(ões)..." : "Nada a atualizar.");
       if(esc) await aplicarBase(); else renderPlanoBase();
