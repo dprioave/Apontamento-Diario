@@ -1662,14 +1662,21 @@
     if(!ini) ini = fim;
     if(!fim) fim = ini;
     if(ini > fim){ var t = ini; ini = fim; fim = t; }
-    var dias = [], cur = ini, truncado = false;
+    var dias = [], cur = ini, truncado = false, ultimoBruto = ini;
     while(cur <= fim){
-      if(dias.length >= MAX_DIAS_PERIODO){ truncado = true; break; }
-      dias.push(cur); cur = addDaysIso(cur, 1);
+      if(!feriasColetivasDoDia(cur)){          // férias coletivas ficam fora da contagem de dias
+        if(dias.length >= MAX_DIAS_PERIODO){ truncado = true; break; }
+        dias.push(cur);
+      }
+      ultimoBruto = cur; cur = addDaysIso(cur, 1);
+    }
+    if(!dias.length){                          // período inteiro em férias coletivas: mostra os dias mesmo assim
+      cur = ini; ultimoBruto = ini;
+      while(cur <= fim && dias.length < MAX_DIAS_PERIODO){ dias.push(cur); ultimoBruto = cur; cur = addDaysIso(cur, 1); }
     }
     var ultimo = dias[dias.length-1];
     var ymFim = ultimo.slice(0,7), bFech = mesBounds(ymFim);
-    var ehMes = ini === bFech.ini && ultimo === bFech.fim;   // fechamento completo (16 a 15)
+    var ehMes = ini === bFech.ini && (truncado ? ultimo : ultimoBruto) === bFech.fim;   // fechamento completo (16 a 15)
     return {
       ini: ini, fim: ultimo, dias: dias, ehMes: ehMes, truncado: truncado,
       multiMes: ini.slice(0,7) !== ultimo.slice(0,7),
@@ -1755,7 +1762,23 @@
     var nome = (state.obras[state.obraId]||{}).nome || "";
     return OBRA_CIDADE[normName(nome).replace(/\.+$/,"")] || null;
   }
-  function feriadoDoDia(iso){ return feriadosDoAno(+iso.slice(0,4), cidadeDaObra())[iso] || null; }
+  // Férias coletivas (informado pelo DP em 2026-12-10): de 28/12/2026 a 10/01/2027 nestas empresas. Esses dias NÃO entram na contagem
+  // de dias (Grade, Resumo, indicadores, carga horária) nem nas ocorrências de abono: o período aparece sem eles (ex.: dezembro = 01 a 27).
+  // Para outro período/empresa, acrescentar uma linha aqui (nome sem acento e sem ponto final, minúsculo).
+  var FERIAS_COLETIVAS = [
+    {de:"2026-12-28", ate:"2027-01-10", empresas:["reserva do paiva spe 03 ltda", "rio ave 200 spe ltda", "rio ave poco da panela spe ltda",
+      "rio ave equipamentos ltda", "rio ave investimentos ltda", "rio ave subholding incorporacao ltda"]}
+  ];
+  function feriasColetivasDoDia(iso){
+    var nome = normName((state.obras[state.obraId] || {}).nome || "").replace(/\.+$/, "");
+    if(!nome) return false;
+    for(var i = 0; i < FERIAS_COLETIVAS.length; i++){
+      var f = FERIAS_COLETIVAS[i];
+      if(iso >= f.de && iso <= f.ate && f.empresas.indexOf(nome) >= 0) return true;
+    }
+    return false;
+  }
+  function feriadoDoDia(iso){ return feriasColetivasDoDia(iso) ? "férias coletivas" : (feriadosDoAno(+iso.slice(0,4), cidadeDaObra())[iso] || null); }
 
   // Horas de um dia: seg–qui 9h, sex 8h; fim de semana e feriado (da cidade da obra) = 0h.
   function horasDoDia(iso){
@@ -1813,6 +1836,7 @@
     return "Horas: cada dia de ausência vale 9h de segunda a quinta e 8h na sexta; sábado, domingo e feriados não contam horas. "+
       "Feriados considerados: nacionais, estadual (PE)"+(cidade ? ", municipais de "+cidade : " (cidade desta empresa não mapeada: sem municipais)")+" e o da convenção coletiva (3ª segunda-feira de outubro). "+
       (feriados.length ? "Feriados neste período: "+feriados.join(", ")+". " : "Nenhum feriado neste período. ")+
+      (FERIAS_COLETIVAS.some(function(f){ return f.empresas.indexOf(normName((state.obras[state.obraId] || {}).nome || "").replace(/\.+$/, "")) >= 0; }) ? "Férias coletivas (28/12/2026 a 10/01/2027) ficam fora da contagem de dias. " : "")+
       "A carga do período soma essas mesmas horas a partir da admissão de cada funcionário; % = horas de ausência ÷ carga. O total soma todos os códigos.";
   }
 
@@ -3575,7 +3599,7 @@
   }
   function abnDiasOcorr(){        // dias que entram na busca: só o período de apuração em aberto (vale para todos; DP/admin ainda podem digitar outra data)
     var hoje = todayIso(), lim = addDaysIso(hoje, -62), pz = abnPrazo().ini; if(pz > lim) lim = pz;
-    return Object.keys(state.dias).filter(function(iso){ return iso <= hoje && iso >= lim; }).sort();
+    return Object.keys(state.dias).filter(function(iso){ return iso <= hoje && iso >= lim && !feriasColetivasDoDia(iso); }).sort();
   }
   function abnOcorrencias(fid){
     var out = [];
@@ -5134,7 +5158,36 @@
   // entregue, funcionário chegou atrasado): compara o que está salvo com o que o arquivo traz ANTES de
   // gravar. Reflete exatamente o que montarPayloadDia() vai fazer: entradas manuais são mantidas (na sincronização automática, só as feitas hoje),
   // o resto é substituído.
+  // Rio Ave Investimentos e Rio Ave Subholding (bancos Pro do Secullum): o ATRASO/FALTAS do relatório soma o que falta para fechar a jornada.
+  //  1) atraso igual à jornada do dia (seg–qui 9h, sex 8h) = falta de dia inteiro -> código F (e sem atraso);
+  //  2) dia com a última marcação em aberto (entrada sem saída): o "atraso" é só o que faltava para completar a jornada -> não é atraso.
+  // Só para dias já passados (hoje ainda pode ter ponto a bater). Idempotente: marca o pend e pode ser chamado várias vezes.
+  function empresaRegraEscritorio(){
+    var n = stripAccents((state.obras[state.obraId] || {}).nome || "").toUpperCase();
+    return /RIO AVE (INVESTIMENTOS|SUBHOLDING)/.test(n);
+  }
+  function batidaEmAberto(b){
+    if(!b || !b.length) return false;
+    for(var i = b.length - 1; i >= 0; i--){ if(b[i]) return i % 2 === 0; }
+    return false;
+  }
+  function aplicarRegraAtrasoEscritorio(pend, iso){
+    if(!pend || pend._regraEsc || !iso || iso >= todayIso() || !empresaRegraEscritorio()) return;
+    pend._regraEsc = true;
+    var jornada = (HORAS_POR_DIA_SEMANA[new Date(iso + "T12:00:00").getDay()] || 0) * 60;
+    (pend.pessoas || []).forEach(function(p){
+      if(p.codigo || !p.horas || !(p.horas.a > 0)) return;
+      if(jornada > 0 && p.horas.a >= jornada){
+        p.codigo = "F"; p.horas.a = 0;
+        (pend.ausencias = pend.ausencias || []).push({matricula:p.matricula || "", nome:p.nome, codigo:"F"});
+      } else if(batidaEmAberto(p.batidas)){
+        p.horas.a = 0;
+      }
+    });
+  }
+
   function diffDia(pend, iso){
+    aplicarRegraAtrasoEscritorio(pend, iso);
     var doc = state.dias[iso];
     if(!doc || !doc.ausencias) return {existe:false, doc:null, mudancas:[], manuais:[]};
     var novo = {};
@@ -5198,6 +5251,7 @@
 
   // Monta o documento do dia a partir do arquivo (usado pela importação de 1 dia e pela em lote).
   function montarPayloadDia(pend, iso, opts){
+    aplicarRegraAtrasoEscritorio(pend, iso);
     var existingDoc = state.dias[iso] || {};
     var ausencias = {};
     // mantém lançamentos manuais já salvos neste dia (na sincronização automática, só os feitos hoje: ver manualVale)
@@ -5518,7 +5572,7 @@
     }
     var xb = function(k, t){ return modo === "sab" ? '<button class="xl-btn" data-xl-ctx="sab" data-xl="'+k+'" type="button" title="Filtrar / ordenar'+(t?" — "+t:"")+'">▾</button>' : ""; };
     var clsDia = function(iso){ return (isWeekend(iso)?"weekend":"") + (feriadoDoDia(iso)?" feriado":""); };
-    var tituloDia = function(iso){ return feriadoDoDia(iso) ? ' title="Feriado '+feriadoDoDia(iso)+'"' : ""; };
+    var tituloDia = function(iso){ var f = feriadoDoDia(iso); return f ? ' title="' + (f === "férias coletivas" ? "Férias coletivas" : "Feriado " + f) + '"' : ""; };
     var dm = function(iso){ return iso.slice(8)+"/"+iso.slice(5,7); };
     $("cargaKpisGrade").style.display = "none";
     var dica = modo === "sab"
@@ -5583,6 +5637,7 @@
     if(tipo === "nacional" && NOMES_FERIADOS_NAC[iso.slice(5)]) return NOMES_FERIADOS_NAC[iso.slice(5)] + " (nacional)";
     if(/^estadual/.test(tipo) && iso.slice(5) === "03-06") return "Data Magna de Pernambuco (estadual)";
     if(/convenção/.test(tipo)) return "3ª segunda-feira de outubro (convenção coletiva)";
+    if(tipo === "férias coletivas") return "Férias coletivas (dia fora da contagem)";
     return "Feriado " + tipo;
   }
   var MESES_NOMES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
@@ -5653,7 +5708,7 @@
     var clsDia = function(iso){ return (ehNaoUtil(iso)?"naoutil":"") + (feriadoDoDia(iso)?" feriado":""); };
     var tituloDia = function(iso){
       var f = feriadoDoDia(iso);
-      if(f) return ' title="Feriado '+f+' — dia não útil"';
+      if(f) return ' title="' + (f === "férias coletivas" ? "Férias coletivas" : "Feriado " + f) + ' — dia não útil"';
       return new Date(iso+"T00:00:00").getDay() === 0 ? ' title="Domingo — dia não útil"' : "";
     };
 
