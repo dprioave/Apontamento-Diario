@@ -255,6 +255,12 @@
   .ocorr-avatar.tem-foto{ cursor:zoom-in; transition:box-shadow .15s, transform .15s; }
   .ocorr-avatar.tem-foto:hover{ box-shadow:0 0 0 2px var(--accent); transform:scale(1.02); }
   .ocorr-topo h3{ font-size:19px; }
+  .ponto-uteis{ margin-left:auto; display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; align-items:stretch; max-width:62%; }
+  .ponto-uteis:empty{ display:none; }
+  .ponto-uteis .pu{ background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:8px 16px; text-align:center; min-width:104px; }
+  .ponto-uteis .pu b{ display:block; font-size:24px; line-height:1.15; color:var(--text); }
+  .ponto-uteis .pu span{ font-size:11px; color:var(--text-faint); }
+  .ponto-uteis .pu-nota{ flex-basis:100%; text-align:right; font-size:11.5px; color:var(--text-faint); line-height:1.45; }
   .foto-zoom{ text-align:center; cursor:zoom-out; }
   .foto-zoom img{ width:min(78vh, 560px); max-width:92vw; aspect-ratio:1; object-fit:cover; border-radius:18px; box-shadow:0 18px 60px rgba(0,0,0,.6); background:var(--surface-2); }
   .foto-zoom p{ margin:12px 0 0; color:#fff; font-size:15px; font-weight:600; text-shadow:0 1px 6px rgba(0,0,0,.7); }
@@ -1145,7 +1151,7 @@
 </div>
 <div class="modal-backdrop" id="modalPonto">
   <div class="modal-box wide ponto-box">
-    <div class="ocorr-topo"><div class="ocorr-avatar" id="pontoAvatar" style="width:56px;height:56px;font-size:20px;"></div><div><h3 id="pontoTitulo">Registros de ponto</h3><div class="ocorr-sub" id="pontoSub"></div></div></div>
+    <div class="ocorr-topo"><div class="ocorr-avatar" id="pontoAvatar" style="width:56px;height:56px;font-size:20px;"></div><div><h3 id="pontoTitulo">Registros de ponto</h3><div class="ocorr-sub" id="pontoSub"></div></div><div class="ponto-uteis" id="pontoUteis"></div></div>
     <div id="pontoCorpo"></div>
     <div class="modal-actions"><button class="btn-ghost" id="pontoFechar" type="button">Fechar</button></div>
   </div>
@@ -2647,6 +2653,9 @@
     ,{id:"2026-11-19-refeicoes", abas:["refeicoes"], titulo:"Nova aba: controle de Refeições",
      html:"<p>A nova aba <b>Refeições</b> controla os almoços da obra por dia e por <b>quinzena</b> (01 a 15 e 16 ao fim do mês). Os <b>funcionários</b> são contados sozinhos pelo Diário (quem não tem falta, folga, férias ou atestado no dia), separados em <b>operacional</b> e <b>administrativo</b> pela função. Quem não bate ponto também entra, nos dias úteis (menos recepcionistas e jovens aprendizes). Clique em qualquer número para ver quem o compõe. Para tirar alguém da contagem, abra o dia e marque <b>Não almoçou</b>.</p>" +
           "<p>Para visitas, reuniões e outras refeições, use <b>+ Pedido avulso</b> (data, quantidade, tipo e quem pediu). Os <b>terceirizados</b> vêm do relatório de acessos da catraca: o DP importa o xlsx em <b>Importar catraca</b> e o sistema conta quem passou pela catraca (entrada ou saída) em cada dia, por empresa. Dá para exportar tudo em Excel.</p>"}
+    ,{id:"2026-12-10-grade-foto-dias-uteis", abas:["grade"], titulo:"Grade do Mês: foto e dias úteis de cada funcionário",
+     html:"<p>Ao clicar no <b>nome do funcionário</b> na <b>Grade do Mês</b>, o cartão de ponto agora mostra a <b>foto do cadastro</b> dele (clique na foto para ampliar) e, ao lado, os <b>dias úteis</b> e <b>não úteis</b> do período só dele.</p>" +
+          "<p>A conta vale a partir da <b>data de admissão</b> (e até a demissão, se ele foi desligado) e deixa de fora os dias de <b>férias</b>, tanto as do próprio funcionário quanto as <b>coletivas</b> das empresas que as terão (28/12/2026 a 10/01/2027): esses dias não entram na contagem, nem como útil nem como não útil.</p>"}
   ];
   function novidadesChave(){ return "apontamento-diario:novidades:" + state.email; }
   function novidadesVistas(){
@@ -4318,16 +4327,48 @@
     return out;
   }
   var PONTO_ROTULOS = ["Entrada 1", "Saída 1", "Entrada 2", "Saída 2"];
+  // Dias úteis e não úteis do funcionário no período da grade: só a partir da admissão (e até a demissão, se inativo); os dias de
+  // férias coletivas já ficam fora do período. Útil = não é domingo nem feriado (sábado é útil, como nos cartões da Grade).
+  function pontoUteisHtml(fid, p){
+    var f = state.funcionarios[fid] || {}, adm = f.admissao || "", dem = (f.inativo && f.demissao) ? f.demissao : "";
+    var uteis = 0, nao = 0, antes = 0, depois = 0, ferias = 0, feriasInd = 0;
+    p.dias.forEach(function(iso){
+      if(adm && iso < adm){ antes++; return; }
+      if(dem && iso > dem){ depois++; return; }
+      var au = getAusenciaDoDia(iso, fid);
+      if(au && au.codigo === "FE"){ feriasInd++; return; }      // férias do próprio funcionário (lançadas no ponto)
+      if(ehNaoUtil(iso)) nao++; else uteis++;
+    });
+    var cur = p.ini; while(cur <= p.fim){ if(feriasColetivasDoDia(cur)) ferias++; cur = addDaysIso(cur, 1); }
+    var notas = [];
+    if(antes) notas.push(antes + " dia(s) antes da admissão (" + fmtDateBR(adm) + ") não contam");
+    if(depois) notas.push(depois + " dia(s) depois da demissão (" + fmtDateBR(dem) + ") não contam");
+    if(ferias) notas.push(ferias + " dia(s) de férias coletivas ficam fora da contagem");
+    if(feriasInd) notas.push(feriasInd + " dia(s) de férias do funcionário ficam fora da contagem");
+    return '<div class="pu" title="Dias do período que não são domingo nem feriado"><b>' + uteis + '</b><span>Dias úteis</span></div>' +
+      '<div class="pu" title="Domingos e feriados do período"><b>' + nao + '</b><span>Dias não úteis</span></div>' +
+      (notas.length ? '<div class="pu-nota">' + escapeHtml(notas.join(" · ")) + "</div>" : "");
+  }
   function pontoCabecalho(fid, sub){
-    var f = state.funcionarios[fid] || {};
-    $("pontoAvatar").textContent = String(f.nome || "?").trim().split(/\s+/).slice(0, 2).map(function(x){ return x.charAt(0); }).join("").toUpperCase();
-    $("pontoTitulo").textContent = funcName(fid);
-    $("pontoSub").innerHTML = '<div class="funcao">' + escapeHtml(fmtFuncao(f.funcao) || "Sem função") + "</div><div>" + sub + "</div>";
+    var f = state.funcionarios[fid] || {}, av = $("pontoAvatar");
+    av.classList.remove("tem-foto"); av.removeAttribute("title");
+    av.textContent = String(f.nome || "?").trim().split(/\s+/).slice(0, 2).map(function(x){ return x.charAt(0); }).join("").toUpperCase();
+    $("pontoUteis").innerHTML = "";
+    state.pontoAtual = fid;
+    carregarFoto(fid).then(function(src){
+      if(src && state.pontoAtual === fid && $("modalPonto").classList.contains("show")){
+        var im = document.createElement("img"); im.src = src; im.alt = ""; av.textContent = ""; av.appendChild(im); av.classList.add("tem-foto"); av.title = "Clique para ampliar";
+      }
+    });
+    $("pontoTitulo").innerHTML = '<a href="#" class="nome-link" id="pontoLinkCad" title="Abrir o cadastro de ' + escapeHtml(funcName(fid)) + '">' + escapeHtml(funcName(fid)) + "</a>";
+    $("pontoSub").innerHTML = '<div class="funcao">' + escapeHtml(fmtFuncao(f.funcao) || "Sem função") + "</div><div>" + sub + '</div><div><a href="#" class="nome-link" id="pontoLinkCad2">Abrir cadastro ↗</a></div>';
+    [$("pontoLinkCad"), $("pontoLinkCad2")].forEach(function(a){ if(a) a.addEventListener("click", function(ev){ ev.preventDefault(); openOcorrencias(fid); }); });
   }
   async function abrirPontoFunc(fid){
     var p = state.gradePeriodo; if(!p || !state.funcionarios[fid]) return;
     var hoje = todayIso(), isos = p.dias.filter(function(i){ return i <= hoje; });
     pontoCabecalho(fid, "Registros de ponto de " + fmtDateBR(p.dias[0]) + " a " + fmtDateBR(p.dias[p.dias.length - 1]));
+    $("pontoUteis").innerHTML = pontoUteisHtml(fid, p);
     $("pontoCorpo").innerHTML = '<div class="abn-oc-vazio">Carregando os horários…</div>';
     $("modalPonto").classList.add("show");
     var bat = await pontoCarregarDias(isos), semHorario = 0, tot = {t:0, a:0, e:0, f:0};
@@ -5669,7 +5710,7 @@
     html += '</div>';
     html += '<div class="cal-feriados">' + (lista.length
       ? lista.map(function(f){ return '<div><b>'+f.iso.slice(8)+'/'+f.iso.slice(5,7)+'</b><span>'+escapeHtml(f.nome)+'</span></div>'; }).join("")
-      : 'Nenhum feriado neste mês.') + (nFerias ? '<div style="margin-top:4px;"><b style="color:var(--text-dim);">' + nFerias + ' dia(s)</b><span> de férias coletivas (riscados): fora da contagem de dias.</span></div>' : '') + '</div>';
+      : 'Nenhum feriado neste mês.') + (nFerias ? '<div style="margin-top:4px;"><span>' + nFerias + ' dia(s) de férias coletivas (riscados): fora da contagem de dias.</span></div>' : '') + '</div>';
     box.innerHTML = html;
   }
 
@@ -8023,6 +8064,10 @@
   $("ocorrAvatar").addEventListener("click", function(){
     var im = this.querySelector("img"); if(!im) return;
     $("fotoZoomImg").src = im.src; $("fotoZoomNome").textContent = $("ocorrNome").textContent; $("fotoZoom").classList.add("show");
+  });
+  $("pontoAvatar").addEventListener("click", function(){
+    var im = this.querySelector("img"); if(!im) return;
+    $("fotoZoomImg").src = im.src; $("fotoZoomNome").textContent = $("pontoTitulo").textContent; $("fotoZoom").classList.add("show");
   });
   $("fotoZoom").addEventListener("click", function(){ this.classList.remove("show"); });
   document.addEventListener("keydown", function(ev){ if(ev.key === "Escape" && $("fotoZoom").classList.contains("show")){ ev.stopPropagation(); $("fotoZoom").classList.remove("show"); } }, true);
