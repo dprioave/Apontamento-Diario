@@ -445,6 +445,7 @@
   table.grade td.dia-cell.misto{ width:auto; min-width:34px; padding:2px 3px; height:34px; }
   table.grade .hx, table.grade .hatr{ display:block; font-family:"IBM Plex Mono",monospace; font-size:9.5px; font-weight:600; line-height:1.15; }
   table.grade .hx{ color:#5fbf8f; }
+  .hx-alerta{ font-size:11px; margin-right:2px; cursor:help; }
   table.grade .hatr{ color:#f07a7a; }
   table.grade td.hcell{ width:auto; min-width:34px; padding:0 5px; height:28px; cursor:default; font-family:"IBM Plex Mono",monospace; font-size:10.5px; white-space:nowrap; }
   table.grade td.hcell:hover{ outline:none; }
@@ -2656,6 +2657,9 @@
     ,{id:"2026-12-10-grade-foto-dias-uteis", abas:["grade"], titulo:"Grade do Mês: foto e dias úteis de cada funcionário",
      html:"<p>Ao clicar no <b>nome do funcionário</b> na <b>Grade do Mês</b>, o cartão de ponto agora mostra a <b>foto do cadastro</b> dele (clique na foto para ampliar) e, ao lado, os <b>dias úteis</b> e <b>não úteis</b> do período só dele.</p>" +
           "<p>A conta vale a partir da <b>data de admissão</b> (e até a demissão, se ele foi desligado) e deixa de fora os dias de <b>férias</b>, tanto as do próprio funcionário quanto as <b>coletivas</b> das empresas que as terão (28/12/2026 a 10/01/2027): esses dias não entram na contagem, nem como útil nem como não útil.</p>"}
+    ,{id:"2026-12-11-grade-excedente-2h", abas:["grade"], titulo:"Grade do Mês: alerta de mais de 2h extras por dia",
+     html:"<p>Na <b>Grade do Mês</b>, quando um funcionário tem <b>mais de 2 horas extras no mesmo dia, de segunda a sexta-feira</b>, a caixa do dia ganha o alerta <b>⚠️</b> (limite diário de 2h do <b>art. 59 da CLT</b>). Passe o mouse para ver quanto excedeu. O mesmo alerta aparece na coluna Extras do cartão de ponto do funcionário.</p>" +
+          "<p>Há também um novo cartão, <b>Horas excedentes</b>, que soma só o que passou de 2h em cada dia (segunda a sexta) no período, com a quantidade de dias e de funcionários envolvidos.</p>"}
   ];
   function novidadesChave(){ return "apontamento-diario:novidades:" + state.email; }
   function novidadesVistas(){
@@ -4385,7 +4389,7 @@
       tot.t += h.t || 0; tot.e += h.e || 0; if(a && a.codigo === "F") tot.f++; if(!(a && a.codigo) && h.a) tot.a += h.a;
       return '<tr class="' + cls + '" data-ponto-dia="' + iso + '" style="cursor:pointer;" title="Abrir o dia"><td>' + fmtDateBR(iso).slice(0, 5) + " " + escapeHtml(abnSemana(iso)) + "</td><td>" + (a && a.codigo ? codePill(a.codigo) : "") + "</td>" +
         [0, 1, 2, 3].map(function(i){ return '<td class="h">' + ((b && b[i]) ? escapeHtml(b[i]) : "") + "</td>"; }).join("") +
-        '<td class="h">' + (h.t ? fmtHM(h.t) : "") + '</td><td class="h">' + ((h.a && !(a && a.codigo)) ? "-" + fmtHM(h.a) : "") + '</td><td class="h">' + (h.e ? "+" + fmtHM(h.e) : "") + "</td></tr>";
+        '<td class="h">' + (h.t ? fmtHM(h.t) : "") + '</td><td class="h">' + ((h.a && !(a && a.codigo)) ? "-" + fmtHM(h.a) : "") + '</td><td class="h">' + (h.e ? alertaExcedente(h.e, iso) + "+" + fmtHM(h.e) : "") + "</td></tr>";
     });
     $("pontoCorpo").innerHTML = '<div class="ponto-scroll"><table class="ponto-tbl"><thead><tr><th>Dia</th><th>Ocorrência</th>' + PONTO_ROTULOS.map(function(r){ return "<th>" + r + "</th>"; }).join("") + "<th>Trabalhadas</th><th>Atraso</th><th>Extras</th></tr></thead><tbody>" +
       linhas.join("") + '<tr class="tot"><td colspan="2">Totais do período</td><td colspan="4">' + tot.f + " falta" + (tot.f === 1 ? "" : "s") + '</td><td class="h">' + fmtHM(tot.t) + '</td><td class="h">' + (tot.a ? "-" + fmtHM(tot.a) : "") + '</td><td class="h">' + (tot.e ? "+" + fmtHM(tot.e) : "") + "</td></tr></tbody></table></div>" +
@@ -5597,6 +5601,13 @@
     return {dias:dias, linhas:linhas, totDia:totDia, comHoras:comHoras, diasAteHoje:diasAteHoje.length};
   }
 
+  // CLT art. 59: o acréscimo de horas extras não pode passar de 2 horas por dia. O que passa disso é "hora excedente".
+  var LIMITE_EXTRA_DIA_MIN = 120;
+  // Só conta de segunda a sexta (sábado, domingo e feriado de fim de semana ficam de fora).
+  function diaSegASex(iso){ var w = new Date(iso + "T12:00:00").getDay(); return w >= 1 && w <= 5; }
+  function alertaExcedente(min, iso){
+    return (min > LIMITE_EXTRA_DIA_MIN && diaSegASex(iso)) ? '<span class="hx-alerta" title="Mais de 2h extras no dia (CLT, art. 59): excede em ' + fmtHM(min - LIMITE_EXTRA_DIA_MIN) + '">⚠️</span>' : "";
+  }
   function renderGradeHoras(p, modo){
     var g = dadosGradeHoras(p, modo);
     var dmF = function(iso){ return iso.slice(8)+"/"+iso.slice(5,7); };
@@ -5753,9 +5764,18 @@
     var kp = $("cargaKpisGrade");
     if(kp.firstElementChild) kp.firstElementChild.outerHTML = kpiCard("Dias úteis" + rotUteis, nUteis, "") + kpiCard("Dias não úteis" + rotUteis + " (domingos e feriados)", nNao, "");
     kp.insertAdjacentHTML("beforeend", kpiCard("Horas extras no período", fmtHM(totExt) || "0:00", ""));
+    var exc = {min:0, oc:0, pess:0};
+    gh.linhas.forEach(function(l){
+      var n = 0;
+      l.cel.forEach(function(m, ci){ if(m > LIMITE_EXTRA_DIA_MIN && diaSegASex(gh.dias[ci])){ exc.min += m - LIMITE_EXTRA_DIA_MIN; n++; } });
+      if(n){ exc.oc += n; exc.pess++; }
+    });
+    kp.insertAdjacentHTML("beforeend", kpiCard("⚠️ Horas excedentes (acima de 2h extras/dia, seg a sex · CLT art. 59)",
+      (fmtHM(exc.min) || "0:00") + (exc.oc ? ' <span style="font-size:12px;font-weight:400;color:var(--text-faint);">' + exc.oc + " dia(s) · " + exc.pess + " funcionário(s)</span>" : ""), exc.min ? "bad" : ""));
     var dicaG = textoRegraHoras(p) + ' Quem não bate ponto (estagiários, jovens aprendizes, mestres de obras, coordenadores, supervisores e engenheiro trainee) aparece com a marca "não bate ponto", e quem é de departamento não acompanhado (Subholding, Investimentos e Equipamentos) com a marca "fora do escopo"; os dois ficam fora das contas. O Cadastro permite ajustar o primeiro caso a caso. Cada célula mostra o código da ausência e, abaixo, as horas extras do dia (h:mm = EX.70% + SAB 70% + SAB. 100% + EX NOT do Secullum). Verde = horas extras (+); vermelho com sinal negativo = atrasos e saídas antecipadas (o Secullum entrega os dois juntos; o dia de hoje só mostra atraso depois que termina). Em dia com falta (ou com ajuste manual lançado no Diário) vale só a ausência: o atraso não é mostrado nem somado. Colunas cinza = dia não útil (domingo ou feriado); sábado conta como dia útil. Os cartões de dias úteis e não úteis contam o mês civil (ex.: outubro = 01 a 31/10), enquanto o período mostrado segue o fechamento (16 a 15). As colunas "Dias", "Horas" e "%" somam as ausências; "Extras" soma as horas extras do período.';
     if(!gh.comHoras) dicaG += ' ⚠ Nenhum dia deste período tem horas extras guardadas: elas vêm do Ponto Diário em Excel (xlsx) do Secullum — reimporte os dias para preencher.';
     else if(gh.comHoras < gh.diasAteHoje) dicaG += ' (Horas extras disponíveis em '+gh.comHoras+' de '+gh.diasAteHoje+' dias do período até hoje; os demais precisam ser reimportados pelo Ponto Diário em Excel.)';
+    dicaG += ' ⚠️ = mais de 2h extras no dia, de segunda a sexta (CLT, art. 59); o cartão "Horas excedentes" soma só o que passou de 2h em cada dia útil de segunda a sexta.';
     $("hintHorasGrade").textContent = dicaG;
     var clsDia = function(iso){ return (ehNaoUtil(iso)?"naoutil":"") + (feriadoDoDia(iso)?" feriado":""); };
     var tituloDia = function(iso){
@@ -5797,7 +5817,7 @@
           var meta = CODE_META[a.codigo];
           content = '<span class="code-tag" style="color:var(--'+meta.cls+')">'+a.codigo+"</span>";
         }
-        if(ext) content += '<span class="hx" title="Horas extras do dia">+'+fmtHM(ext)+'</span>';
+        if(ext) content += alertaExcedente(ext, iso2) + '<span class="hx" title="Horas extras do dia">+'+fmtHM(ext)+'</span>';
         if(atr) content += '<span class="hatr" title="Atraso e/ou saída antecipada do dia">-'+fmtHM(atr)+'</span>';
         tbody += '<td class="'+cellCls+'" data-dia="'+iso2+'" data-func="'+fid+'">'+content+"</td>";
       });
