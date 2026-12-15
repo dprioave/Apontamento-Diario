@@ -279,6 +279,14 @@
   .ocorr-comp .bar{ display:inline-block; height:8px; border-radius:4px; vertical-align:middle; margin-left:8px; min-width:0; }
   .ocorr-comp .bar.f{ background:var(--bad); } .ocorr-comp .bar.a{ background:var(--warn); }
   .ocorr-comp tr.aberta td{ color:var(--text-dim); font-style:italic; }
+  .sino{ margin-left:auto; position:relative; background:transparent; border:1px solid transparent; border-radius:9px; color:var(--text-dim); width:34px; height:34px; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none; padding:0; }
+  .sino:hover{ background:var(--surface-2); border-color:var(--border); color:var(--text); }
+  .sino svg{ width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .sino-n{ position:absolute; top:-3px; right:-3px; min-width:17px; height:17px; padding:0 4px; border-radius:9px; background:#e5484d; color:#fff; font-size:10.5px; font-weight:700; line-height:17px; text-align:center; box-sizing:border-box; }
+  .novidade.urgente{ border-left-color:#e0a23b; background:rgba(224,162,59,.08); }
+  .novidade.urgente h4{ color:#f0b955; }
+  .novidade .nv-data{ font-size:11px; color:var(--text-faint); font-weight:400; margin-left:6px; }
+  .novidade .nv-novo{ font-size:10px; font-weight:700; letter-spacing:.05em; background:var(--accent); color:#fff; border-radius:6px; padding:1px 6px; margin-left:6px; vertical-align:1px; }
   .novidade{ border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; background:var(--surface-2); padding:12px 14px; margin:0 0 10px; }
   .novidade h4{ margin:0 0 4px; font-size:14px; }
   .novidade p{ margin:0 0 6px; font-size:12.5px; color:var(--text-dim); line-height:1.5; }
@@ -720,6 +728,7 @@
       <div class="side-brand">
         <img id="sideLogo" alt="Rio Ave">
         <div class="t">Apontamento Diário<small>Departamento Pessoal</small></div>
+        <button class="sino" id="btnSino" type="button" title="Notificações e histórico de avisos" aria-label="Notificações"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="sino-n" id="sinoN" style="display:none;"></span></button>
       </div>
       <div class="side-label">Obra</div>
       <div class="side-obra-select"><select id="obraSelect" aria-label="Obra"></select></div>
@@ -1144,10 +1153,18 @@
 <!-- ---- MODAL: ocorrências do funcionário ---- -->
 <div class="modal-backdrop" id="modalNovidades">
   <div class="modal-box" style="max-width:520px;max-height:90vh;display:flex;flex-direction:column;">
-    <h3>O que há de novo</h3>
-    <p class="modal-sub">Novidades para você conhecer:</p>
+    <h3 id="novidadesTitulo">O que há de novo</h3>
+    <p class="modal-sub" id="novidadesSub">Novidades para você conhecer:</p>
     <div id="novidadesLista" style="overflow:auto;flex:1 1 auto;min-height:0;"></div>
     <div class="modal-actions"><button class="btn" id="novidadesOk" type="button">Entendi</button></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="modalNotificacoes">
+  <div class="modal-box" style="max-width:560px;max-height:90vh;display:flex;flex-direction:column;">
+    <h3>🔔 Notificações</h3>
+    <p class="modal-sub">Histórico de tudo o que foi informado, do mais recente para o mais antigo.</p>
+    <div id="notificacoesLista" style="overflow:auto;flex:1 1 auto;min-height:0;"></div>
+    <div class="modal-actions"><button class="btn-ghost" id="notificacoesFechar" type="button">Fechar</button></div>
   </div>
 </div>
 <div class="modal-backdrop" id="modalPonto">
@@ -2630,6 +2647,12 @@
   // ===== Avisos de novidade (aparecem uma vez para cada pessoa, no 1º login depois da atualização) =====
   // Para avisar de algo novo: acrescente um item aqui com um id novo. Quem já viu (neste navegador) não vê de novo.
   var NOVIDADES = [
+    {id:"2026-12-15-comunicado-jornada-42h", tipo:"comunicado", titulo:"Comunicado urgente: jornada laboral passa de 44h para 42h",
+     html:"<p><b>A partir de quarta-feira, 16/12/2026</b>, a jornada laboral semanal passa de <b>44h para 42h</b>, de segunda a sexta, em atendimento à <b>Emenda Constitucional nº 141/2026</b>.</p>" +
+          "<p>Os novos horários seguem a recomendação do <b>SINDUSCON/PE (Circular nº 026/2026)</b>, que orienta jornadas de <b>8h24</b> de segunda a sexta, conforme a medida cautelar do Supremo Tribunal Federal.</p>" +
+          "<p><b>Canteiro de obras</b>, de segunda a sexta: <b>7h às 12h e 13h às 16h24</b>.</p>" +
+          "<p>Essa determinação é <b>provisória</b>, até que haja o acordo coletivo.</p>" +
+          "<p>⚠️ <b>Atenção ao Apontamento Diário:</b> a apuração (horas, atrasos e extras) ficará <b>incorreta</b> até que saia o horário definitivo pelo acordo sindical. O sistema de ponto <b>não será parametrizado</b> por enquanto.</p>"},
     {id:"2026-11-06-observacoes", abas:["cadastro", "diario"], titulo:"Observações no cadastro do funcionário",
      html:"<p>O cadastro de cada funcionário agora tem um campo de <b>Observações</b>, como um mural de comentários: todos os usuários veem e qualquer um pode escrever, com nome e data.</p>" +
           "<p><b>Como usar:</b> na aba <b>Cadastro</b>, ou na lista da aba <b>Diário</b>, clique no <b>nome</b> do funcionário. O campo fica no fim do card. Escreva e clique em <b>Comentar</b> (Ctrl+Enter também envia). Quem escreveu, ou a administração, pode apagar o comentário.</p>"},
@@ -2671,21 +2694,51 @@
     try{ localStorage.setItem(novidadesChave(), JSON.stringify(todas)); }catch(e){ try{ sessionStorage.setItem(novidadesChave(), JSON.stringify(todas)); }catch(e2){} }
   }
   var novidadesAtuais = [];
+  // Tudo o que vale para este usuário (histórico do sino): só o que tem acesso ao que foi atualizado.
+  function novidadesDoUsuario(){
+    return NOVIDADES.filter(function(n){
+      if(!REFEICOES_ATIVO && n.abas && n.abas.length === 1 && n.abas[0] === "refeicoes") return false;
+      return !n.abas || n.abas.some(function(a){ return abaPermitida(a); });
+    });
+  }
+  function novidadesNaoVistas(){ var v = novidadesVistas(); return novidadesDoUsuario().filter(function(n){ return v.indexOf(n.id) < 0; }); }
+  function novidadeData(n){ var m = /^(\d{4}-\d{2}-\d{2})/.exec(n.id); return m ? m[1] : ""; }
+  function novidadeHtml(n, novo){
+    var dt = novidadeData(n);
+    return '<div class="novidade' + (n.tipo === "comunicado" ? " urgente" : "") + '"><h4>' + (n.tipo === "comunicado" ? "⚠️ " : "") + escapeHtml(n.titulo) +
+      (dt ? '<span class="nv-data">' + fmtDateBR(dt) + "</span>" : "") + (novo ? '<span class="nv-novo">NOVO</span>' : "") + "</h4>" + n.html + "</div>";
+  }
+  function atualizarSino(){
+    var el = $("sinoN"); if(!el || !state.email) return;
+    var n = novidadesNaoVistas().length;
+    el.style.display = n ? "" : "none"; el.textContent = n > 9 ? "9+" : String(n);
+    $("btnSino").title = n ? n + " notificação(ões) nova(s) · histórico de avisos" : "Notificações e histórico de avisos";
+  }
   function mostrarNovidades(){
     if(!state.email || $("modalTrocarSenha").classList.contains("show")) return;
-    var vistas = novidadesVistas();
-    novidadesAtuais = NOVIDADES.filter(function(n){
-      if(!REFEICOES_ATIVO && n.abas && n.abas.length === 1 && n.abas[0] === "refeicoes") return false;
-      return vistas.indexOf(n.id) < 0 && (!n.abas || n.abas.some(function(a){ return abaPermitida(a); }));    // só para quem tem acesso ao que foi atualizado
-    });
+    novidadesAtuais = novidadesNaoVistas().sort(function(a, b){ return (b.tipo === "comunicado" ? 1 : 0) - (a.tipo === "comunicado" ? 1 : 0); });      // comunicados urgentes primeiro
+    atualizarSino();
     if(!novidadesAtuais.length) return;
-    $("novidadesLista").innerHTML = novidadesAtuais.map(function(n){ return '<div class="novidade"><h4>' + escapeHtml(n.titulo) + "</h4>" + n.html + "</div>"; }).join("");
+    var temCom = novidadesAtuais.some(function(n){ return n.tipo === "comunicado"; });
+    $("novidadesTitulo").textContent = temCom ? "Comunicado importante" : "O que há de novo";
+    $("novidadesSub").textContent = temCom ? "Leia com atenção; o histórico fica guardado no sino 🔔 do menu." : "Novidades para você conhecer:";
+    $("novidadesLista").innerHTML = novidadesAtuais.map(function(n){ return novidadeHtml(n, false); }).join("");
     $("modalNovidades").classList.add("show");
   }
   function fecharNovidades(){
     $("modalNovidades").classList.remove("show");
     novidadesMarcarVistas(novidadesAtuais.map(function(n){ return n.id; }));
     novidadesAtuais = [];
+    atualizarSino();
+  }
+  function abrirNotificacoes(){
+    var vistas = novidadesVistas(), todas = novidadesDoUsuario().slice().sort(function(a, b){
+      return novidadeData(b).localeCompare(novidadeData(a)) || NOVIDADES.indexOf(b) - NOVIDADES.indexOf(a);
+    });
+    $("notificacoesLista").innerHTML = todas.length ? todas.map(function(n){ return novidadeHtml(n, vistas.indexOf(n.id) < 0); }).join("") : '<div class="abn-oc-vazio">Nenhuma notificação por enquanto.</div>';
+    $("modalNotificacoes").classList.add("show");
+    novidadesMarcarVistas(todas.map(function(n){ return n.id; }));      // abrir o histórico marca tudo como lido
+    atualizarSino();
   }
   function enterApp(email){
     state.email = normId(email);
@@ -2699,7 +2752,7 @@
     state.perfil = null;
     state.dbReady.then(function(db){ return lerUsuario(db, state.email); })
       .then(function(u){ state.perfil = u; }, function(){ state.perfil = null; })
-      .then(function(){ aplicarAbas(); atualizarQuemAcessa(); verificarPrimeiroAcesso(); setTimeout(mostrarNovidades, 900); })
+      .then(function(){ aplicarAbas(); atualizarQuemAcessa(); verificarPrimeiroAcesso(); atualizarSino(); setTimeout(mostrarNovidades, 900); })
       .then(startBoot);
   }
 
@@ -8100,6 +8153,9 @@
   $("pontoFechar").addEventListener("click", function(){ $("modalPonto").classList.remove("show"); });
   $("modalPonto").addEventListener("click", function(ev){ if(ev.target === this) this.classList.remove("show"); });
   $("novidadesOk").addEventListener("click", fecharNovidades);
+  $("btnSino").addEventListener("click", abrirNotificacoes);
+  $("notificacoesFechar").addEventListener("click", function(){ $("modalNotificacoes").classList.remove("show"); });
+  $("modalNotificacoes").addEventListener("click", function(ev){ if(ev.target === this) this.classList.remove("show"); });
   $("modalNovidades").addEventListener("click", function(ev){ if(ev.target === this) fecharNovidades(); });
   $("obsEnviar").addEventListener("click", obsEnviar);
   $("obsTexto").addEventListener("keydown", function(ev){ if(ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)){ ev.preventDefault(); obsEnviar(); } });
