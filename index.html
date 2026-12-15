@@ -57,9 +57,9 @@
   .shell{ display:none; min-height:100vh; }
   body.logged .shell{ display:flex; }
   .main{ flex:1; min-width:0; padding:28px 22px 64px; }
-  .main-inner{ max-width:1180px; margin:0 auto; }
+  .main-inner{ max-width:none; margin:0 auto; }      /* todas as abas usam a largura toda da tela */
   /* Grade do Mês e Resumo Mensal usam a tela quase toda (muitas colunas); o resto continua na largura normal. */
-  .main-inner.wide{ max-width:1780px; }
+  .main-inner.wide{ max-width:none; }
   .eyebrow{
     font-family:"IBM Plex Mono",ui-monospace,monospace;
     font-size:11.5px; letter-spacing:.11em; text-transform:uppercase;
@@ -279,6 +279,25 @@
   .ocorr-comp .bar{ display:inline-block; height:8px; border-radius:4px; vertical-align:middle; margin-left:8px; min-width:0; }
   .ocorr-comp .bar.f{ background:var(--bad); } .ocorr-comp .bar.a{ background:var(--warn); }
   .ocorr-comp tr.aberta td{ color:var(--text-dim); font-style:italic; }
+  /* mesmo visual das pílulas do Resumo Mensal (fundo suave + anel da cor) */
+  .exp-pill, .exp-data{ display:inline-block; border-radius:999px; font-weight:700; white-space:nowrap; text-align:center; box-shadow:inset 0 0 0 1px currentColor; }
+  .exp-pill{ padding:3px 10px; font-size:12px; }
+  .exp-data{ padding:4px 8px; font-size:13px; min-width:84px; }
+  .exp-pill.crit, .exp-data.crit{ background:var(--code-f-soft); color:var(--code-f); }
+  .exp-pill.warn, .exp-data.warn{ background:var(--code-ap-soft); color:var(--code-ap); }
+  .exp-pill.aviso, .exp-data.aviso{ background:var(--code-ab-soft); color:var(--code-ab); }
+  .exp-pill.ok, .exp-data.ok{ background:var(--code-fe-soft); color:var(--code-fe); }
+  .exp-pill.fim, .exp-data.fim{ background:var(--code-fo-soft); color:var(--code-fo); }
+  .exp-aviso-dp{ border:1px solid var(--border); border-left:4px solid #e0a23b; border-radius:10px; background:rgba(224,162,59,.08); padding:11px 14px; margin:0 0 14px; font-size:13px; color:var(--text); line-height:1.5; }
+  .exp-dp-tag{ font-size:11.5px; font-weight:600; color:var(--code-ap); white-space:nowrap; }
+  .tbl-exp th, .tbl-exp td{ padding-left:8px; padding-right:8px; }
+  .tbl-exp th{ white-space:normal; line-height:1.25; vertical-align:bottom; }
+  .tbl-exp td{ font-size:13px; }
+  .tbl-exp td.nome{ white-space:normal; min-width:170px; }
+  select.exp-dec{ min-width:128px; padding:5px 6px; font-size:12.5px; }
+  .exp-dec-quem{ display:block; font-size:10.5px; color:var(--text-faint); margin-top:2px; }
+  .tbl-cad tr.exp-crit td:first-child{ box-shadow:inset 3px 0 0 #e5484d; }
+  .tbl-cad tr.exp-warn td:first-child{ box-shadow:inset 3px 0 0 #e0a23b; }
   .sino{ margin-left:auto; position:relative; background:transparent; border:1px solid transparent; border-radius:9px; color:var(--text-dim); width:34px; height:34px; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none; padding:0; }
   .sino:hover{ background:var(--surface-2); border-color:var(--border); color:var(--text); }
   .sino svg{ width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
@@ -739,6 +758,7 @@
         <button class="tab-btn" data-tab="mensal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Resumo Mensal</button>
         <button class="tab-btn" data-tab="cadastro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Cadastro</button>
         <button class="tab-btn" data-tab="abonos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></svg>Solicitações de abonos<span class="nav-badge" id="navAbonosBadge" style="display:none;"></span></button>
+        <button class="tab-btn" data-tab="experiencia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12M6 22h12"/><path d="M7 2v4a5 5 0 0 0 2.5 4.3L12 12l-2.5 1.7A5 5 0 0 0 7 18v4M17 2v4a5 5 0 0 1-2.5 4.3L12 12l2.5 1.7A5 5 0 0 1 17 18v4"/></svg>Experiência<span class="nav-badge" id="navExpBadge" style="display:none;"></span></button>
         <button class="tab-btn" data-tab="refeicoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2M5 3v7a2 2 0 0 0 2 2h0M7 3v18M7 12v9"/><path d="M17 3c-2.2 1.6-3 4-3 7 0 1.4.6 2 2 2h1v9"/></svg>Refeições</button>
         <button class="tab-btn" data-tab="usuarios" id="navUsuarios" style="display:none;"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>Usuários e acessos</button>
       </nav>
@@ -969,6 +989,29 @@
 
     <!-- ---- TAB: USUÁRIOS E ACESSOS (só administração) ---- -->
     <!-- ---- TAB: SOLICITAÇÕES DE ABONOS ---- -->
+    <!-- ---- TAB: CONTROLE DE EXPERIÊNCIA ---- -->
+    <div class="tabpane" id="tab-experiencia">
+      <div class="abn-topo">
+        <div>
+          <h2>Controle de experiência</h2>
+          <p>Contratos de experiência da obra: o <b>1º vencimento</b> (hora de decidir entre prorrogar ou efetivar) e o <b>fim da prorrogação</b> (hora de efetivar ou desligar). As datas vêm da base geral (colunas Vencimento Experiência e Prorrogação Experiência), enviada pelo administrador em "Atualizar cadastros".</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn-ghost" id="expExportar" type="button">⬇ Exportar Excel</button></div>
+      </div>
+      <div class="exp-aviso-dp">⚠️ <b>A movimentação (prorrogar, efetivar ou desligar) precisa ser informada ao DP até o dia 20 de cada mês</b>, mesmo que a experiência caia de 21 a 30. A engenharia registra a decisão na coluna "Decisão da engenharia".</div>
+      <div class="status-msg" id="expMsg"></div>
+      <div class="kpis" id="expKpis"></div>
+      <div class="abn-filtros">
+        <div class="field"><label for="expFiltroSit">Mostrar</label><select id="expFiltroSit">
+          <option value="alerta">Alertas (vencendo na janela)</option><option value="1">Em 1º período</option><option value="2">Em prorrogação</option><option value="fim">Experiência encerrada</option><option value="todos">Todos</option></select></div>
+        <div class="field"><label for="expJanela">Avisar com antecedência de</label><select id="expJanela"><option value="7">7 dias</option><option value="15">15 dias</option><option value="30" selected>30 dias</option><option value="45">45 dias</option><option value="60">60 dias</option></select></div>
+        <div class="field"><label for="expBusca">Buscar</label><input type="text" id="expBusca" placeholder="Nome ou função..."></div>
+        <div class="field"><label>&nbsp;</label><button class="btn-ghost btn-sm" id="expLimparFiltros" type="button" style="display:none;">✕ Limpar filtros</button></div>
+      </div>
+      <div class="table-wrap"><table class="tbl-cad tbl-exp"><thead><tr><th>Funcionário<button class="xl-btn" data-xl-ctx="exp" data-xl="nome" type="button" title="Filtrar / ordenar">▾</button></th><th>Admissão<button class="xl-btn" data-xl-ctx="exp" data-xl="adm" type="button" title="Filtrar / ordenar">▾</button></th><th>1º vencimento<button class="xl-btn" data-xl-ctx="exp" data-xl="venc" type="button" title="Filtrar / ordenar">▾</button></th><th>Fim da prorrogação<button class="xl-btn" data-xl-ctx="exp" data-xl="prorr" type="button" title="Filtrar / ordenar">▾</button></th><th>Situação<button class="xl-btn" data-xl-ctx="exp" data-xl="sit" type="button" title="Filtrar / ordenar">▾</button></th><th>Prazo<button class="xl-btn" data-xl-ctx="exp" data-xl="prazo" type="button" title="Filtrar / ordenar">▾</button></th><th>Decisão da engenharia<button class="xl-btn" data-xl-ctx="exp" data-xl="dec" type="button" title="Filtrar / ordenar">▾</button></th><th>Informar ao DP<button class="xl-btn" data-xl-ctx="exp" data-xl="dp" type="button" title="Filtrar / ordenar">▾</button></th></tr></thead><tbody id="expTbody"></tbody></table></div>
+      <p class="panel-hint" id="expRodape" style="margin-top:10px;"></p>
+    </div>
+
     <div class="tabpane" id="tab-refeicoes">
       <div class="abn-topo">
         <div>
@@ -1470,7 +1513,7 @@
 <div class="modal-backdrop" id="modalBaseGeral">
   <div class="modal-box wide" style="max-width:1040px;max-height:92vh;overflow:auto;">
     <h3>Atualizar cadastros (base geral)</h3>
-    <p class="modal-sub">Envie a base de funcionários do grupo (Empresa / Nome da Empresa / Funcionário / Nome do Funcionário / Função / Admissão / Demissão / Início Férias / Fim Férias). Ao escolher o arquivo, os cadastros são <b>atualizados na hora</b>, com as opções marcadas abaixo, e as pendências do ponto que a base resolve (não encontrados, "marcar inativo", admissão) são limpas sem esperar uma sincronização.</p>
+    <p class="modal-sub">Envie a base de funcionários do grupo (Empresa / Nome da Empresa / Funcionário / Nome do Funcionário / Função / Admissão / Demissão / Início Férias / Fim Férias<span id="baseColsExp"></span>). Ao escolher o arquivo, os cadastros são <b>atualizados na hora</b>, com as opções marcadas abaixo, e as pendências do ponto que a base resolve (não encontrados, "marcar inativo", admissão) são limpas sem esperar uma sincronização.</p>
     <div id="baseOpcoes"></div>
     <div class="dropzone" id="dzBase">
       <input type="file" id="fileBase" accept=".xls,.xlsx">
@@ -1531,9 +1574,16 @@
   // Aba Refeições (desligada em 26/11/2026, religada e desligada de novo em 02/12/2026 a pedido do usuário): o código continua aqui, sem aparecer no menu, no cadastro de usuários,
   // nos avisos de novidade nem ler/gravar dados. Para religar: REFEICOES_ATIVO = true.
   var REFEICOES_ATIVO = false;
+  // Aba Experiência (pronta em 15/12/2026, guardada a pedido do usuário: ainda não vai ao ar): o código continua aqui, sem aparecer no menu, no cadastro de usuários,
+  // nos avisos de novidade, nem ler/gravar as datas da base geral. Para religar: EXPERIENCIA_ATIVO = true.
+  var EXPERIENCIA_ATIVO = false;
   var ABAS_TODAS = [["diario","Diário"], ["grade","Grade do Mês"], ["mensal","Resumo Mensal"], ["cadastro","Cadastro"], ["abonos","Solicitações de abonos"]];
+  if(EXPERIENCIA_ATIVO) ABAS_TODAS.push(["experiencia","Experiência"]);
   if(REFEICOES_ATIVO) ABAS_TODAS.push(["refeicoes","Refeições"]);
-  (function(){ var nb = document.querySelector('.tab-btn[data-tab="refeicoes"]'); if(nb && !REFEICOES_ATIVO) nb.style.display = "none"; })();
+  (function(){
+    var nb = document.querySelector('.tab-btn[data-tab="refeicoes"]'); if(nb && !REFEICOES_ATIVO) nb.style.display = "none";
+    var ne = document.querySelector('.tab-btn[data-tab="experiencia"]'); if(ne && !EXPERIENCIA_ATIVO) ne.style.display = "none";
+  })();
   function abasDe(u){
     if(u && Array.isArray(u.abas)) return u.abas.filter(function(k){ return ABAS_TODAS.some(function(a){ return a[0] === k; }); });
     return u && u.acesso === "abonos" ? ["abonos"] : ABAS_TODAS.map(function(a){ return a[0]; });
@@ -2683,6 +2733,10 @@
     ,{id:"2026-12-11-grade-excedente-2h", abas:["grade"], titulo:"Grade do Mês: alerta de mais de 2h extras por dia",
      html:"<p>Na <b>Grade do Mês</b>, quando um funcionário tem <b>mais de 2 horas extras no mesmo dia, de segunda a sexta-feira</b>, a caixa do dia ganha o alerta <b>⚠️</b> (limite diário de 2h do <b>art. 59 da CLT</b>). Passe o mouse para ver quanto excedeu. O mesmo alerta aparece na coluna Extras do cartão de ponto do funcionário.</p>" +
           "<p>Há também um novo cartão, <b>Horas excedentes</b>, que soma só o que passou de 2h em cada dia (segunda a sexta) no período, com a quantidade de dias e de funcionários envolvidos.</p>"}
+    ,{id:"2026-12-15-aba-experiencia", abas:["experiencia"], titulo:"Nova aba: Experiência",
+     html:"<p>A nova aba <b>Experiência</b> controla os contratos de experiência da obra: mostra o <b>1º vencimento</b> (hora de decidir entre prorrogar ou efetivar) e o <b>fim da prorrogação</b>, com alerta ⚠️ para os que estão perto de vencer (vermelho até 7 dias, laranja até 15, amarelo até 30). O número vermelho no menu conta os que vencem em até 7 dias.</p>" +
+          "<p>A <b>engenharia registra a decisão</b> (prorrogar, efetivar ou desligar) em cada linha. Dá para filtrar pelos títulos das colunas, mudar a antecedência do aviso (7 a 60 dias), buscar por nome e <b>exportar em Excel</b>. As datas vêm da base geral enviada pelo DP.</p>" +
+          "<p>⚠️ <b>A movimentação precisa ser informada ao DP até o dia 20 de cada mês</b>, mesmo que a experiência caia de 21 a 30.</p>"}
   ];
   function novidadesChave(){ return "apontamento-diario:novidades:" + state.email; }
   function novidadesVistas(){
@@ -2698,6 +2752,7 @@
   function novidadesDoUsuario(){
     return NOVIDADES.filter(function(n){
       if(!REFEICOES_ATIVO && n.abas && n.abas.length === 1 && n.abas[0] === "refeicoes") return false;
+      if(!EXPERIENCIA_ATIVO && n.abas && n.abas.length === 1 && n.abas[0] === "experiencia") return false;
       return !n.abas || n.abas.some(function(a){ return abaPermitida(a); });
     });
   }
@@ -3029,7 +3084,7 @@
     state.dias = {}; pontoCache = {};
     state.abonos = {};
     state.refAjustes = {}; state.refAvulsos = {}; state.refClasses = {}; state.refTerc = {}; state.refTercStatus = null; state.refTercCfg = {}; state.refTravas = {}; state.refPedidos = {}; state.refPedCfg = {}; refDiaAberto = "";
-    state.cadSel = {}; cadXl.filtros = {}; cadXl.ordem = null; sabXl.filtros = {}; sabXl.ordem = null;
+    state.cadSel = {}; cadXl.filtros = {}; cadXl.ordem = null; sabXl.filtros = {}; sabXl.ordem = null; expXl.filtros = {}; expXl.ordem = null;
     state.deptFiltro = "";
     if(state.unsubFuncionarios) state.unsubFuncionarios();
     if(state.unsubDias) state.unsubDias();
@@ -3914,7 +3969,7 @@
   function ajustarLarguraPagina(){
     var ativa = document.querySelector(".tab-btn.active");
     var aba = ativa ? ativa.getAttribute("data-tab") : "";
-    var larga = $("app").style.display === "block" && (aba === "grade" || aba === "mensal");
+    var larga = $("app").style.display === "block" && (aba === "grade" || aba === "mensal" || aba === "experiencia");
     $("mainInner").classList.toggle("wide", larga);
   }
 
@@ -4005,6 +4060,139 @@
   }
 
   // ================= RENDER ALL =================
+  // ================= TAB: EXPERIÊNCIA =================
+  // Dados no cadastro do funcionário: expVenc (fim do 1º período) e expProrr (fim da prorrogação), vindos da base geral. Datas = último dia do período.
+  function expDias(iso){ return Math.round((new Date(iso + "T12:00:00") - new Date(todayIso() + "T12:00:00")) / 86400000); }
+  function expSituacao(f){
+    if(!f || (!f.expVenc && !f.expProrr)) return null;
+    var hoje = todayIso();
+    if(f.expVenc && hoje <= f.expVenc) return {fase:"1", fim:f.expVenc, dias:expDias(f.expVenc)};
+    if(f.expProrr && hoje <= f.expProrr) return {fase:"2", fim:f.expProrr, dias:expDias(f.expProrr)};
+    var ult = f.expProrr || f.expVenc; return {fase:"fim", fim:ult, dias:expDias(ult)};
+  }
+  function expPrazoTxt(x){
+    if(x.fase === "fim") return x.dias === 0 ? "encerrou hoje" : "encerrou há " + (-x.dias) + " dia(s)";
+    return x.dias === 0 ? "vence HOJE" : (x.dias === 1 ? "vence amanhã" : "em " + x.dias + " dias");
+  }
+  function expNivel(x){ return x.fase === "fim" ? "ok" : (x.dias <= 7 ? "crit" : (x.dias <= 15 ? "warn" : (x.dias <= 30 ? "aviso" : "ok"))); }
+  function expLista(){
+    var out = [];
+    Object.keys(state.funcionarios).forEach(function(id){
+      var f = state.funcionarios[id];
+      if(f.inativo || !visivelNaVisao(id)) return;
+      var x = expSituacao(f); if(!x) return;
+      out.push({id:id, f:f, x:x});
+    });
+    return out;
+  }
+  function expAtualizarBadge(){
+    var b = $("navExpBadge"); if(!b || !EXPERIENCIA_ATIVO) return;
+    var n = state.obraId ? expLista().filter(function(e){ return e.x.fase !== "fim" && e.x.dias <= 7; }).length : 0;
+    b.style.display = n ? "" : "none"; b.textContent = String(n);
+    b.title = n + " experiência(s) vencendo em até 7 dias";
+  }
+  function expLinhasFiltradas(){
+    var jan = +$("expJanela").value || 30, sit = $("expFiltroSit").value, bq = normName($("expBusca").value);
+    return expLista().filter(function(e){
+      if(sit === "alerta" && !(e.x.fase !== "fim" && e.x.dias <= jan)) return false;
+      if((sit === "1" || sit === "2" || sit === "fim") && e.x.fase !== sit) return false;
+      if(bq && normName(e.f.nome).indexOf(bq) < 0 && normName(e.f.funcao || "").indexOf(bq) < 0) return false;
+      return true;
+    }).sort(function(a, b){
+      var fa = a.x.fase === "fim", fb = b.x.fase === "fim";
+      if(fa !== fb) return fa ? 1 : -1;
+      return fa ? b.x.dias - a.x.dias : a.x.dias - b.x.dias;
+    });
+  }
+  // Decisão da engenharia: vale só para a fase/data atual (se a data mudar na base, volta a "pendente").
+  function expDecisaoVale(f, x){ var d = f && f.expDecisao; return (d && x && d.fim === x.fim && d.fase === x.fase) ? d : null; }
+  var EXP_ACOES = {prorrogar:"Prorrogar", efetivar:"Efetivar", desligar:"Desligar"};
+  async function expSalvarDecisao(fid, acao){
+    var f = state.funcionarios[fid], x = expSituacao(f), msg = $("expMsg");
+    if(!f || !x || x.fase === "fim" || !state.db) return;
+    var val = acao ? {acao:acao, fase:x.fase, fim:x.fim, por:state.email, porNome:(state.perfil && state.perfil.nome) || nomeBonito(state.email), em:new Date().toISOString()} : null;
+    try{
+      await state.db.collection("obras/" + state.obraId + "/funcionarios").doc(fid).update({expDecisao:val});
+      f.expDecisao = val;
+      msg.className = "status-msg show ok"; msg.textContent = acao ? funcName(fid) + ": " + EXP_ACOES[acao] + " registrado." : funcName(fid) + ": decisão removida.";
+    }catch(e){ msg.className = "status-msg show error"; msg.textContent = "Não consegui salvar a decisão: " + ((e && (e.code || e.message)) || "tente de novo."); }
+    renderExperiencia();
+  }
+  // Experiência que termina de 21 a 31 do mês: a movimentação tem de chegar ao DP até o dia 20 desse mês.
+  function expPrazoDP(x){
+    if(x.fase === "fim" || +x.fim.slice(8) < 21) return "";
+    return x.fim.slice(0, 8) + "20";
+  }
+  function expMontarRows(linhas){
+    return linhas.map(function(e){
+      var x = e.x, f = e.f, d = expDecisaoVale(f, x), dp = expPrazoDP(x);
+      var sit = x.fase === "1" ? "1º período" : (x.fase === "2" ? "Prorrogação" : "Encerrada");
+      return {id:e.id, e:e, nome:funcName(e.id), _o_nome:funcName(e.id), adm:f.admissao ? fmtDateBR(f.admissao) : "—", _o_adm:f.admissao || "",
+        venc:f.expVenc ? fmtDateBR(f.expVenc) : "—", _o_venc:f.expVenc || "", prorr:f.expProrr ? fmtDateBR(f.expProrr) : "—", _o_prorr:f.expProrr || "",
+        sit:sit, prazo:expPrazoTxt(x), _o_prazo:x.fase === "fim" ? 100000 - x.dias : x.dias,
+        dec:d ? EXP_ACOES[d.acao] : (x.fase === "fim" ? "—" : "Pendente"), dp:dp ? "até " + fmtDateBR(dp) : "—"};
+    });
+  }
+  function renderExperiencia(){
+    if(!EXPERIENCIA_ATIVO || !$("expTbody")) return;
+    expAtualizarBadge();
+    if(!$("tab-experiencia").classList.contains("active")) return;      // só monta com a aba aberta
+    var jan = +$("expJanela").value || 30, todos = expLista();
+    var em1 = todos.filter(function(e){ return e.x.fase === "1"; }), em2 = todos.filter(function(e){ return e.x.fase === "2"; });
+    var v1 = em1.filter(function(e){ return e.x.dias <= jan; }).length, v2 = em2.filter(function(e){ return e.x.dias <= jan; }).length;
+    var crit = todos.filter(function(e){ return e.x.fase !== "fim" && e.x.dias <= 7; }).length;
+    var semDec = todos.filter(function(e){ return e.x.fase !== "fim" && e.x.dias <= jan && !expDecisaoVale(e.f, e.x); }).length;
+    $("expKpis").innerHTML = kpiCard("1º vencimento em até " + jan + " dias", v1, v1 ? "bad" : "") + kpiCard("Fim da prorrogação em até " + jan + " dias", v2, v2 ? "bad" : "") +
+      kpiCard("⚠️ Vencem em até 7 dias", crit, crit ? "bad" : "") + kpiCard("Sem decisão da engenharia (na janela)", semDec, semDec ? "bad" : "");
+    expXl.rowsTodas = expMontarRows(expLinhasFiltradas());
+    var rows = expAplicar(null), tb = $("expTbody");
+    expAtualizarCabecalho();
+    if(!todos.length){
+      tb.innerHTML = '<tr class="empty-row"><td colspan="8">Nenhum contrato de experiência cadastrado nesta obra. O administrador envia as datas em "Atualizar cadastros (base geral)" (colunas Vencimento Experiência e Prorrogação Experiência).</td></tr>';
+    } else if(!rows.length){
+      tb.innerHTML = '<tr class="empty-row"><td colspan="8">' + (expXl.rowsTodas.length ? "Nenhum funcionário com esses filtros." : "Nada vencendo nos próximos " + jan + " dias com esses filtros.") + "</td></tr>";
+    } else {
+      tb.innerHTML = rows.map(function(r){
+        var e = r.e, x = e.x, nv = expNivel(x), f = e.f, d = expDecisaoVale(f, x), dp = expPrazoDP(x);
+        var cor = x.fase === "fim" ? "fim" : nv;                      // cor da "próxima data" (a que está valendo agora), como no Resumo Mensal
+        var datum = function(iso, ativa){ return ativa ? '<span class="exp-data ' + cor + '">' + fmtDateBR(iso) + "</span>" : fmtDateBR(iso); };
+        var dec;
+        if(x.fase === "fim") dec = d ? EXP_ACOES[d.acao] : "—";
+        else {
+          var ops = ["", x.fase === "1" ? "prorrogar" : null, "efetivar", "desligar"].filter(function(o){ return o !== null; });
+          dec = '<select class="exp-dec" data-exp-dec="' + escapeHtml(e.id) + '">' + ops.map(function(o){ return '<option value="' + o + '"' + ((d ? d.acao : "") === o ? " selected" : "") + ">" + (o ? EXP_ACOES[o] : "— decidir —") + "</option>"; }).join("") + "</select>";
+        }
+        if(d) dec += '<span class="exp-dec-quem">' + escapeHtml(d.porNome || nomeBonito(d.por || "")) + (d.em ? " · " + fmtDateBR(d.em.slice(0, 10)) : "") + "</span>";
+        return '<tr class="' + (nv === "crit" && x.fase !== "fim" ? "exp-crit" : (nv === "warn" && x.fase !== "fim" ? "exp-warn" : "")) + '"><td class="nome"><a href="#" class="nome-link" data-exp-func="' + escapeHtml(e.id) + '">' + escapeHtml(funcName(e.id)) + '</a><span class="func-sub">' + escapeHtml(fmtFuncao(f.funcao) || "—") + "</span></td>" +
+          "<td>" + fmtDateBR(f.admissao) + "</td><td>" + (f.expVenc ? datum(f.expVenc, x.fase === "1") : "—") + "</td><td>" + (f.expProrr ? datum(f.expProrr, x.fase === "2") : "—") + "</td>" +
+          "<td>" + r.sit + '</td><td><span class="exp-pill ' + cor + '">' + (x.fase !== "fim" && (nv === "crit" || nv === "warn") ? "⚠️ " : "") + r.prazo + "</span></td><td>" + dec + "</td>" +
+          "<td>" + (dp ? '<span class="exp-dp-tag">⚠️ até ' + fmtDateBR(dp) + "</span>" : "—") + "</td></tr>";
+      }).join("");
+      Array.prototype.forEach.call(tb.querySelectorAll("[data-exp-func]"), function(a){ a.addEventListener("click", function(ev){ ev.preventDefault(); openOcorrencias(a.getAttribute("data-exp-func")); }); });
+      Array.prototype.forEach.call(tb.querySelectorAll("select[data-exp-dec]"), function(sel){ sel.addEventListener("change", function(){ expSalvarDecisao(sel.getAttribute("data-exp-dec"), sel.value); }); });
+    }
+    $("expRodape").textContent = "As datas são o último dia de cada período; a data colorida é a que está valendo agora (vermelho até 7 dias, laranja até 15, amarelo até 30, verde acima). " + (rows.length ? rows.length + " funcionário(s) listado(s); " : "") + (em1.length + em2.length) + " em experiência nesta obra.";
+  }
+  async function exportarExperiencia(){
+    var msg = $("expMsg"), rows = expAplicar(null); msg.className = "status-msg";
+    if(!rows.length){ msg.className = "status-msg show error"; msg.textContent = "Não há funcionários na lista para exportar."; return; }
+    var obraNome = (state.obras[state.obraId] || {}).nome || "obra", hoje = todayIso(), dt = function(iso){ return iso ? new Date(iso + "T12:00:00") : null; };
+    var cols = [{h:"Nome", w:40}, {h:"Função", w:30}, {h:"Departamento", w:24}, {h:"Admissão", w:12, fmt:"dd/mm/yyyy", al:"center"}, {h:"1º vencimento", w:14, fmt:"dd/mm/yyyy", al:"center"},
+      {h:"Fim da prorrogação", w:18, fmt:"dd/mm/yyyy", al:"center"}, {h:"Situação", w:14, al:"center"}, {h:"Prazo", w:20, al:"center"}, {h:"Decisão da engenharia", w:24, al:"center"}, {h:"Decidido por", w:26}, {h:"Informar ao DP até", w:18, fmt:"dd/mm/yyyy", al:"center"}];
+    var xrows = rows.map(function(r){
+      var e = r.e, f = e.f, x = e.x, d = expDecisaoVale(f, x), dp = expPrazoDP(x);
+      return [funcName(e.id), fmtFuncao(f.funcao) || "", f.departamento || "", dt(f.admissao), dt(f.expVenc), dt(f.expProrr), r.sit, r.prazo, d ? EXP_ACOES[d.acao] : (x.fase === "fim" ? "" : "Pendente"),
+        d ? (d.porNome || nomeBonito(d.por || "")) + (d.em ? " em " + fmtDateBR(d.em.slice(0, 10)) : "") : "", dt(dp)];
+    });
+    var wb = new ExcelJS.Workbook();
+    exportSheet(wb, "Experiência", "CONTROLE DE EXPERIÊNCIA — " + obraNome, "Gerado em " + periodoLabel() + " · " + rows.length + " funcionário(s)", "Lista conforme os filtros da aba (datas = último dia de cada período). A movimentação deve ser informada ao DP até o dia 20 de cada mês.", cols, xrows, {congelar:3});
+    try{
+      var buf = await wb.xlsx.writeBuffer();
+      await saveFile("Experiência - " + obraNome + " - " + hoje + ".xlsx", new Blob([buf], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+      msg.className = "status-msg show ok"; msg.textContent = "Planilha gerada com " + rows.length + " funcionário(s).";
+    }catch(e){ msg.className = "status-msg show error"; msg.textContent = "Não consegui gerar a planilha: " + ((e && e.message) || "tente de novo."); }
+  }
+
   function renderAll(){
     if(!state.obraId) return;
     renderDeptBar();
@@ -4014,6 +4202,7 @@
     renderMensal();
     renderCadastro();
     renderAbonos();
+    renderExperiencia();
     renderRefeicoes();
   }
 
@@ -4213,7 +4402,26 @@
     });
     var bl = $("sabLimparFiltros"); bl.style.display = (n || sabXl.ordem) ? "" : "none"; bl.textContent = "✕ Limpar filtros" + (n ? " (" + n + ")" : "");
   }
-  var xlCtxs = {dia:{est:dia, aplicar:diaAplicar, render:function(){ renderDiario(); }}, cad:{est:cadXl, aplicar:cadAplicar, render:function(){ renderCadastro(); }},
+  var expXl = {rowsTodas:[], filtros:{}, ordem:null, col:null};
+  function expAplicar(exceto){
+    var out = expXl.rowsTodas.filter(function(r){
+      return Object.keys(expXl.filtros).every(function(k){ return k === exceto || !expXl.filtros[k] || expXl.filtros[k][r[k]]; });
+    });
+    var o = expXl.ordem && !exceto ? expXl.ordem : null;
+    if(o) out = out.slice().sort(function(x, y){ return o.dir * xlCmp(o.col, x, y) || xlCmp("nome", x, y); });      // sem ordem escolhida: vale a ordem padrão (vence primeiro)
+    return out;
+  }
+  function expAtualizarCabecalho(){
+    var n = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.xl-btn[data-xl-ctx="exp"]'), function(b){
+      var k = b.getAttribute("data-xl"), on = !!expXl.filtros[k] || !!(expXl.ordem && expXl.ordem.col === k);
+      b.classList.toggle("on", on);
+      b.textContent = expXl.ordem && expXl.ordem.col === k ? (expXl.ordem.dir > 0 ? "▲" : "▼") : (expXl.filtros[k] ? "⧩" : "▾");
+      if(expXl.filtros[k]) n++;
+    });
+    var bl = $("expLimparFiltros"); bl.style.display = (n || expXl.ordem) ? "" : "none"; bl.textContent = "✕ Limpar filtros" + (n ? " (" + n + ")" : "");
+  }
+  var xlCtxs = {exp:{est:expXl, aplicar:expAplicar, render:function(){ renderExperiencia(); }}, dia:{est:dia, aplicar:diaAplicar, render:function(){ renderDiario(); }}, cad:{est:cadXl, aplicar:cadAplicar, render:function(){ renderCadastro(); }},
                 sab:{est:sabXl, aplicar:sabAplicar, render:function(){ renderGrade(); }}};
   var xlCtx = xlCtxs.dia;
   function xlMontar(){
@@ -6835,6 +7043,7 @@
     var fimTempo = f.inativo ? f.demissao : todayIso(), tmp = (f.admissao && fimTempo) ? tempoEntre(f.admissao, fimTempo) : null;
     $("ocorrSub").innerHTML = '<div class="funcao">' + escapeHtml(fmtFuncao(f.funcao) || "Sem função") + "</div>" +
       ((f.feriasIni && f.feriasFim) ? "<div>Férias: " + fmtDateBR(f.feriasIni) + " a " + fmtDateBR(f.feriasFim) + "</div>" : "") +
+      (EXPERIENCIA_ATIVO && (f.expVenc || f.expProrr) ? "<div>Experiência: 1º vencimento " + fmtDateBR(f.expVenc) + " · prorrogação até " + fmtDateBR(f.expProrr) + "</div>" : "") +
       (tmp ? '<div>Tempo de empresa: <span class="tempo">' + fmtTempo(tmp) + "</span>" + (f.inativo ? " (até a demissão)" : "") + "</div>" : (f.inativo && !f.demissao ? "<div>Tempo de empresa: sem data de demissão</div>" : "")) +
       "<div>" + (f.admissao ? "Admissão " + fmtDateBR(f.admissao) + " · " : "") + (f.inativo ? "Inativo" : "Ativo") + (f.demissao ? " · Demissão " + fmtDateBR(f.demissao) : "") +
       (anteriores.length ? " · Vínculo anterior: " + escapeHtml(anteriores.join("; ")) : "") + "</div>";
@@ -6959,7 +7168,9 @@
       (rows[i]||[]).forEach(function(v, j){
         if(typeof v !== "string") return;
         var u = stripAccents(v).toLowerCase().trim();
-        if(u.indexOf("ferias")>=0 && u.indexOf("inicio")>=0) c.feriasIni = j;
+        if(u.indexOf("experiencia")>=0 && u.indexOf("vencim")>=0) c.expVenc = j;
+        else if(u.indexOf("experiencia")>=0 && u.indexOf("prorrog")>=0) c.expProrr = j;
+        else if(u.indexOf("ferias")>=0 && u.indexOf("inicio")>=0) c.feriasIni = j;
         else if(u.indexOf("ferias")>=0 && /\bfim\b/.test(u)) c.feriasFim = j;
         else if(u.indexOf("nome da empresa")>=0) c.empresa = j;
         else if(u.indexOf("nome do funcion")>=0) c.nome = j;
@@ -6972,6 +7183,7 @@
     }
     if(h<0) throw new Error('não encontrei as colunas "Nome da Empresa" e "Nome do Funcionário" — este arquivo é a base geral de funcionários?');
     if(col.feriasIni==null || col.feriasFim==null) col.feriasIni = col.feriasFim = null;      // só vale com as duas colunas
+    if(!EXPERIENCIA_ATIVO || col.expVenc==null || col.expProrr==null) col.expVenc = col.expProrr = null;
     var dt = function(v){
       if(typeof v === "number" && v>20000 && v<80000) return excelSerialToIso(v);
       if(typeof v === "string"){ var m = v.match(/(\d{2})\/(\d{2})\/(\d{4})/); if(m) return m[3]+"-"+m[2]+"-"+m[1]; }
@@ -6987,6 +7199,8 @@
       if(/^\d+$/.test(mat) && mat.length < 6) mat = ("000000"+mat).slice(-6);
       out.push({empresaNome:emp, nome:nome, matricula:mat, funcao:txt(dr, col.funcao),
                 admissao: col.admissao!=null ? dt(dr[col.admissao]) : null, demissao: col.demissao!=null ? dt(dr[col.demissao]) : null,
+                expLidas: col.expVenc!=null && col.expProrr!=null,
+                expVenc: col.expVenc!=null ? dt(dr[col.expVenc]) : null, expProrr: col.expProrr!=null ? dt(dr[col.expProrr]) : null,
                 feriasLidas: col.feriasIni!=null && col.feriasFim!=null,
                 feriasIni: col.feriasIni!=null ? dt(dr[col.feriasIni]) : null, feriasFim: col.feriasFim!=null ? dt(dr[col.feriasFim]) : null});
     }
@@ -6997,7 +7211,7 @@
   function diffBase(funcs, rows){
     return comFuncionarios(funcs, function(){
       marcarHomonimosLista(rows);
-      var novos = [], dados = [], demissoes = [], reativar = [], ferias = [], nomesDiferentes = 0, ok = 0, tomados = {};
+      var novos = [], dados = [], demissoes = [], reativar = [], ferias = [], exp = [], nomesDiferentes = 0, ok = 0, tomados = {};
       rows.forEach(function(r){
         var fid = matchFuncionario(r.nome, r.matricula, r.homonimo);
         if(fid && r.homonimo && tomados[fid]) fid = null;
@@ -7012,6 +7226,9 @@
         if(!fid){ novos.push(r); return; }
         tomados[fid] = true;
         var d = funcs[fid], upd = {}, motivos = [];
+        if(r.expLidas){        // experiência (vencimento + prorrogação): a base substitui o cadastro; vazio = limpa
+          if((d.expVenc || null) !== (r.expVenc || null) || (d.expProrr || null) !== (r.expProrr || null)) exp.push({fid:fid, nome:d.nome, venc:r.expVenc || null, prorr:r.expProrr || null});
+        }
         if(r.feriasLidas){        // período de férias da base (um por pessoa): substitui o que está no cadastro; vazio na base = limpa
           var fi = (r.feriasIni && r.feriasFim && r.feriasIni <= r.feriasFim) ? r.feriasIni : null, ff = fi ? r.feriasFim : null;
           if((d.feriasIni || null) !== fi || (d.feriasFim || null) !== ff) ferias.push({fid:fid, nome:d.nome, ini:fi, fim:ff});
@@ -7029,7 +7246,7 @@
       });
       var foraBase = Object.keys(funcs).filter(function(id){ return !tomados[id] && !funcs[id].inativo; })
         .map(function(id){ return {fid:id, nome:funcs[id].nome}; });
-      return {novos:novos, dados:dados, demissoes:demissoes, reativar:reativar, ferias:ferias, foraBase:foraBase, ok:ok, nomesDiferentes:nomesDiferentes};
+      return {novos:novos, dados:dados, demissoes:demissoes, reativar:reativar, ferias:ferias, exp:exp, foraBase:foraBase, ok:ok, nomesDiferentes:nomesDiferentes};
     });
   }
 
@@ -7057,7 +7274,7 @@
     return plano;
   }
 
-  var baseGeral = {plano:null, aplicado:false, opts:{novosDemitidos:true, atualizar:true, ferias:true, demissoes:true, reativar:false, foraBase:false}};
+  var baseGeral = {plano:null, aplicado:false, opts:{novosDemitidos:true, atualizar:true, ferias:true, experiencia:true, demissoes:true, reativar:false, foraBase:false}};
   var BASE_OPCOES = [
     ["novosDemitidos", "Cadastrar também os demitidos que ainda não estão no cadastro (como inativos, com a data de demissão)"],
     ["atualizar", "Atualizar função e admissão de quem já existe e preencher a matrícula que estiver vazia"],
@@ -7066,6 +7283,7 @@
     ["reativar", "Reativar quem está inativo no sistema mas ativo na base"],
     ["foraBase", "Inativar os ativos do sistema que NÃO aparecem na base (use só se a base for completa)"]
   ];
+  if(EXPERIENCIA_ATIVO) BASE_OPCOES.splice(2, 0, ["experiencia", "Atualizar vencimento e prorrogação da experiência (colunas Vencimento/Prorrogação Experiência; alimenta a aba Experiência)"]);
   function renderOpcoesBase(){
     var o = baseGeral.opts;
     $("baseOpcoes").innerHTML = '<div style="margin:4px 0 6px;font-size:12.5px;font-weight:600;">O que aplicar ao enviar o arquivo</div>' + BASE_OPCOES.map(function(d){
@@ -7084,6 +7302,7 @@
       demissoes: o.demissoes ? d.demissoes.length : 0,
       reativar: o.reativar ? d.reativar.length : 0,
       ferias: o.ferias ? d.ferias.length : 0,
+      exp: o.experiencia ? d.exp.length : 0,
       foraBase: o.foraBase ? d.foraBase.length : 0
     };
   }
@@ -7098,30 +7317,31 @@
   function renderPlanoBase(){
     var plano = baseGeral.plano, box = $("basePlano"), o = baseGeral.opts;
     if(!plano){ box.innerHTML = ""; return; }
-    var tot = {novos:0, dados:0, ferias:0, demissoes:0, reativar:0, foraBase:0, obras:0, criar:0};
+    var tot = {novos:0, dados:0, ferias:0, exp:0, demissoes:0, reativar:0, foraBase:0, obras:0, criar:0};
     var linhas = plano.map(function(it, i){
       if(it.semObra){
-        return '<tr class="off"><td></td><td>'+escapeHtml(it.nome)+'</td><td class="num">'+it.rows.length+'</td><td colspan="7"><span class="lote-tag lote-err">empresa fora da lista do sistema — ignorada</span></td></tr>';
+        return '<tr class="off"><td></td><td>'+escapeHtml(it.nome)+'</td><td class="num">'+it.rows.length+'</td><td colspan="' + (EXPERIENCIA_ATIVO ? 8 : 7) + '"><span class="lote-tag lote-err">empresa fora da lista do sistema — ignorada</span></td></tr>';
       }
       var c = contagensBase(it);
-      if(it.incluir){ tot.novos += c.novos; tot.dados += c.dados; tot.ferias += c.ferias; tot.demissoes += c.demissoes; tot.reativar += c.reativar; tot.foraBase += c.foraBase; tot.obras++; if(it.criarObra) tot.criar++; }
+      if(it.incluir){ tot.novos += c.novos; tot.dados += c.dados; tot.ferias += c.ferias; tot.exp += c.exp; tot.demissoes += c.demissoes; tot.reativar += c.reativar; tot.foraBase += c.foraBase; tot.obras++; if(it.criarObra) tot.criar++; }
       var d = it.diff;
       var det = listaBase("Novos", d.novos.filter(function(r){ return !r.demissao || o.novosDemitidos; }), function(r){ return [r.nome, (r.funcao||"—")+(r.admissao?" · "+fmtDateBR(r.admissao):"")+(r.demissao?" · demitido "+fmtDateBR(r.demissao):"")]; })+
         listaBase("Dados a atualizar", d.dados, function(x){ return [x.nome, x.motivos.join(", ")]; })+
         listaBase("Férias", o.ferias ? d.ferias : [], function(x){ return [x.nome, x.ini ? fmtDateBR(x.ini) + " a " + fmtDateBR(x.fim) : "sem férias (limpar)"]; })+
+        listaBase("Experiência", o.experiencia ? d.exp : [], function(x){ return [x.nome, x.venc ? "1º venc. " + fmtDateBR(x.venc) + (x.prorr ? " · prorrog. " + fmtDateBR(x.prorr) : "") : "sem experiência (limpar)"]; })+
         listaBase("Demissões", d.demissoes, function(x){ return [x.nome, fmtDateBR(x.demissao)+(x.jaInativo?" (já inativo, só a data)":"")]; })+
         listaBase("Inativos no sistema, ativos na base", d.reativar, function(x){ return [x.nome, "reativar?"]; })+
         listaBase("Ativos no sistema, fora da base", d.foraBase, function(x){ return [x.nome, "possível desligamento"]; });
       return '<tr class="'+(it.incluir?'':'off')+'"><td><input type="checkbox" data-baseemp="'+i+'"'+(it.incluir?' checked':'')+(baseGeral.aplicado ? ' disabled' : '')+'></td>'+
         '<td>'+escapeHtml(it.nome)+(det ? '<details><summary>ver detalhes</summary><div style="min-width:420px;">'+det+'</div></details>' : '')+
           (d.nomesDiferentes ? '<div class="lote-aviso">'+d.nomesDiferentes+' pessoa(s) achada(s) pela matrícula com o nome escrito diferente</div>' : '')+'</td>'+
-        '<td class="num">'+it.rows.length+'</td><td class="num">'+c.novos+'</td><td class="num">'+c.dados+'</td><td class="num">'+c.ferias+'</td><td class="num">'+c.demissoes+'</td><td class="num">'+c.reativar+'</td><td class="num">'+c.foraBase+'</td>'+
+        '<td class="num">'+it.rows.length+'</td><td class="num">'+c.novos+'</td><td class="num">'+c.dados+'</td><td class="num">'+c.ferias+'</td>'+(EXPERIENCIA_ATIVO ? '<td class="num">'+c.exp+'</td>' : '')+'<td class="num">'+c.demissoes+'</td><td class="num">'+c.reativar+'</td><td class="num">'+c.foraBase+'</td>'+
         '<td>'+(it.criarObra ? '<span class="lote-tag lote-chg">obra será criada</span>' : '<span class="lote-tag lote-ok">obra existente</span>')+'</td></tr>';
     }).join("");
-    var escritas = tot.novos + tot.dados + tot.ferias + tot.demissoes + tot.reativar + tot.foraBase;
+    var escritas = tot.novos + tot.dados + tot.ferias + tot.exp + tot.demissoes + tot.reativar + tot.foraBase;
     box.innerHTML =
-      '<div class="lote-wrap" style="margin-top:14px;"><table><thead><tr><th></th><th>Empresa / obra</th><th>Na base</th><th>Novos</th><th>Atualizar</th><th>Férias</th><th>Demissões</th><th>Reativar</th><th>Fora da base</th><th>Situação</th></tr></thead><tbody>'+linhas+'</tbody></table></div>'+
-      '<p class="lote-resumo">Total: <b>'+tot.novos+'</b> novo(s), <b>'+tot.dados+'</b> atualização(ões), <b>'+tot.ferias+'</b> férias, <b>'+tot.demissoes+'</b> demissão(ões), <b>'+tot.reativar+'</b> reativação(ões), <b>'+tot.foraBase+'</b> inativação(ões) por estar fora da base — em '+tot.obras+' obra(s)'+(tot.criar?' ('+tot.criar+' será(ão) criada(s))':'')+'.</p>'+
+      '<div class="lote-wrap" style="margin-top:14px;"><table><thead><tr><th></th><th>Empresa / obra</th><th>Na base</th><th>Novos</th><th>Atualizar</th><th>Férias</th>'+(EXPERIENCIA_ATIVO ? '<th>Experiência</th>' : '')+'<th>Demissões</th><th>Reativar</th><th>Fora da base</th><th>Situação</th></tr></thead><tbody>'+linhas+'</tbody></table></div>'+
+      '<p class="lote-resumo">Total: <b>'+tot.novos+'</b> novo(s), <b>'+tot.dados+'</b> atualização(ões), <b>'+tot.ferias+'</b> férias, '+(EXPERIENCIA_ATIVO ? '<b>'+tot.exp+'</b> experiência, ' : '')+'<b>'+tot.demissoes+'</b> demissão(ões), <b>'+tot.reativar+'</b> reativação(ões), <b>'+tot.foraBase+'</b> inativação(ões) por estar fora da base — em '+tot.obras+' obra(s)'+(tot.criar?' ('+tot.criar+' será(ão) criada(s))':'')+'.</p>'+
       (baseGeral.aplicado ? '<p class="panel-hint" style="margin:6px 0 0;">✓ Aplicado: é o que foi gravado nesta base (as colunas mostram o que mudou em cada empresa).</p>' : (escritas ? '' : '<p class="panel-hint" style="margin:6px 0 0;">Nada a atualizar com as opções marcadas.</p>'));
     Array.prototype.forEach.call(box.querySelectorAll("input[data-baseopt]"), function(el){
       el.addEventListener("change", function(){ o[el.getAttribute("data-baseopt")] = el.checked; renderPlanoBase(); });
@@ -7164,7 +7384,7 @@
     var alvo = plano.filter(function(it){ return it.incluir && !it.semObra; });
     var btn = $("btnAplicarBase"); if(btn) btn.disabled = true;
     var agora = new Date().toISOString();
-    var tot = {novos:0, atualizados:0, ferias:0, demissoes:0, reativados:0, inativados:0, obras:0, pendNao:0, pendDesl:0}, falhas = [];
+    var tot = {novos:0, atualizados:0, ferias:0, exp:0, demissoes:0, reativados:0, inativados:0, obras:0, pendNao:0, pendDesl:0}, falhas = [];
     for(var i=0;i<alvo.length;i++){
       var it = alvo[i];
       statusEl.className = "status-msg show info";
@@ -7188,6 +7408,7 @@
           var novoDoc = {nome:r.nome, funcao:r.funcao||"", admissao:r.admissao||null, matricula:r.matricula||"",
             inativo:!!r.demissao, demissao:r.demissao||null, criadoEm:agora, criadoPor:state.email, origem:"base-geral"};
           if(o.ferias && r.feriasLidas && r.feriasIni && r.feriasFim && r.feriasIni <= r.feriasFim){ novoDoc.feriasIni = r.feriasIni; novoDoc.feriasFim = r.feriasFim; }
+          if(o.experiencia && r.expLidas && (r.expVenc || r.expProrr)){ novoDoc.expVenc = r.expVenc || null; novoDoc.expProrr = r.expProrr || null; }
           writes.push(col.doc(id).set(novoDoc));
           tot.novos++;
         });
@@ -7197,6 +7418,7 @@
         if(o.foraBase) d.foraBase.forEach(function(c){ writes.push(col.doc(c.fid).update(Object.assign({inativo:true, inativadoEm:agora}, porMim))); Object.assign(mapa[c.fid] || {}, {inativo:true}); tot.inativados++; });
         var wf = [];
         if(o.ferias) d.ferias.forEach(function(c){ wf.push(col.doc(c.fid).update(Object.assign({feriasIni:c.ini, feriasFim:c.fim}, porMim))); Object.assign(mapa[c.fid] || {}, {feriasIni:c.ini, feriasFim:c.fim}); tot.ferias++; });
+        if(o.experiencia) d.exp.forEach(function(c){ wf.push(col.doc(c.fid).update(Object.assign({expVenc:c.venc, expProrr:c.prorr}, porMim))); Object.assign(mapa[c.fid] || {}, {expVenc:c.venc, expProrr:c.prorr}); tot.exp++; });
         for(var k=0;k<writes.length;k+=150) await Promise.all(writes.slice(k, k+150));
         for(var k2=0;k2<wf.length;k2+=150) await Promise.all(wf.slice(k2, k2+150));
         if(writes.length){
@@ -7208,7 +7430,7 @@
       }
     }
     statusEl.className = "status-msg show " + (falhas.length ? "error" : "ok");
-    statusEl.textContent = tot.novos + " novo(s), " + tot.atualizados + " atualizado(s), " + tot.ferias + " com férias atualizadas, " + tot.demissoes + " demissão(ões), " + tot.reativados + " reativado(s), " + tot.inativados + " inativado(s)" +
+    statusEl.textContent = tot.novos + " novo(s), " + tot.atualizados + " atualizado(s), " + tot.ferias + " com férias atualizadas, " + (EXPERIENCIA_ATIVO ? tot.exp + " com experiência atualizada, " : "") + tot.demissoes + " demissão(ões), " + tot.reativados + " reativado(s), " + tot.inativados + " inativado(s)" +
       (tot.obras ? ", " + tot.obras + " obra(s) criada(s)" : "") + "." +
       ((tot.pendNao || tot.pendDesl) ? " Pendências do ponto resolvidas: " + tot.pendNao + " não encontrado(s)/admissão e " + tot.pendDesl + " \"ativo que sumiu\"." : "") + (falhas.length ? " Falhou em: " + falhas.join("; ") + "." : "");
     baseGeral.aplicado = true; renderPlanoBase(); $("fileBase").value = "";
@@ -7216,6 +7438,7 @@
 
   function openBaseGeral(){
     if(!isAdmin()) return;
+    $("baseColsExp").textContent = EXPERIENCIA_ATIVO ? " / Vencimento Experiência / Prorrogação Experiência" : "";
     baseGeral.plano = null; baseGeral.aplicado = false; $("basePlano").innerHTML = ""; $("fileBase").value = "";
     $("baseStatus").className = "status-msg";
     renderOpcoesBase();
@@ -7233,7 +7456,7 @@
       if(!rows.length) throw new Error("não encontrei funcionários no arquivo.");
       baseGeral.aplicado = false;
       baseGeral.plano = await planejarBase(rows);
-      var esc = baseGeral.plano.filter(function(it){ return it.incluir && !it.semObra; }).reduce(function(t, it){ var c = contagensBase(it); return t + c.novos + c.dados + c.ferias + c.demissoes + c.reativar + c.foraBase; }, 0);
+      var esc = baseGeral.plano.filter(function(it){ return it.incluir && !it.semObra; }).reduce(function(t, it){ var c = contagensBase(it); return t + c.novos + c.dados + c.ferias + c.exp + c.demissoes + c.reativar + c.foraBase; }, 0);
       statusEl.className = "status-msg show ok";
       statusEl.textContent = rows.length + " funcionário(s) na base, " + baseGeral.plano.length + " empresa(s). " + (esc ? "Aplicando " + esc + " alteração(ões)..." : "Nada a atualizar.");
       if(esc) await aplicarBase(); else renderPlanoBase();
@@ -8154,6 +8377,10 @@
   $("modalPonto").addEventListener("click", function(ev){ if(ev.target === this) this.classList.remove("show"); });
   $("novidadesOk").addEventListener("click", fecharNovidades);
   $("btnSino").addEventListener("click", abrirNotificacoes);
+  ["expFiltroSit", "expJanela"].forEach(function(id){ $(id).addEventListener("change", renderExperiencia); });
+  $("expBusca").addEventListener("input", renderExperiencia);
+  $("expExportar").addEventListener("click", exportarExperiencia);
+  $("expLimparFiltros").addEventListener("click", function(){ expXl.filtros = {}; expXl.ordem = null; xlFechar(); renderExperiencia(); });
   $("notificacoesFechar").addEventListener("click", function(){ $("modalNotificacoes").classList.remove("show"); });
   $("modalNotificacoes").addEventListener("click", function(ev){ if(ev.target === this) this.classList.remove("show"); });
   $("modalNovidades").addEventListener("click", function(ev){ if(ev.target === this) fecharNovidades(); });
@@ -8568,6 +8795,7 @@
       $("app").classList.toggle("tab-global", btn.getAttribute("data-tab") === "usuarios" || btn.getAttribute("data-tab") === "abonos" || btn.getAttribute("data-tab") === "refeicoes");
       if(btn.getAttribute("data-tab") === "usuarios") iniciarUsuarios();
       if(btn.getAttribute("data-tab") === "refeicoes") renderRefeicoes();
+      if(btn.getAttribute("data-tab") === "experiencia") renderExperiencia();
       if(btn.getAttribute("data-tab") === "abonos" && state.obraId && abnNivel() === "solicitacao"){ abnMarcarVisto(); abnAtualizarBadge(); }
       ajustarLarguraPagina();
     });
