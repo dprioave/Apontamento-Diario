@@ -1786,9 +1786,13 @@
     var p = periodo(prefix);
     $("mes"+prefix).value = p.ehMes ? p.fim.slice(0,7) : "";
   }
-  // Jornada usada pra converter cada dia de ausência em horas: seg–qui 9h, sex 8h. Sábado e domingo
-  // contam 0h (a jornada informada não cobre fim de semana) — ajustar aqui se mudar. Índice = getDay().
-  var HORAS_POR_DIA_SEMANA = [0,9,9,9,9,8,0];
+  // Jornada usada pra converter cada dia de ausência em horas. Sábado e domingo contam 0h. Índice = getDay().
+  // Até 15/12/2026: 44h (seg–qui 9h, sex 8h). A partir de 16/12/2026 (acordo sindical, EC 141/2026): 42h = seg e ter 9h, qua–sex 8h.
+  var HORAS_POR_DIA_SEMANA_ANTIGA = [0,9,9,9,9,8,0];
+  var HORAS_POR_DIA_SEMANA = [0,9,9,8,8,8,0];
+  var JORNADA_42H_DESDE = "2026-12-16";
+  function horasDiaSemana(iso){ return (iso >= JORNADA_42H_DESDE ? HORAS_POR_DIA_SEMANA : HORAS_POR_DIA_SEMANA_ANTIGA)[new Date(iso + "T12:00:00").getDay()] || 0; }
+  var JORNADA_TXT = "seg e ter 9h, qua a sex 8h desde 16/12/2026 (antes: seg–qui 9h, sex 8h)";
 
   // ---------- Feriados por cidade da obra ----------
   // Mesmos dados já confirmados (com fonte oficial) no Hora Homem Trabalhada: nacionais + estadual de PE
@@ -1872,10 +1876,10 @@
   }
   function feriadoDoDia(iso){ return feriadosDoAno(+iso.slice(0,4), cidadeDaObra())[iso] || null; }
 
-  // Horas de um dia: seg–qui 9h, sex 8h; fim de semana e feriado (da cidade da obra) = 0h.
+  // Horas de um dia (ver horasDiaSemana); fim de semana e feriado (da cidade da obra) = 0h.
   function horasDoDia(iso){
     if(feriadoDoDia(iso) || feriasColetivasDoDia(iso)) return 0;
-    return HORAS_POR_DIA_SEMANA[new Date(iso+"T00:00:00").getDay()];
+    return horasDiaSemana(iso);
   }
   // Dias e horas de ausência (qualquer código) de um funcionário dentro de uma lista de datas.
   function totaisAusenciaDias(fid, dias, semFolga){
@@ -1925,7 +1929,7 @@
   function textoRegraHoras(p){
     var cidade = cidadeDaObra();
     var feriados = p.dias.filter(function(iso){ return feriadoDoDia(iso); }).map(function(iso){ return fmtDateBR(iso).slice(0,5); });
-    return "Horas: cada dia de ausência vale 9h de segunda a quinta e 8h na sexta; sábado, domingo e feriados não contam horas. "+
+    return "Horas: cada dia de ausência vale " + JORNADA_TXT + "; sábado, domingo e feriados não contam horas. "+
       "Feriados considerados: nacionais, estadual (PE)"+(cidade ? ", municipais de "+cidade : " (cidade desta empresa não mapeada: sem municipais)")+" e o da convenção coletiva (3ª segunda-feira de outubro). "+
       (feriados.length ? "Feriados neste período: "+feriados.join(", ")+". " : "Nenhum feriado neste período. ")+
       (FERIAS_COLETIVAS.some(function(f){ return f.empresas.indexOf(normName((state.obras[state.obraId] || {}).nome || "").replace(/\.+$/, "")) >= 0; }) ? "Férias coletivas (28/12/2026 a 10/01/2027) ficam fora da contagem de dias. " : "")+
@@ -2715,7 +2719,16 @@
   // Para avisar de algo novo: acrescente um item aqui com um id novo. Quem já viu (neste navegador) não vê de novo.
   var NOVIDADES = [
     // fixo:true = reaparece em TODO login, mesmo depois de lido, até o DP pedir para tirar (aí é só apagar o "fixo:true" daqui; o aviso continua no histórico do sino).
-    {id:"2026-12-15-comunicado-jornada-42h", tipo:"comunicado", fixo:true, titulo:"Comunicado urgente: jornada laboral passa de 44h para 42h",
+    // fixoAte:"AAAA-MM-DD" = deixa de ser fixo depois dessa data (inclusive); depois disso só aparece uma vez para quem ainda não leu.
+    {id:"2026-12-16-comunicado-acordo-sindical", tipo:"comunicado", fixo:true, fixoAte:"2026-12-21", titulo:"Comunicado: acordo sindical oficializado — novo horário de trabalho",
+     html:"<p>O <b>SINTRAINCOM/PE (Bate Estaca)</b> comunicou oficialmente, em <b>16/12/2026</b>, o entendimento firmado com o <b>SINDUSCON-PE</b> sobre a jornada semanal (<b>Emenda Constitucional nº 141/2026</b>). Vale <b>a partir de 16/12/2026</b>.</p>" +
+          "<p><b>Novo horário das obras</b>, com 1 hora de intervalo para repouso e alimentação:</p>" +
+          "<ul style=\"margin:4px 0 10px 18px;padding:0;\"><li><b>Segunda e terça-feira:</b> das <b>7h às 17h</b></li><li><b>Quarta, quinta e sexta-feira:</b> das <b>7h às 16h</b></li></ul>" +
+          "<p>Isso fecha as <b>42 horas semanais</b> e <b>substitui o horário provisório</b> do comunicado anterior (7h às 12h e 13h às 16h24).</p>" +
+          "<p>Nas <b>obras públicas</b>, conforme o comunicado do sindicato, a redução da carga horária segue após o aditamento com o ente público.</p>" +
+          "<p>O <b>ponto (Secullum) e o Apontamento Diário já usam o novo horário a partir de 16/12/2026</b>; os dias anteriores continuam apurados pelo horário antigo.</p>"}
+    // semPopup:true = substituído por outro comunicado: não abre mais na tela de entrada, fica só no histórico do sino.
+    ,{id:"2026-12-15-comunicado-jornada-42h", tipo:"comunicado", semPopup:true, titulo:"Comunicado urgente: jornada laboral passa de 44h para 42h",
      html:"<p><b>A partir de quarta-feira, 16/12/2026</b>, a jornada laboral semanal passa de <b>44h para 42h</b>, de segunda a sexta, em atendimento à <b>Emenda Constitucional nº 141/2026</b>.</p>" +
           "<p>Os novos horários seguem a recomendação do <b>SINDUSCON/PE (Circular nº 026/2026)</b>, que orienta jornadas de <b>8h24</b> de segunda a sexta, conforme a medida cautelar do Supremo Tribunal Federal.</p>" +
           "<p><b>Canteiro de obras</b>, de segunda a sexta: <b>7h às 12h e 13h às 16h24</b>.</p>" +
@@ -2793,7 +2806,8 @@
   function mostrarNovidades(){
     if(!state.email || $("modalTrocarSenha").classList.contains("show")) return;
     var v = novidadesVistas();
-    novidadesAtuais = novidadesDoUsuario().filter(function(n){ return n.fixo || v.indexOf(n.id) < 0; }).sort(function(a, b){ return (b.tipo === "comunicado" ? 1 : 0) - (a.tipo === "comunicado" ? 1 : 0); });      // comunicados urgentes primeiro
+    var hoje = todayIso();
+    novidadesAtuais = novidadesDoUsuario().filter(function(n){ return !n.semPopup && ((n.fixo && (!n.fixoAte || hoje <= n.fixoAte)) || v.indexOf(n.id) < 0); }).sort(function(a, b){ return (b.tipo === "comunicado" ? 1 : 0) - (a.tipo === "comunicado" ? 1 : 0); });      // comunicados urgentes primeiro
     atualizarSino();
     if(!novidadesAtuais.length) return;
     var temCom = novidadesAtuais.some(function(n){ return n.tipo === "comunicado"; });
@@ -5064,7 +5078,7 @@
     var FIRST_COL = 2, lastCol = FIRST_COL + 1 + nCod + 4; // margem + nome + função + códigos + total dias + total horas + carga + %
 
     var headerRow = buildExportHeader(ws, "RESUMO MENSAL DE AUSÊNCIAS — "+obraNome, (dados.ehMes?"Competência — ":"Período: ")+dados.label+" · Gerado em "+periodoLabel(),
-      "Funcionários ativos: "+dados.ativos.length+"  |  Horas úteis (soma de todos os funcionários): "+dados.cargaGeral+"h  |  Total de ausências: "+dados.somaTotal+" dia(s) = "+dados.somaTotalH+"h ("+fmtPct(dados.somaTotalH, dados.cargaGeral)+" da carga)  |  Horas: seg–qui 9h, sex 8h, sáb/dom/feriados 0h"+(cidadeDaObra() ? " · feriados de "+cidadeDaObra() : ""), lastCol);
+      "Funcionários ativos: "+dados.ativos.length+"  |  Horas úteis (soma de todos os funcionários): "+dados.cargaGeral+"h  |  Total de ausências: "+dados.somaTotal+" dia(s) = "+dados.somaTotalH+"h ("+fmtPct(dados.somaTotalH, dados.cargaGeral)+" da carga)  |  Horas: "+JORNADA_TXT+", sáb/dom/feriados 0h"+(cidadeDaObra() ? " · feriados de "+cidadeDaObra() : ""), lastCol);
 
     ws.getColumn(1).width = 1.8;
     ws.getColumn(FIRST_COL).width = 30;
@@ -5150,7 +5164,7 @@
 
     var emHoras = $("modoResumo").value === "horas";
     doc.setTextColor(107,115,120); doc.setFontSize(9);
-    doc.text("Horas úteis (todos os funcionários): "+dados.cargaGeral+"h  ·  Total: "+dados.somaTotal+" dia(s) de ausência = "+dados.somaTotalH+"h ("+fmtPct(dados.somaTotalH, dados.cargaGeral)+" da carga)  ·  Horas: seg–qui 9h, sex 8h, sáb/dom/feriados 0h"+(cidadeDaObra() ? " · feriados de "+cidadeDaObra() : ""), 24, 64);
+    doc.text("Horas úteis (todos os funcionários): "+dados.cargaGeral+"h  ·  Total: "+dados.somaTotal+" dia(s) de ausência = "+dados.somaTotalH+"h ("+fmtPct(dados.somaTotalH, dados.cargaGeral)+" da carga)  ·  Horas: "+JORNADA_TXT+", sáb/dom/feriados 0h"+(cidadeDaObra() ? " · feriados de "+cidadeDaObra() : ""), 24, 64);
     var head = [["Funcionário","Função"].concat(CODES_RESUMO.map(function(c){ return CODE_META[c].label + (emHoras ? " (h)" : ""); })).concat(["Total dias","Total horas","Carga (h)","% da carga"])];
     var body = dados.rows.map(function(row){
       return [row.nome, row.funcao].concat(CODES_RESUMO.map(function(c){ return String(emHoras ? row.h[c] : row.t[c]); })).concat([String(row.soma), String(row.somaH), String(row.carga), fmtPct(row.somaH, row.carga)]);
@@ -5492,7 +5506,7 @@
   // gravar. Reflete exatamente o que montarPayloadDia() vai fazer: entradas manuais são mantidas (na sincronização automática, só as feitas hoje),
   // o resto é substituído.
   // Rio Ave Investimentos e Rio Ave Subholding (bancos Pro do Secullum): o ATRASO/FALTAS do relatório soma o que falta para fechar a jornada.
-  //  1) atraso igual à jornada do dia (seg–qui 9h, sex 8h) = falta de dia inteiro -> código F (e sem atraso);
+  //  1) atraso igual à jornada do dia (horasDiaSemana) = falta de dia inteiro -> código F (e sem atraso);
   //  2) dia com a última marcação em aberto (entrada sem saída): o "atraso" é só o que faltava para completar a jornada -> não é atraso.
   // Só para dias já passados (hoje ainda pode ter ponto a bater). Idempotente: marca o pend e pode ser chamado várias vezes.
   function empresaRegraEscritorio(){
@@ -5507,7 +5521,7 @@
   function aplicarRegraAtrasoEscritorio(pend, iso){
     if(!pend || pend._regraEsc || !iso || iso >= todayIso() || !empresaRegraEscritorio()) return;
     pend._regraEsc = true;
-    var jornada = (HORAS_POR_DIA_SEMANA[new Date(iso + "T12:00:00").getDay()] || 0) * 60;
+    var jornada = horasDiaSemana(iso) * 60;
     (pend.pessoas || []).forEach(function(p){
       if(p.codigo || !p.horas || !(p.horas.a > 0)) return;
       if(jornada > 0 && p.horas.a >= jornada){
@@ -6070,7 +6084,7 @@
     p.dias.forEach(function(iso){
       thead += '<th class="weekday-row '+clsDia(iso)+'"'+tituloDia(iso)+'>'+weekdayLabel(iso)+"</th>";
     });
-    thead += '<th class="col-total" rowspan="2" title="Dias de ausência no período">Dias</th><th class="col-total" rowspan="2" title="Horas de ausência no período (seg–qui 9h, sex 8h; sem fins de semana e feriados)">Horas</th><th class="col-total" rowspan="2" title="Horas de ausência ÷ carga horária do período">%</th><th class="col-total" rowspan="2" title="Total de horas extras no período">Extras</th><th class="col-total" rowspan="2" title="Total de atrasos e saídas antecipadas no período (dias já encerrados)">Atrasos</th>';
+    thead += '<th class="col-total" rowspan="2" title="Dias de ausência no período">Dias</th><th class="col-total" rowspan="2" title="Horas de ausência no período (seg e ter 9h, qua a sex 8h desde 16/12/2026; antes seg–qui 9h, sex 8h; sem fins de semana e feriados)">Horas</th><th class="col-total" rowspan="2" title="Horas de ausência ÷ carga horária do período">%</th><th class="col-total" rowspan="2" title="Total de horas extras no período">Extras</th><th class="col-total" rowspan="2" title="Total de atrasos e saídas antecipadas no período (dias já encerrados)">Atrasos</th>';
     thead += "</tr><tr>";
     p.dias.forEach(function(iso3){
       thead += '<th class="'+clsDia(iso3)+'"'+tituloDia(iso3)+'>'+rotuloDia(iso3, p.multiMes)+"</th>";
