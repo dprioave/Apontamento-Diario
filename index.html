@@ -2697,7 +2697,8 @@
   // ===== Avisos de novidade (aparecem uma vez para cada pessoa, no 1º login depois da atualização) =====
   // Para avisar de algo novo: acrescente um item aqui com um id novo. Quem já viu (neste navegador) não vê de novo.
   var NOVIDADES = [
-    {id:"2026-12-15-comunicado-jornada-42h", tipo:"comunicado", titulo:"Comunicado urgente: jornada laboral passa de 44h para 42h",
+    // fixo:true = reaparece em TODO login, mesmo depois de lido, até o DP pedir para tirar (aí é só apagar o "fixo:true" daqui; o aviso continua no histórico do sino).
+    {id:"2026-12-15-comunicado-jornada-42h", tipo:"comunicado", fixo:true, titulo:"Comunicado urgente: jornada laboral passa de 44h para 42h",
      html:"<p><b>A partir de quarta-feira, 16/12/2026</b>, a jornada laboral semanal passa de <b>44h para 42h</b>, de segunda a sexta, em atendimento à <b>Emenda Constitucional nº 141/2026</b>.</p>" +
           "<p>Os novos horários seguem a recomendação do <b>SINDUSCON/PE (Circular nº 026/2026)</b>, que orienta jornadas de <b>8h24</b> de segunda a sexta, conforme a medida cautelar do Supremo Tribunal Federal.</p>" +
           "<p><b>Canteiro de obras</b>, de segunda a sexta: <b>7h às 12h e 13h às 16h24</b>.</p>" +
@@ -2771,7 +2772,8 @@
   }
   function mostrarNovidades(){
     if(!state.email || $("modalTrocarSenha").classList.contains("show")) return;
-    novidadesAtuais = novidadesNaoVistas().sort(function(a, b){ return (b.tipo === "comunicado" ? 1 : 0) - (a.tipo === "comunicado" ? 1 : 0); });      // comunicados urgentes primeiro
+    var v = novidadesVistas();
+    novidadesAtuais = novidadesDoUsuario().filter(function(n){ return n.fixo || v.indexOf(n.id) < 0; }).sort(function(a, b){ return (b.tipo === "comunicado" ? 1 : 0) - (a.tipo === "comunicado" ? 1 : 0); });      // comunicados urgentes primeiro
     atualizarSino();
     if(!novidadesAtuais.length) return;
     var temCom = novidadesAtuais.some(function(n){ return n.tipo === "comunicado"; });
