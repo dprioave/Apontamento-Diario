@@ -662,6 +662,12 @@
   .abn-flag input{ accent-color:var(--accent); width:auto; margin:0; }
   .abn-lanc{ color:var(--good) !important; }
   .abn-nlanc{ color:var(--warn) !important; }
+  .abn-pend{ border:1px solid var(--border); border-left:4px solid var(--warn); border-radius:10px; background:var(--surface); padding:14px 16px 6px; margin:0 0 20px; }
+  .abn-pend.vazio{ border-left-color:var(--good); padding-bottom:12px; }
+  .abn-pend .panel-title{ margin:0 0 4px; }
+  .abn-pend .panel-title .abn-sub{ display:inline; margin-left:4px; }
+  .abn-pend .panel-hint{ margin:0 0 10px; }
+  .abn-pend .table-wrap{ margin-bottom:10px; }
   .abn-filtros{ display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap; margin:0 0 14px; }
   .abn-filtros .field{ min-width:150px; }
   .abn-filtros input[type=search]{ min-width:220px; }
@@ -1064,6 +1070,17 @@
           <button class="btn" id="btnNovoAbono" type="button">+ Nova solicitação</button>
         </div>
       </div>
+      <div class="abn-pend" id="abnPendBox" style="display:none;">
+        <p class="panel-title">Pendências <span class="abn-sub" id="abnPendCont"></span></p>
+        <p class="panel-hint" id="abnPendHint"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Código</th><th>Data</th><th>Colaborador</th><th>Tipo</th><th>Motivo</th><th>Situação</th><th>Solicitação</th><th></th></tr></thead>
+            <tbody id="abnTbodyPend"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="panel-title" style="margin:6px 0 8px;">Solicitações do período</p>
       <div class="abn-periodo" id="abnPeriodoInfo"></div>
       <div class="kpis" id="abnKpis"></div>
       <details class="abn-rank" id="abnRank" open>
@@ -2734,6 +2751,9 @@
     ,{id:"2026-12-11-grade-excedente-2h", abas:["grade"], titulo:"Grade do Mês: alerta de mais de 2h extras por dia",
      html:"<p>Na <b>Grade do Mês</b>, quando um funcionário tem <b>mais de 2 horas extras no mesmo dia, de segunda a sexta-feira</b>, a caixa do dia ganha o alerta <b>⚠️</b> (limite diário de 2h do <b>art. 59 da CLT</b>). Passe o mouse para ver quanto excedeu. O mesmo alerta aparece na coluna Extras do cartão de ponto do funcionário.</p>" +
           "<p>Há também um novo cartão, <b>Horas excedentes</b>, que soma só o que passou de 2h em cada dia (segunda a sexta) no período, com a quantidade de dias e de funcionários envolvidos.</p>"}
+    ,{id:"2026-12-16-abonos-pendencias", abas:["abonos"], titulo:"Abonos: quadro fixo de pendências",
+     html:"<p>No topo da aba <b>Solicitações de abonos</b> agora fica sempre à mostra o quadro <b>Pendências</b>, com tudo o que ainda não foi resolvido, <b>de qualquer competência</b>: abonos aguardando aprovação e, para o DP, os aprovados que faltam <b>lançar no ponto</b>.</p>" +
+          "<p>O quadro não depende do mês nem dos filtros: o abono só sai dele quando for decidido e lançado.</p>"}
     ,{id:"2026-12-15-aba-experiencia", abas:["experiencia"], titulo:"Nova aba: Experiência",
      html:"<p>A nova aba <b>Experiência</b> controla os contratos de experiência da obra: mostra o <b>1º vencimento</b> (hora de decidir entre prorrogar ou efetivar) e o <b>fim da prorrogação</b>, com alerta ⚠️ para os que estão perto de vencer (vermelho até 7 dias, laranja até 15, amarelo até 30). O número vermelho no menu conta os que vencem em até 7 dias.</p>" +
           "<p>A <b>engenharia registra a decisão</b> (prorrogar, efetivar ou desligar) em cada linha. Dá para filtrar pelos títulos das colunas, mudar a antecedência do aviso (7 a 60 dias), buscar por nome e <b>exportar em Excel</b>. As datas vêm da base geral enviada pelo DP.</p>" +
@@ -3624,22 +3644,7 @@
     var corpo = $("abnTbody"); if(!corpo || !state.obraId) return;
     abnAtualizarBadge(); abnRenderPeriodoInfo();
     var todosPeriodos = abnVisiveis(), todos = abnNoPeriodo(todosPeriodos);
-    var foraLista = todosPeriodos.filter(function(a){ var st = abnStatusDe(a); return todos.indexOf(a) < 0 && (st === "pendente_eng" || st === "pendente_ger"); });
-    var fora = foraLista.length;
-    var avisoFora = $("abnForaPeriodo");
-    avisoFora.style.display = fora ? "block" : "none";
-    if(fora){
-      var codigos = foraLista.slice(0, 3).map(function(a){ return a.id + " (" + fmtDateBR(a.data) + ")"; }).join(", ") + (fora > 3 ? " e mais " + (fora - 3) : "");
-      avisoFora.innerHTML = "Há " + fora + " solicitação(ões) pendente(s) fora deste período: " + escapeHtml(codigos) + ". <button class=\"btn-ghost btn-sm\" id=\"abnVerFora\" type=\"button\">Mostrar no período</button>";
-      $("abnVerFora").addEventListener("click", function(){
-        var p = abnLimites(), datas = foraLista.map(function(a){ return a.data; }).filter(function(d){ return d; });
-        if(!datas.length) return;
-        var mn = datas.slice().sort()[0], mx = datas.slice().sort().pop();
-        $("iniAbonos").value = (p.ini && p.ini < mn) ? p.ini : mn;
-        $("fimAbonos").value = (p.fim && p.fim > mx) ? p.fim : mx;
-        sincronizarMes("Abonos"); renderAbonos();
-      });
-    } else avisoFora.textContent = "";
+    $("abnForaPeriodo").style.display = "none";      // substituído pelo quadro fixo de Pendências (qualquer período)
     var n = function(st){ return todos.filter(function(a){ return abnStatusDe(a) === st; }).length; };
     $("abnKpis").innerHTML = [kpiCard("Aguardando 1ª aprovação", n("pendente_eng"), n("pendente_eng") ? "bad" : ""), kpiCard("Aguardando 2ª aprovação", n("pendente_ger"), n("pendente_ger") ? "bad" : ""), kpiCard("Aprovadas", n("aprovado"), "good"), kpiCard("Reprovadas", n("reprovado"), "")].concat(abnEhDP() ? [kpiCard("Aprovadas a lançar no ponto", todos.filter(function(a){ return abnStatusDe(a) === "aprovado" && !a.lancadoPonto; }).length, todos.some(function(a){ return abnStatusDe(a) === "aprovado" && !a.lancadoPonto; }) ? "bad" : "")] : []).join("");
     var vinc = abnVeTudo() ? -1 : Object.keys(abnMeusFuncIds()).length;
@@ -3672,11 +3677,25 @@
     // DP/administração: o que já foi lançado no ponto sai da lista principal e vai para a lista de baixo.
     var principal = dp ? lista.filter(function(a){ return !(abnStatusDe(a) === "aprovado" && a.lancadoPonto); }) : lista;
     var lancados = dp ? lista.filter(function(a){ return abnStatusDe(a) === "aprovado" && a.lancadoPonto; }) : [];
+    // Quadro fixo de pendências: aguardando aprovação (todos) e, para DP/administração, aprovados que faltam lançar no ponto. Vale qualquer período e ignora os filtros.
+    var pend = todosPeriodos.filter(function(a){
+      var st = abnStatusDe(a);
+      return st === "pendente_eng" || st === "pendente_ger" || (dp && st === "aprovado" && !a.lancadoPonto);
+    }).sort(function(a, b){ return String(a.data).localeCompare(String(b.data)) || String(a.funcNome).localeCompare(String(b.funcNome)); });
+    var nAprov = pend.filter(function(a){ return abnStatusDe(a) !== "aprovado"; }).length, nLanc = pend.length - nAprov;
+    var box = $("abnPendBox");
+    box.style.display = ""; box.classList.toggle("vazio", !pend.length);
+    $("abnPendCont").textContent = pend.length ? "· " + pend.length : "";
+    $("abnPendHint").textContent = pend.length
+      ? "Todas as solicitações que ainda dependem de alguém, de qualquer período: " + nAprov + " aguardando aprovação" + (dp ? " e " + nLanc + " aprovada(s) para lançar no ponto" : "") + ". Saem daqui quando forem decididas" + (dp ? " e lançadas no ponto." : ".")
+      : "Nenhuma pendência" + (dp ? ": todas as solicitações estão aprovadas/decididas e lançadas no ponto." : " de aprovação.");
+    $("abnTbodyPend").innerHTML = pend.map(linhaAbono).join("");
+    box.querySelector(".table-wrap").style.display = pend.length ? "" : "none";
     corpo.innerHTML = principal.length ? principal.map(linhaAbono).join("") : '<tr class="empty-row"><td colspan="8">' + (lista.length ? "Todos os abonos desta lista já foram lançados no ponto (veja abaixo)." : (todos.length ? "Nenhuma solicitação com esses filtros." : (todosPeriodos.length ? "Nenhuma solicitação neste período." : "Nenhuma solicitação de abono nesta obra ainda."))) + "</td></tr>";
     $("abnLancBox").style.display = lancados.length ? "" : "none";
     $("abnLancCont").textContent = lancados.length ? "· " + lancados.length : "";
     $("abnTbodyLanc").innerHTML = lancados.map(linhaAbono).join("");
-    [corpo, $("abnTbodyLanc")].forEach(function(tb){
+    [corpo, $("abnTbodyLanc"), $("abnTbodyPend")].forEach(function(tb){
       Array.prototype.forEach.call(tb.querySelectorAll("[data-abn]"), function(b){
         b.addEventListener("click", function(){ abrirDecisaoAbono(b.getAttribute("data-id"), b.getAttribute("data-abn")); });
       });
